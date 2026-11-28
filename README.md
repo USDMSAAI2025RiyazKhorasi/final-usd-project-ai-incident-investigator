@@ -14,8 +14,8 @@ USD AAI-590 capstone project.
 | Live system | 5-service shop with real fault switches, Postgres, Redis, Prometheus, Alertmanager, Loki, Grafana | `target_app/`, `infra/` |
 | Recorder | Records real incidents from the live stack into the same snapshot format | `recorder/record.py` |
 | Tools | 8 read-only tools (alert, service map, anomaly scan, metrics, logs, releases, diffs, runbook search) with hashed provenance | `tools/` |
-| Single-agent baseline | One reason-act agent with all tools (C0, C1) | `agent/graph_single.py` |
-| Multi-agent system | Supervisor, logs/metrics/changes specialists, evidence validation, critic, confidence gate (C2, A1–A6) | `agent/graph_multi.py` |
+| Single-agent baseline | LangGraph StateGraph with a reason-act agent and report/cap paths (C0, C1) | `agent/graph_single.py` |
+| Multi-agent system | LangGraph StateGraph: supervisor, specialist evidence rounds, critic loop, evidence validation, and confidence gate (C2, A1–A6) | `agent/graph_multi.py` |
 | Evidence validation | Structural checks, semantic verifier, temporal precedence, contradiction ledger | `agent/validation/`, `agent/common.py` |
 | Confidence gate | Stated confidence, self-consistency, evidence margin, calibrated combination | `agent/gate.py`, `eval/calibrate.py` |
 | Action layer | Rule-based fix, approval with roles and expiry, re-validation before acting, verification, final report | `agent/remediation/` |
@@ -25,9 +25,9 @@ USD AAI-590 capstone project.
 ## How an investigation flows
 
 ```
-alert ─► supervisor (2–4 hypotheses) ─► logs | metrics | changes specialists
+alert ─► LangGraph supervisor node (2–4 hypotheses) ─► specialist evidence-round node
       ─► evidence validation: structural checks → semantic verifier → cause-before-symptom check
-      ─► critic (accept, or ask for specific evidence; must answer every contradiction) ⟲
+      ─► LangGraph critic node (accept, or ask for specific evidence; must answer every contradiction) ⟲
       ─► confidence gate ─► preliminary report
       ─► rule-based fix ─► approval (role, 15-min expiry) ─► re-validate state ─► execute ─► verify ─► final report
 ```
@@ -38,10 +38,10 @@ The single-agent baseline uses the same model, tools, snapshots and caps, so dif
 
 ```bash
 git clone <this repo> && cd final-usd-project-ai-incident-investigator
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python3.12 -m venv .venv && source .venv/bin/activate      # Python 3.10+; Windows: .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt                            # includes langgraph and psycopg
 make dataset          # 120 scenarios + telemetry (about 3 seconds)
-make test             # 418 tests
+make test             # test suite
 make smoke            # whole pipeline on 5 scenarios per split, offline
 ```
 
@@ -58,6 +58,7 @@ python -m agent.investigate --snapshot snapshots/test/sc-073 --config eval/confi
 1. **Choose a model.** Copy `.env.example` to `.env` and set:
    - Anthropic: `LLM_PROVIDER=anthropic`, `LLM_MODEL=<model id>`, `ANTHROPIC_API_KEY=...`
    - OpenAI-compatible (OpenAI, or a local model through Ollama, vLLM or LM Studio): `LLM_PROVIDER=openai`, `LLM_MODEL=...`, `LLM_BASE_URL=...` (for example `http://localhost:11434/v1` for Ollama), `LLM_API_KEY=...`
+   - Gemini 2.5 Flash: `LLM_PROVIDER=openai`, `LLM_MODEL=gemini-2.5-flash`, `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai`, `LLM_API_KEY=<Google AI Studio key>`
    - Set `LLM_PRICE_IN_PER_MTOK` and `LLM_PRICE_OUT_PER_MTOK` so cost is reported in US$.
 2. **Check cost first.** `make smoke` runs 5 scenarios per split. Multiply its cost per investigation by about 960 to estimate the full run.
 3. **Run everything.** This takes hours with a real model:
@@ -72,6 +73,18 @@ python -m agent.investigate --snapshot snapshots/test/sc-073 --config eval/confi
    make report           # results/report-test.md, figures, CSV
    ```
    Runs resume where they stopped. Use `--workers 4` (the default in `eval.experiment`) to run investigations in parallel.
+
+## Human validation of the evidence verifier
+
+The PRD calls for two independent annotators to label 150 development-set evidence items. After C2 development runs exist, prepare a deterministic, ground-truth-blind sample:
+
+```bash
+python -m eval.annotations
+```
+
+This writes `results/annotations/items.jsonl` and a separate verifier key. Start the backend and Streamlit dashboard as described below, then open **Evidence labels**. Each annotator uses a separate workspace (`Annotator A` or `Annotator B`); the page does not show the verifier's verdict or ground truth while labels are being collected. Labels are saved locally under `results/annotations/labels/`. When both sets are complete, the page reports Cohen's kappa between annotators and verifier-vs-human agreement. These values are only meaningful after real independent labels have been submitted; the project does not fabricate annotations.
+
+Do not share one annotator's labels with the other before both have completed the sample, and keep `results/annotations/verifier-key.jsonl` away from annotators until then. This local demo UI is not an authentication system; use separate trusted annotators on a controlled machine.
 
 ## Configurations
 
@@ -101,6 +114,22 @@ make ui               # dashboard on :8501
 
 The dashboard also works without Docker. Its **Investigate** page runs investigations on snapshots through the backend, with approve and reject buttons. Its **Runs** page browses any experiment investigation, showing the report, every evidence check and the reasoning trail.
 
+The dashboard also includes an **Evidence labels** workspace for the blind human-labeling process and a **Results** page for reports and figures. For Windows, activate the virtual environment with `.\.venv\Scripts\Activate.ps1` and start the services in separate PowerShell windows with `python -m uvicorn backend.app:app --port 8080` and `python -m streamlit run ui/dashboard.py`.
+
+The API persists investigation summaries, evidence, traces, proposals, and audit history. SQLite is the local default, so snapshot demos work without Docker. To use the architecture's PostgreSQL store, start the Compose stack and set `INVESTIGATOR_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres` in `.env` before starting the API. After an API restart, an investigation that is waiting for approval comes back in the same state and can still be approved or rejected. Expiry, roles and re-validation apply exactly as before, so an approval that ran out while the API was down is refused. Work that was mid-flight (still investigating, or executing an action) is marked `interrupted` and is never resumed automatically. Approving or rejecting writes a final report (`final_report.md`) with who decided, what ran, the verification result, whether the diagnosis held, and a timeline.
+
+Design note: the architecture describes the approval pause as a LangGraph `interrupt()` with a Postgres checkpoint. The investigation state holds live tool and model handles that a checkpointer cannot serialise. So the graph ends at the preliminary report, and the approval wait is stored as a record in the same database: the proposal, its hash, the approver and the audit log. That gives the same guarantees, a pause that survives restarts with every check re-run before acting, without serialising the agents.
+
+## What the results report measures
+
+Besides RQ1–RQ3 and cost, `make report` adds the per-component checks from the architecture:
+- **Hypothesis recall:** how often the true cause is among the supervisor's first hypotheses.
+- **Critic corrections:** runs whose first critic pick was wrong, and how many of those ended correct (compare with A1).
+- **Evidence per agent:** items, share usable after validation, precision against the expected signatures, and the main rejection reasons.
+- **Accuracy by noise template:** for example, cases with an unrelated release.
+
+Every model call is also recorded in `usage.json` (`calls`: role, tokens, latency, cost), so cost per role can be checked without an external tracing service.
+
 ## Safety rules the code enforces
 
 - Agents only have read-only tools. Only `ApprovalService.execute` can change the system.
@@ -129,7 +158,7 @@ ui/            Streamlit dashboard
 target_app/    the live microservices and load generator
 infra/         Docker Compose, Prometheus rules, Alertmanager, Loki, Grafana
 knowledge/     runbooks
-tests/         418 tests
+tests/         focused unit and integration tests
 ```
 
 ## Known limitations

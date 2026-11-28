@@ -142,6 +142,47 @@ def breakdown(data: dict, key: str, configs=("C0", "C2")) -> list[dict]:
     return out
 
 
+def _rate(rows: list[dict], key: str):
+    vals = [bool(r[key]) for r in rows if r.get(key) is not None]
+    return (sum(vals) / len(vals), len(vals)) if vals else (None, 0)
+
+
+def component_table(data: dict) -> list[dict]:
+    """Architecture checks: supervisor hypothesis recall and what the critic changed."""
+    out = []
+    for cfg in [c for c in ORDER if c in data and c != "C0-SC"]:
+        rows = data[cfg]
+        rec, n_rec = _rate(rows, "hypothesis_recall")
+        with_critic = [r for r in rows if r.get("first_pick_correct") is not None]
+        wrong_first = [r for r in with_critic if not r["first_pick_correct"]]
+        out.append({"config": cfg, "hyp_recall": pct(rec) if n_rec else "-",
+                    "critic_runs": len(with_critic) or "-",
+                    "wrong_first": len(wrong_first) if with_critic else "-",
+                    "corrected": sum(bool(r["critic_corrected"]) for r in wrong_first) if with_critic else "-",
+                    "rounds": f"{mean(with_critic, 'critic_rounds'):.2f}" if with_critic else "-"})
+    return out
+
+
+def specialist_table(rows: list[dict]) -> list[dict]:
+    """Evidence quality per agent: share usable after validation, and precision against the signatures."""
+    agg: dict[str, dict] = {}
+    for r in rows:
+        for agent, a in (r.get("evidence_by_agent") or {}).items():
+            t = agg.setdefault(agent, {"items": 0, "usable": 0, "matched": 0, "rejected": {}})
+            for k in ("items", "usable", "matched"):
+                t[k] += a[k]
+            for why, n in a["rejected"].items():
+                t["rejected"][why] = t["rejected"].get(why, 0) + n
+    out = []
+    for agent, t in sorted(agg.items()):
+        top = sorted(t["rejected"].items(), key=lambda kv: -kv[1])[:3]
+        out.append({"agent": agent, "items": t["items"],
+                    "usable": pct(t["usable"] / t["items"]) if t["items"] else "-",
+                    "precision": pct(t["matched"] / t["items"]) if t["items"] else "-",
+                    "rejections": "; ".join(f"{why} ({n})" for why, n in top) or "none"})
+    return out
+
+
 def md_table(rows: list[dict], cols: list[tuple[str, str]]) -> str:
     head = "| " + " | ".join(h for _, h in cols) + " |\n|" + "---|" * len(cols) + "\n"
     body = ""
@@ -239,10 +280,25 @@ def build(split: str, runs_root: Path = ROOT / "results" / "runs", out: Path = R
             rel = reliability([r["conf_combined"] for r in comb], [r["joint_correct"] for r in comb])
             lines += ["Reliability of the calibrated signal (mean predicted, observed accuracy, n): " +
                       "; ".join(f"{p:.2f}/{o:.2f}/{n}" for p, o, n in rel), ""]
+    comp = component_table(data)
+    if comp:
+        lines += ["## Component checks", "",
+                  "Hypothesis recall: the true cause is among the first hypotheses. Wrong first / corrected: runs whose "
+                  "first critic pick was wrong, and how many of those ended correct.", "",
+                  md_table(comp, [("config", "Config"), ("hyp_recall", "Hypothesis recall"),
+                                  ("critic_runs", "Runs with critic"), ("wrong_first", "Wrong first pick"),
+                                  ("corrected", "Corrected"), ("rounds", "Critic rounds")]), ""]
+    for cfg in ("C2", "A6", "C0"):
+        if cfg in data and any(r.get("evidence_by_agent") for r in data[cfg]):
+            lines += [f"Evidence per agent ({cfg}):", "",
+                      md_table(specialist_table(data[cfg]), [("agent", "Agent"), ("items", "Items"),
+                                                             ("usable", "Usable"), ("precision", "Precision"),
+                                                             ("rejections", "Main rejection reasons")]), ""]
     lines += ["## Cost", "", md_table(tab, [("config", "Config"), ("tokens", "Tokens/inv."), ("latency_s", "Seconds/inv."),
                                              ("cost_usd", "US$/inv."), ("cost_per_correct", "US$ per correct"),
                                              ("capped", "Hit a cap")]), ""]
-    for key, title in [("fault", "By fault"), ("difficulty", "By difficulty"), ("held_out_fault", "Unseen faults")]:
+    for key, title in [("fault", "By fault"), ("difficulty", "By difficulty"), ("noise", "By noise template"),
+                       ("held_out_fault", "Unseen faults")]:
         lines += [f"## {title} (correct / total)", "",
                   md_table(breakdown(data, key), [(key, key)] + [(c, c) for c in ("C0", "C2") if c in data]), ""]
     rem = sorted((ROOT / "results" / "remediation").glob(f"summary-*-{split}.json"))

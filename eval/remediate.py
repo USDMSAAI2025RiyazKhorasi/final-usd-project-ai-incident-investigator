@@ -51,7 +51,7 @@ def remediate_one(snapshot: Path, cfg, out: Path, approver: str = "alice") -> di
             row["error"] = str(e)
         row.update(action=f"{p.action} {p.target.value}", status=p.status)
         outcome = {"action": f"{p.action} {p.target.value} {p.params}", "approved_by": p.approved_by,
-                   "status": p.status, "verification": p.verification, "blocked_reason": p.blocked_reason}
+                   "approved_at": p.approved_at, "status": p.status, "verification": p.verification, "blocked_reason": p.blocked_reason}
         rep = rep.model_copy(update={"proposed_action": p})
     truth = yaml.safe_load((snapshot / "scenario.yaml").read_text())["ground_truth"]
     held = bool(rep.root_cause and rep.root_cause.service.value == truth["root_cause_service"]
@@ -60,7 +60,7 @@ def remediate_one(snapshot: Path, cfg, out: Path, approver: str = "alice") -> di
     final = rep.model_copy(update={"stage": "final", "outcome": outcome})
     result.report = final
     (out / "final_report.json").write_text(final.model_dump_json(indent=2))
-    (out / "final_report.md").write_text(render_markdown(result, outcome))
+    (out / "final_report.md").write_text(render_markdown(result, outcome, svc.log if p is not None else None))
     row["diagnosis_correct"] = held
     return row
 

@@ -44,6 +44,24 @@ class ApprovalService:
         self.executed_keys: set[str] = set()
         self.log: list[dict] = []
 
+    # ---------------------------------------------------------- persistence
+    def to_state(self) -> dict:
+        """Everything needed to rebuild this service after a restart (stored with the investigation)."""
+        return {"proposals": {k: json.loads(p.model_dump_json()) for k, p in self.proposals.items()},
+                "approved_hash": dict(self.approved_hash), "proposer": dict(self.proposer),
+                "executed_keys": sorted(self.executed_keys), "log": list(self.log)}
+
+    @classmethod
+    def from_state(cls, policy: dict, users: dict[str, str], state: dict,
+                   audit_path: str | Path | None = None) -> "ApprovalService":
+        svc = cls(policy, users, audit_path)
+        svc.proposals = {k: ActionProposal.model_validate(v) for k, v in state.get("proposals", {}).items()}
+        svc.approved_hash = dict(state.get("approved_hash", {}))
+        svc.proposer = dict(state.get("proposer", {}))
+        svc.executed_keys = set(state.get("executed_keys", []))
+        svc.log = list(state.get("log", []))
+        return svc
+
     # ---------------------------------------------------------- audit
     def _audit(self, event: str, p: ActionProposal, **kw) -> None:
         row = {"at": datetime.now(timezone.utc).isoformat(), "event": event, "proposal": p.id,

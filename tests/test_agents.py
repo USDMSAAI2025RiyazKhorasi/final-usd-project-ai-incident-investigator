@@ -1,9 +1,8 @@
-import json
 
 import pytest
 
 from agent.investigate import investigate
-from agent.llm import OpenAICompatLLM, Usage, parse_json
+from agent.llm import OpenAICompatLLM, Usage, from_env, parse_json
 from eval.config import load_all
 from tools.backend import SnapshotBackend
 
@@ -67,3 +66,17 @@ def test_openai_compatible_request_shape(monkeypatch):
     assert llm.complete("single", "sys", [{"role": "user", "content": "hi"}]) == '{"final": {}}'
     assert seen["url"] == "http://x/v1/chat/completions" and seen["body"]["messages"][0]["role"] == "system"
     assert u.tokens == 10 and u.llm_calls == 1
+
+
+def test_gemini_openai_compatible_environment(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setenv("LLM_MODEL", "gemini-2.5-flash")
+    monkeypatch.setenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
+    monkeypatch.setenv("LLM_API_KEY", "local-test-key")
+
+    llm = from_env()
+
+    assert isinstance(llm, OpenAICompatLLM)
+    assert llm.model == "gemini-2.5-flash"
+    assert llm.base == "https://generativelanguage.googleapis.com/v1beta/openai"
+    assert llm.key == "local-test-key"

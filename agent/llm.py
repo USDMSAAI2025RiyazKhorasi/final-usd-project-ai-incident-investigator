@@ -44,6 +44,7 @@ class Usage:
     tool_calls: int = 0
     started: float = field(default_factory=time.time)
     by_role: dict = field(default_factory=dict)
+    calls: list = field(default_factory=list)   # one row per model call: role, tokens, latency (call trace)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     @property
@@ -58,8 +59,11 @@ class Usage:
     def elapsed(self) -> float:
         return time.time() - self.started
 
-    def add_llm(self, role: str, tin: int, tout: int) -> None:
+    def add_llm(self, role: str, tin: int, tout: int, latency_s: float | None = None) -> None:
         with self._lock:
+            self.calls.append({"n": self.llm_calls + 1, "role": role, "tokens_in": tin, "tokens_out": tout,
+                               "latency_s": None if latency_s is None else round(latency_s, 3),
+                               "cost_usd": round((tin * self.price_in + tout * self.price_out) / 1e6, 6)})
             self.llm_calls += 1
             self.tokens_in += tin
             self.tokens_out += tout
@@ -82,7 +86,7 @@ class Usage:
     def as_dict(self) -> dict:
         return {"llm_calls": self.llm_calls, "tokens_in": self.tokens_in, "tokens_out": self.tokens_out,
                 "tokens": self.tokens, "tool_calls": self.tool_calls, "cost_usd": round(self.cost_usd, 6),
-                "latency_s": round(self.elapsed, 3), "by_role": self.by_role}
+                "latency_s": round(self.elapsed, 3), "by_role": self.by_role, "calls": list(self.calls)}
 
 
 @dataclass
@@ -108,8 +112,9 @@ class LLM:
     def complete(self, role: str, system: str, messages: list[dict], *, temperature: float = 0.0,
                  max_tokens: int = 1200, context: dict | None = None) -> str:
         self.usage.check()
+        t0 = time.time()
         resp = self._complete(role, system, messages, temperature, max_tokens, context or {})
-        self.usage.add_llm(role, resp.tokens_in, resp.tokens_out)
+        self.usage.add_llm(role, resp.tokens_in, resp.tokens_out, time.time() - t0)
         return resp.text
 
     def _complete(self, role, system, messages, temperature, max_tokens, context) -> LLMResponse:

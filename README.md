@@ -148,6 +148,28 @@ The dashboard also includes an **Evidence labels** workspace for the blind human
 
 The API persists investigation summaries, evidence, traces, proposals, and audit history. SQLite is the local default, so snapshot demos work without Docker. To use the architecture's PostgreSQL store, start the Compose stack and set `INVESTIGATOR_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres` in `.env` before starting the API. Pending approvals are restored after an API restart, but still require a fresh authorized approval and state re-validation. Investigations that were still running or executing are marked `interrupted`; the investigation graph itself does not yet resume from a LangGraph checkpoint.
 
+## Isolated live-remediation study (not yet executed)
+
+The study stack uses the `aii-remediation-study` Compose project, loopback-only host ports, a dedicated Alertmanager/Promtail configuration, and separate `results/live-remediation` outputs and SQLite store. It does not reuse the running `infra` project or the default demo's live data. The preregistered manifest contains 15 trials (five repetitions each of CPU saturation, bad-config deploy, and buggy-code deploy). Slow-query rollback, dependency-down, pool scaling, memory-leak, and disk-full cases are excluded because their current cleanup or operational behavior is not reliable for this protocol.
+
+Run the read-only configuration preflight and list the registered trials from the repository root:
+
+```powershell
+python -m eval.live_remediation preflight
+python -m eval.live_remediation list-trials
+```
+
+`preflight` validates the manifest, verifies the dedicated host ports are available, and runs `docker compose config`; it does not start containers, inject faults, invoke a model, or execute a remediation. Only after separately authorizing live trial execution, start the isolated stack and host backend in separate terminals:
+
+```powershell
+docker compose --env-file infra/remediation-study.env --project-name aii-remediation-study -f infra/docker-compose.yml up -d --build
+python -m eval.live_remediation backend
+```
+
+After at least 15 minutes of metrics warm-up, `python -m eval.live_remediation status` checks that all containers belong to the isolated project, services and observability endpoints are ready, no alerts are active, and pre-incident metric windows are available. Do not start a trial until the status check passes. Each live action still requires a distinct human approver through the existing approval workflow; the runner never auto-approves actions. Do not use the shared `infra` project for study faults.
+
+The host backend uses the project's demo `X-User` identity and listens on `0.0.0.0:18081` so Docker Desktop can deliver alerts. Keep it on a trusted machine/network and block untrusted inbound access with the Windows firewall; this setup is not production authentication.
+
 ## Run the investigator app in Docker
 
 The root `Dockerfile` builds the investigator API and dashboard into one non-root image. It does not include `.env`, API keys, generated snapshots, or results. The existing `infra/docker-compose.yml` continues to build the simulated target services separately.

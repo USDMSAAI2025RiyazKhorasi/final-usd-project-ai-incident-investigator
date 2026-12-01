@@ -39,6 +39,28 @@ BASELINE_RELATIVE_FLOOR = 0.05
 BASELINE_ABSOLUTE_FLOOR = 1e-6
 VERIFICATION_POLL_SECONDS = 15
 VERIFICATION_STABLE_SAMPLES = 3
+DEFAULT_APP_PORTS = {
+    "gateway": 8000,
+    "orders": 8001,
+    "payments": 8002,
+    "inventory": 8003,
+    "notifications": 8004,
+}
+
+
+def _app_ports() -> dict[str, int]:
+    configured = os.environ.get("AII_LIVE_APP_PORTS")
+    if not configured:
+        return DEFAULT_APP_PORTS.copy()
+    try:
+        ports = json.loads(configured)
+    except json.JSONDecodeError as error:
+        raise ValueError("AII_LIVE_APP_PORTS must be a JSON object of service ports") from error
+    if not isinstance(ports, dict) or set(ports) != set(DEFAULT_APP_PORTS):
+        raise ValueError(f"AII_LIVE_APP_PORTS must define exactly: {', '.join(DEFAULT_APP_PORTS)}")
+    if any(type(port) is not int or not 1 <= port <= 65535 for port in ports.values()):
+        raise ValueError("AII_LIVE_APP_PORTS values must be integer ports from 1 to 65535")
+    return ports
 
 
 class SimulatedEnvironment:
@@ -95,16 +117,21 @@ class SimulatedEnvironment:
 class DockerEnvironment:
     """Live stack. Requires docker compose and the stack from infra/docker-compose.yml."""
 
-    def __init__(self, compose_file: str = "infra/docker-compose.yml", alertname: str | None = None,
+    def __init__(self, compose_file: str | None = None, alertname: str | None = None,
                  alert_service: str | None = None, verification_s: int = 300,
                  alert_started_at: str | None = None):
-        self.compose = ["docker", "compose", "-f", compose_file]
+        compose_file = compose_file or os.environ.get("AII_LIVE_COMPOSE_FILE", "infra/docker-compose.yml")
+        project = os.environ.get("AII_LIVE_COMPOSE_PROJECT")
+        self.compose = ["docker", "compose"]
+        if project:
+            self.compose.extend(["--project-name", project])
+        self.compose.extend(["-f", compose_file])
         self.am = os.environ.get("ALERTMANAGER_URL", "http://localhost:9093").rstrip("/")
         self.prom = os.environ.get("PROMETHEUS_URL", "http://localhost:9090").rstrip("/")
         self.deploy_log = Path(os.environ.get("DEPLOY_LOG", "results/live/deploys.jsonl"))
         self.alertname, self.alert_service = alertname, alert_service
         self.alert_started_at, self.verification_s = alert_started_at, verification_s
-        self.app_port = {"gateway": 8000, "orders": 8001, "payments": 8002, "inventory": 8003, "notifications": 8004}
+        self.app_port = _app_ports()
         self.metric_query = self._metric_query()
         self.baseline: dict | None = None
         self.baseline_error: str | None = None

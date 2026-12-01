@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import threading
 import uuid
 from contextlib import asynccontextmanager
@@ -40,7 +41,18 @@ from tools.backend import LiveBackend, SnapshotBackend
 
 load_dotenv()
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "live" / "investigations"
+
+
+def _configured_path(name: str, default: Path) -> Path:
+    value = os.environ.get(name)
+    if not value:
+        return default
+    path = Path(value)
+    return path if path.is_absolute() else ROOT / path
+
+
+LIVE_DIR = _configured_path("AII_LIVE_RESULTS_DIR", ROOT / "results" / "live")
+OUT = _configured_path("AII_LIVE_INVESTIGATION_DIR", LIVE_DIR / "investigations")
 USERS = yaml.safe_load((ROOT / "agent" / "users.yaml").read_text())
 _lock = threading.Lock()
 INV: dict[str, dict] = {}            # id -> {status, key, result, approvals, env, snapshot}
@@ -254,8 +266,8 @@ def alerts(payload: dict):
             _persist(open_)
             continue
         inv_id = f"inv-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"
-        backend = LiveBackend({"alerts": [a]}, deploy_log=ROOT / "results" / "live" / "deploys.jsonl",
-                              commits_dir=ROOT / "results" / "live" / "commits")
+        backend = LiveBackend({"alerts": [a]}, deploy_log=LIVE_DIR / "deploys.jsonl",
+                              commits_dir=LIVE_DIR / "commits")
         _start(inv_id, backend, lambda a=a: DockerEnvironment(alertname=a["labels"].get("alertname"),
                                                               alert_service=a["labels"].get("service"),
                                                               alert_started_at=a.get("startsAt")), "C2", key, alert=a)

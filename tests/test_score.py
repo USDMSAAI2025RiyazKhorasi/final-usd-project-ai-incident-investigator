@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 from agent.state import ConfidenceSignals, Evidence, Hypothesis, Provenance, Report
+from eval.analysis.results import main_table
 from eval.score import score
 from scenarios.generator import generate
 
@@ -18,6 +19,11 @@ def test_score_joint_and_evidence():
     rep = Report(investigation_id="i", stage="preliminary", root_cause=h, top_hypotheses=[h],
                  confidence=ConfidenceSignals(verbal=0.8), gate_result="pass", evidence_ids=["e1"],
                  open_contradictions=[], proposed_action=None, summary="")
-    row = score(rep, sc, cited, cost_usd=0.1, latency_s=60, tokens=1000)
+    row = score(rep, sc, cited, cost_usd=0.0, latency_s=60, tokens=1000,
+                cost_inr=0.26, cost_currency="INR")
     assert row["joint_correct"] and row["top3_correct"]
     assert row["evidence_precision"] == 1.0 and row["evidence_recall"] == 0.5
+    row.update(config="C0", run=1, capped=False)
+    summary = main_table({"C0": [row]})[0]
+    assert summary["cost"] == 0.26
+    assert summary["cost_currency"] == "INR"

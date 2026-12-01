@@ -28,7 +28,7 @@ def evidence_signature_hits(cited: list[Evidence], expected: list[str]) -> set[s
 
 
 def score(report: Report, scenario: Scenario, cited: list[Evidence], cost_usd: float,
-          latency_s: float, tokens: int) -> dict:
+          latency_s: float, tokens: int, cost_inr: float = 0.0, cost_currency: str = "USD") -> dict:
     gt = scenario.ground_truth
     rc = report.root_cause
     service_ok = bool(rc and rc.service == gt.root_cause_service)
@@ -64,6 +64,8 @@ def score(report: Report, scenario: Scenario, cited: list[Evidence], cost_usd: f
         "fix_correct": bool(fix and fix.action == gt.correct_fix.action
                             and fix.target == gt.correct_fix.target),
         "cost_usd": cost_usd,
+        "cost_inr": cost_inr,
+        "cost_currency": cost_currency,
         "latency_s": latency_s,
         "tokens": tokens,
     }
@@ -83,7 +85,8 @@ def score_run(run_dir: Path, snapshots: Path) -> int:
         evidence = [Evidence(**e) for e in json.loads((inv / "evidence.json").read_text())]
         usage = json.loads((inv / "usage.json").read_text())
         cited = [e for e in evidence if e.id in set(report.evidence_ids)]
-        row = score(report, scenario, cited, usage["cost_usd"], usage["latency_s"], usage["tokens"])
+        row = score(report, scenario, cited, usage["cost_usd"], usage["latency_s"], usage["tokens"],
+                    cost_inr=usage.get("cost_inr", 0.0), cost_currency=usage.get("cost_currency", "USD"))
         row.update(config=cfg_id, run=run_no, intensity=scenario.intensity, noise=scenario.noise,
                    llm_calls=usage["llm_calls"], tool_calls=usage["tool_calls"], error=usage.get("error"),
                    evidence_items=len(evidence),

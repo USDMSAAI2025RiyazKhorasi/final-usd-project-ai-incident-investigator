@@ -9,5 +9,5 @@ gate: false
 runs_per_case: 3
 model: ${LLM_MODEL}
 temperature: 0
-caps: {tool_calls: 25, tokens: 150000, wall_seconds: 600}
+caps: {tool_calls: 25, tokens: 150000, wall_seconds: 300}
 seeds: [1, 2, 3]

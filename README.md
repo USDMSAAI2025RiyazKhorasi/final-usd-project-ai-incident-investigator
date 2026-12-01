@@ -117,7 +117,7 @@ Do not share one annotator's labels with the other before both have completed th
 | C2 | Full multi-agent system | System under test |
 | A1–A6 | C2 without critic / semantic verifier / any validation / runbook search / gate; specialists merged | Contribution of each component |
 
-All share one model, temperature 0, the same tools and caps (25 tool calls, 150k tokens, 600 s per investigation). Change caps in `eval/configs/*.yaml`; `eval/config.py` refuses configs that break parity.
+All share one model, temperature 0, the same tools and caps (25 tool calls, 150k tokens, 300 s per investigation). Change caps in `eval/configs/*.yaml`; `eval/config.py` refuses configs that break parity. The freeze also binds the configured provider and model ID without recording credentials. Run metadata uses a workspace-relative snapshot path when possible. Cost results preserve the provider-reported currency (INR for Sarvam) rather than silently converting or dropping charges.
 
 ## The live system (optional, needs Docker)
 

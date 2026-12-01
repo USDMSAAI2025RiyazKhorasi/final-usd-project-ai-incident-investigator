@@ -20,7 +20,7 @@ from pathlib import Path
 
 from agent.gate import load_policy
 from agent.investigate import investigate
-from agent.llm import from_env
+from agent.llm import from_env, load_dotenv
 from eval import freeze
 from eval.config import load as load_config
 from eval.score import score_run
@@ -29,8 +29,17 @@ from tools.backend import SnapshotBackend
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def snapshot_reference(snapshots: Path) -> str:
+    resolved = snapshots.resolve()
+    try:
+        return resolved.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return str(resolved)
+
+
 def run(config: str, split: str, snapshots: Path, out_root: Path, workers: int = 1, limit: int | None = None,
         runs: int | None = None, allow_unfrozen: bool = False) -> Path:
+    load_dotenv()
     cfg = load_config(config)
     if split == "test" and not allow_unfrozen:
         problems = freeze.check(snapshots)
@@ -43,7 +52,7 @@ def run(config: str, split: str, snapshots: Path, out_root: Path, workers: int =
     policy = load_policy()
     llm = from_env()
     (out / "run.json").write_text(json.dumps({"config": cfg.model_dump(), "split": split, "runs": n_runs,
-                                              "snapshots": str(snapshots), "provider": llm.name,
+                                              "snapshots": snapshot_reference(snapshots), "provider": llm.name,
                                               "model": llm.model, "policy_gate": policy["gate"],
                                               "frozen": not freeze.check(snapshots)}, indent=1, default=str))
     jobs = [(s, r) for s in snaps for r in range(1, n_runs + 1)

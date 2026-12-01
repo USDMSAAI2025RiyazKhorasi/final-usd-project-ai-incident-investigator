@@ -54,6 +54,7 @@ def majority(rows: list[dict]) -> list[dict]:
                     type_correct=typ == base["true_type"],
                     joint_correct=(svc, typ) == (base["true_service"], base["true_type"]),
                     cost_usd=sum(r["cost_usd"] for r in rs), tokens=sum(r["tokens"] for r in rs),
+                    cost_inr=sum(r.get("cost_inr", 0.0) for r in rs),
                     latency_s=sum(r["latency_s"] for r in rs), answered=True)
         out.append(base)
     return out
@@ -72,18 +73,24 @@ def main_table(data: dict) -> list[dict]:
     out = []
     for cid in [c for c in ORDER if c in data] + [c for c in data if c not in ORDER]:
         rows = data[cid]
+        currencies = {r.get("cost_currency", "USD") for r in rows}
+        if len(currencies) != 1:
+            raise ValueError(f"{cid} mixes cost currencies: {sorted(currencies)}")
+        currency = next(iter(currencies))
+        cost_key = "cost_inr" if currency == "INR" else "cost_usd"
         joint = [float(r["joint_correct"]) for r in rows]
         lo, hi = bootstrap_ci(joint, [r["family"] for r in rows])
         answered = [r for r in rows if r["answered"]]
         correct = sum(joint)
-        cost = sum(r["cost_usd"] for r in rows)
+        cost = sum(r.get(cost_key, 0.0) for r in rows)
         out.append({"config": cid, "description": NAMES.get(cid, cid), "n": len(rows),
                     "runs": len({r["run"] for r in rows}), "joint_acc": np.mean(joint), "ci_low": lo, "ci_high": hi,
                     "service_acc": mean(rows, "service_correct"), "type_acc": mean(rows, "type_correct"),
                     "top3_acc": mean(rows, "top3_correct"), "coverage": len(answered) / len(rows),
                     "answered_acc": mean(answered, "joint_correct") if answered else float("nan"),
                     "evidence_precision": mean(rows, "evidence_precision"), "evidence_recall": mean(rows, "evidence_recall"),
-                    "tokens": mean(rows, "tokens"), "latency_s": mean(rows, "latency_s"), "cost_usd": mean(rows, "cost_usd"),
+                    "tokens": mean(rows, "tokens"), "latency_s": mean(rows, "latency_s"),
+                    "cost": mean(rows, cost_key), "cost_currency": currency,
                     "cost_per_correct": cost / correct if correct else float("nan"),
                     "capped": sum(bool(r.get("capped")) for r in rows)})
     return out
@@ -152,7 +159,7 @@ def md_table(rows: list[dict], cols: list[tuple[str, str]]) -> str:
             if isinstance(v, float):
                 v = "n/a" if np.isnan(v) else (pct(v) if k.endswith(("acc", "coverage", "precision", "recall", "_80"))
                                                or k in ("ci_low", "ci_high", "diff", "acc_a", "acc_b")
-                                               else f"{v:.4f}" if k in ("aurc", "ece", "brier", "p", "cost_usd", "cost_per_correct")
+                                               else f"{v:.4f}" if k in ("aurc", "ece", "brier", "p", "cost", "cost_per_correct")
                                                else f"{v:,.0f}" if k == "tokens" else f"{v:.2f}")
             cells.append(str(v))
         body += "| " + " | ".join(cells) + " |\n"
@@ -240,7 +247,8 @@ def build(split: str, runs_root: Path = ROOT / "results" / "runs", out: Path = R
             lines += ["Reliability of the calibrated signal (mean predicted, observed accuracy, n): " +
                       "; ".join(f"{p:.2f}/{o:.2f}/{n}" for p, o, n in rel), ""]
     lines += ["## Cost", "", md_table(tab, [("config", "Config"), ("tokens", "Tokens/inv."), ("latency_s", "Seconds/inv."),
-                                             ("cost_usd", "US$/inv."), ("cost_per_correct", "US$ per correct"),
+                                             ("cost", "Cost/inv."), ("cost_currency", "Currency"),
+                                             ("cost_per_correct", "Cost/correct"),
                                              ("capped", "Hit a cap")]), ""]
     for key, title in [("fault", "By fault"), ("difficulty", "By difficulty"), ("held_out_fault", "Unseen faults")]:
         lines += [f"## {title} (correct / total)", "",

@@ -8,6 +8,7 @@ def test_all_configs_load_and_share_budget(monkeypatch):
     cfgs = load_all()
     assert set(cfgs) == {"C0", "C1", "C2", "A1", "A2", "A3", "A4", "A5", "A6"}
     check_parity(cfgs)
+    assert {cfg.caps.wall_seconds for cfg in cfgs.values()} == {300}
 
 
 def test_each_ablation_differs_from_c2_in_one_place(monkeypatch):

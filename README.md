@@ -107,6 +107,15 @@ This writes `results/annotations/items.jsonl` and a separate verifier key. Start
 
 Do not share one annotator's labels with the other before both have completed the sample, and keep `results/annotations/verifier-key.jsonl` away from annotators until then. This local demo UI is not an authentication system; use separate trusted annotators on a controlled machine.
 
+To use a prepared study sample in a different directory without replacing the default annotation data, set `AII_ANNOTATIONS_DIR` before starting Streamlit. For the Sarvam C2 sample on Windows PowerShell:
+
+```powershell
+$env:AII_ANNOTATIONS_DIR = "results/annotations-sarvam"
+python -m streamlit run ui/dashboard.py
+```
+
+The Evidence labels page reads and writes that directory. The default remains `results/annotations` when the variable is unset.
+
 ## Configurations
 
 | Id | What it is | Answers |

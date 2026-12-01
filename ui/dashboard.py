@@ -28,7 +28,8 @@ load_dotenv()
 API = os.environ.get("INVESTIGATOR_API", "http://localhost:8080").rstrip("/")
 RUNS = ROOT / "results" / "runs"
 RESULTS = ROOT / "results"
-ANNOTATIONS = RESULTS / "annotations"
+ANNOTATIONS_PATH = Path(os.environ.get("AII_ANNOTATIONS_DIR", "results/annotations"))
+ANNOTATIONS = ANNOTATIONS_PATH if ANNOTATIONS_PATH.is_absolute() else ROOT / ANNOTATIONS_PATH
 USERS = yaml.safe_load((ROOT / "agent" / "users.yaml").read_text(encoding="utf-8")) or {}
 
 st.set_page_config(
@@ -597,7 +598,10 @@ def _render_runs() -> None:
         if ledger_path.exists():
             ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
             st.markdown("#### Contradiction ledger")
-            st.dataframe(pd.DataFrame(ledger), use_container_width=True, hide_index=True) if ledger else st.caption("No entries.")
+            if ledger:
+                st.dataframe(pd.DataFrame(ledger), use_container_width=True, hide_index=True)
+            else:
+                st.caption("No entries.")
     with trace:
         trace_path = case_dir / "trace.jsonl"
         trace_rows = [json.loads(line) for line in trace_path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -614,17 +618,20 @@ def _render_labels() -> None:
         )
         if st.button("Prepare 150-item annotation set", type="primary"):
             try:
-                items = prepare_items()
+                items = prepare_items(
+                    run_dir=RUNS / "sarvam-study" / "C2-dev",
+                    out_dir=ANNOTATIONS,
+                )
                 st.success(f"Prepared {len(items)} items in `{items_path.relative_to(ROOT)}`.")
                 st.rerun()
             except (OSError, ValueError) as error:
                 st.error(f"Could not prepare the annotation set: {error}")
         return
 
-    items = load_items()
+    items = load_items(ANNOTATIONS)
     item_by_id = {item["id"]: item for item in items}
     annotator = st.selectbox("Annotator workspace", ANNOTATORS, format_func=lambda value: value.replace("-", " ").title())
-    labels = load_labels(annotator)
+    labels = load_labels(annotator, ANNOTATIONS)
     done = len(set(labels) & set(item_by_id))
     st.progress(done / len(items) if items else 0.0, text=f"{done} of {len(items)} items labeled")
     st.caption(
@@ -668,14 +675,14 @@ def _render_labels() -> None:
     reason = st.text_area("Reason (optional)", value=existing.get("reason", ""), max_chars=1000)
     if st.button("Save label", type="primary", key=f"save-label-{annotator}-{chosen}"):
         try:
-            save_label(chosen, annotator, selected_label, reason)
+            save_label(chosen, annotator, selected_label, reason, ANNOTATIONS)
             st.success("Label saved to the local annotation file.")
             st.rerun()
         except (OSError, ValueError) as error:
             st.error(f"Could not save this label: {error}")
 
-    if all(len(set(load_labels(name)) & set(item_by_id)) == len(item_by_id) for name in ANNOTATORS):
-        metrics = agreement()
+    if all(len(set(load_labels(name, ANNOTATIONS)) & set(item_by_id)) == len(item_by_id) for name in ANNOTATORS):
+        metrics = agreement(ANNOTATIONS)
         st.markdown("#### Agreement summary")
         metrics_cols = st.columns(4)
         metrics_cols[0].metric("Paired items", str(metrics["paired"]))

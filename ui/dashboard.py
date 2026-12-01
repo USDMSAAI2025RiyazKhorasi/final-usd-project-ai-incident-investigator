@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -415,6 +416,127 @@ def _render_investigate() -> None:
             st.caption("No approval or execution events have been recorded.")
 
 
+@st.fragment(run_every="45s")
+def _render_live_dashboard() -> None:
+    _header(
+        "Live operations",
+        "Investigation activity",
+        "Monitor API-backed snapshot and live-alert investigations as they progress.",
+    )
+    st.caption(
+        "Auto-refreshes every 45 seconds. Live incidents have no ground-truth labels, "
+        "so this page shows operational outcomes, not research accuracy."
+    )
+    try:
+        records = api_request("GET", "/investigations", timeout=8)
+    except DashboardError as error:
+        st.error(f"{error}. The dashboard will retry automatically.")
+        return
+    if not isinstance(records, list):
+        st.error("Backend returned an invalid investigation list.")
+        return
+    if not records:
+        st.info("No investigations have reached the backend yet.")
+        return
+
+    frame = pd.DataFrame(records)
+    status = frame.get("status", pd.Series(dtype=str)).fillna("unknown").astype(str)
+    action_status = frame.get("action_status", pd.Series(dtype=str)).fillna("").astype(str)
+    active = int(status.isin({"investigating", "executing"}).sum())
+    waiting = int(status.eq("awaiting_approval").sum())
+    resolved = int(action_status.eq("resolved").sum())
+    review_or_failed = int(status.isin({"needs_review", "failed", "interrupted"}).sum())
+
+    total_tokens = sum(float(value) for value in frame.get("tokens", []) if pd.notna(value))
+    total_llm_calls = sum(float(value) for value in frame.get("llm_calls", []) if pd.notna(value))
+    latencies = [float(value) for value in frame.get("latency_s", []) if pd.notna(value)]
+    cost_totals: dict[str, float] = {}
+    for record in records:
+        currency = record.get("cost_currency")
+        amount_key = "cost_inr" if currency == "INR" else "cost_usd" if currency == "USD" else None
+        amount = record.get(amount_key) if amount_key else None
+        if amount is not None:
+            cost_totals[currency] = cost_totals.get(currency, 0.0) + float(amount)
+    cost_text = " · ".join(f"{currency} {amount:.2f}" for currency, amount in sorted(cost_totals.items())) or "—"
+
+    metric_cols = st.columns(5)
+    metric_cols[0].metric("Investigations", f"{len(records):,}")
+    metric_cols[1].metric("In progress", f"{active:,}")
+    metric_cols[2].metric("Awaiting approval", f"{waiting:,}")
+    metric_cols[3].metric("Actions verified", f"{resolved:,}")
+    metric_cols[4].metric("Review / failed", f"{review_or_failed:,}")
+
+    usage_cols = st.columns(4)
+    usage_cols[0].metric("LLM calls", f"{int(total_llm_calls):,}")
+    usage_cols[1].metric("Tokens", f"{int(total_tokens):,}")
+    usage_cols[2].metric("Avg. latency", f"{sum(latencies) / len(latencies):.1f} s" if latencies else "—")
+    usage_cols[3].metric("Recorded model cost", cost_text)
+
+    chart_cols = st.columns(2)
+    with chart_cols[0]:
+        st.markdown("#### Investigations by status")
+        status_counts = (
+            status.value_counts()
+            .rename_axis("Status")
+            .reset_index(name="Investigations")
+        )
+        st.bar_chart(status_counts, x="Status", y="Investigations")
+    with chart_cols[1]:
+        st.markdown("#### Investigation activity by hour")
+        if "created" in frame:
+            timeline = frame.assign(
+                started_at=pd.to_datetime(frame["created"], utc=True, errors="coerce")
+            ).dropna(subset=["started_at"])
+            if not timeline.empty:
+                activity = (
+                    timeline.assign(
+                        started_at=timeline["started_at"].dt.tz_localize(None).dt.floor("h")
+                    )
+                    .groupby("started_at", as_index=False)["id"]
+                    .count()
+                    .rename(columns={"id": "Investigations started"})
+                )
+                activity["Hour (UTC)"] = activity["started_at"].dt.strftime("%b %d %H:%M UTC")
+                st.bar_chart(activity, x="Hour (UTC)", y="Investigations started")
+            else:
+                st.info("No valid investigation timestamps are available.")
+        else:
+            st.info("Investigation timestamps are not available.")
+
+    display = frame.copy()
+    display["incident"] = display.get("snapshot", pd.Series(index=display.index, dtype=str)).fillna(
+        display.get("key", pd.Series(index=display.index, dtype=str))
+    )
+    display["recorded_cost"] = [
+        f"{record['cost_currency']} {record['cost_inr' if record.get('cost_currency') == 'INR' else 'cost_usd']:.4f}"
+        if record.get("cost_currency") in ("INR", "USD")
+        and record.get("cost_inr" if record.get("cost_currency") == "INR" else "cost_usd") is not None
+        else "—"
+        for record in records
+    ]
+    display = display.rename(columns={
+        "id": "Investigation",
+        "created": "Started",
+        "status": "Status",
+        "config": "Config",
+        "cause_service": "Service",
+        "cause_type": "Likely cause",
+        "gate_result": "Gate",
+        "action_status": "Action status",
+        "tokens": "Tokens",
+        "latency_s": "Latency (s)",
+    })
+    st.markdown("#### Recent investigation results")
+    columns = [
+        column for column in (
+            "Started", "Investigation", "incident", "Status", "Config", "Service",
+            "Likely cause", "Gate", "Action status", "Tokens", "Latency (s)", "recorded_cost",
+        ) if column in display
+    ]
+    st.dataframe(display[columns], use_container_width=True, hide_index=True)
+    st.caption("Batch experiment runs remain available in the Experiment runs workspace.")
+
+
 def _render_runs() -> None:
     _header("Evaluation", "Experiment runs", "Explore per-case outcomes, agent reports, evidence checks, and traces.")
     run_names = sorted(path.name for path in RUNS.glob("*") if path.is_dir())
@@ -585,21 +707,26 @@ def _render_results() -> None:
     report_text = chosen.read_text(encoding="utf-8")
     if "offline" in report_text.lower() and "pipeline check only" in report_text.lower():
         st.warning("This report uses the offline stand-in and is a pipeline check, not a research result.")
+    report_text = re.sub(r"(?m)^\s*!\[[^\]]*\]\([^)]+\)\s*$\n?", "", report_text)
     st.markdown(report_text)
     split = chosen.stem.removeprefix("report-")
     figures = sorted(RESULTS.glob(f"fig_*{split}.png"))
     if figures:
-        st.markdown("#### Figures")
+        st.markdown("#### Static research figures")
         image_cols = st.columns(len(figures))
         for column, figure in zip(image_cols, figures):
             column.image(str(figure), caption=figure.stem.replace("_", " ").title(), use_container_width=True)
+        st.caption("These charts are generated from saved experiment results; live activity is shown in Investigation activity.")
     else:
         st.caption("No generated figures were found for this report.")
 
 
 st.sidebar.markdown('<div class="brand">🛡️ Incident Investigator</div>', unsafe_allow_html=True)
 st.sidebar.markdown('<div class="brand-sub">Evidence-led incident response</div>', unsafe_allow_html=True)
-page = st.sidebar.radio("WORKSPACE", ["Investigate", "Experiment runs", "Evidence labels", "Results"])
+page = st.sidebar.radio(
+    "WORKSPACE",
+    ["Investigate", "Investigation activity", "Experiment runs", "Evidence labels", "Results"],
+)
 st.sidebar.divider()
 st.sidebar.caption(f"API endpoint\n\n`{API}`")
 st.sidebar.caption(
@@ -613,6 +740,8 @@ st.sidebar.markdown(
 
 if page == "Investigate":
     _render_investigate()
+elif page == "Investigation activity":
+    _render_live_dashboard()
 elif page == "Experiment runs":
     _render_runs()
 elif page == "Evidence labels":

@@ -133,7 +133,7 @@ make ui               # dashboard on :8501
 - **Inject a fault by hand:** `curl -XPOST localhost:8003/admin/faults/slow_query -d '{"enabled":true}' -H 'content-type: application/json'`. Alertmanager then fires and the backend starts an investigation.
 - **Record real incidents in the snapshot format:** `make record`. Run the experiment on them by passing `--snapshots snapshots-live` to `eval.run`.
 
-The dashboard also works without Docker. Its **Investigate** page runs investigations on snapshots through the backend, with approve and reject buttons. Its **Runs** page browses any experiment investigation, showing the report, every evidence check and the reasoning trail.
+The dashboard also works without Docker. Its **Investigate** page runs investigations on snapshots through the backend, with approve and reject buttons. **Investigation activity** auto-refreshes API-backed snapshot and live-alert investigations every 45 seconds, showing their status, findings, usage and recorded model cost; live records have no ground-truth labels, so this page does not claim accuracy. Its **Experiment runs** page browses batch evaluations, showing reports, evidence checks and reasoning trails. The **Results** page displays static research figures generated from saved experiment results, not a live monitoring feed.
 
 The dashboard also includes an **Evidence labels** workspace for the blind human-labeling process and a **Results** page for reports and figures. For Windows, activate the virtual environment with `.\.venv\Scripts\Activate.ps1` and start the services in separate PowerShell windows with `python -m uvicorn backend.app:app --port 8080` and `python -m streamlit run ui/dashboard.py`.
 

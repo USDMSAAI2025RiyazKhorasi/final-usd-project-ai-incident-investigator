@@ -62,6 +62,47 @@ def test_backend_marks_pending_approvals_interrupted_after_restart(monkeypatch, 
     assert listing.json()[0]["status"] == "interrupted"
 
 
+def test_investigation_list_includes_live_dashboard_metrics(monkeypatch, tmp_path):
+    store = InvestigationStore(f"sqlite:///{(tmp_path / 'dashboard.db').as_posix()}")
+    store.save("inv-dashboard", {
+        "id": "inv-dashboard",
+        "status": "awaiting_approval",
+        "key": "snapshot|sc-001",
+        "created": "2026-12-01T10:00:00+00:00",
+        "config": "C2",
+        "snapshot": "snapshots/dev/sc-001",
+        "report": {
+            "summary": "Database query latency increased.",
+            "root_cause": {"service": "orders", "cause_type": "database_performance"},
+            "gate_result": "pass",
+            "proposed_action": {"action": "restart", "target": "orders", "status": "awaiting_approval"},
+        },
+        "usage": {
+            "llm_calls": 5,
+            "tool_calls": 3,
+            "tokens": 1200,
+            "latency_s": 12.5,
+            "cost_inr": 0.04,
+            "cost_usd": 0.0,
+            "cost_currency": "INR",
+        },
+    })
+    monkeypatch.setattr(backend_app, "STORE", store)
+    monkeypatch.setattr(backend_app, "INV", {})
+
+    with TestClient(backend_app.app) as client:
+        response = client.get("/investigations")
+
+    assert response.status_code == 200
+    item = response.json()[0]
+    assert item["cause_service"] == "orders"
+    assert item["cause_type"] == "database_performance"
+    assert item["action_status"] == "awaiting_approval"
+    assert item["tokens"] == 1200
+    assert item["cost_currency"] == "INR"
+    assert "trace" not in item and "evidence" not in item
+
+
 def test_backend_restores_pending_snapshot_approval_after_restart(monkeypatch, tmp_path, snapshot_dir):
     snapshot = sorted(snapshot_dir.glob("*/sc-*"))[0]
     inv_id = "inv-pending-recovery"

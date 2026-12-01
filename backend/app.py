@@ -75,6 +75,42 @@ def _view(i: dict) -> dict:
     }
 
 
+def _investigation_summary(record: dict) -> dict:
+    report = record.get("report")
+    report = report if isinstance(report, dict) else {}
+    root_cause = report.get("root_cause")
+    root_cause = root_cause if isinstance(root_cause, dict) else {}
+    proposal = record.get("proposal") or report.get("proposed_action") or {}
+    proposal = proposal if isinstance(proposal, dict) else {}
+    outcome = record.get("outcome") or report.get("outcome") or {}
+    outcome = outcome if isinstance(outcome, dict) else {}
+    usage = record.get("usage")
+    usage = usage if isinstance(usage, dict) else {}
+    return {
+        "id": record.get("id"),
+        "status": record.get("status", "unknown"),
+        "key": record.get("key"),
+        "created": record.get("created"),
+        "config": record.get("config"),
+        "snapshot": record.get("snapshot"),
+        "error": record.get("error"),
+        "summary": report.get("summary"),
+        "cause_service": root_cause.get("service"),
+        "cause_type": root_cause.get("cause_type"),
+        "gate_result": report.get("gate_result"),
+        "action": proposal.get("action"),
+        "action_target": proposal.get("target"),
+        "action_status": outcome.get("status") or proposal.get("status"),
+        "llm_calls": usage.get("llm_calls"),
+        "tool_calls": usage.get("tool_calls"),
+        "tokens": usage.get("tokens"),
+        "latency_s": usage.get("latency_s"),
+        "cost_inr": usage.get("cost_inr"),
+        "cost_usd": usage.get("cost_usd"),
+        "cost_currency": usage.get("cost_currency"),
+    }
+
+
 def _persist(i: dict) -> None:
     payload = _view(i)
     result = i.get("result")
@@ -243,8 +279,10 @@ def from_snapshot(body: dict):
 def list_investigations():
     records = {record["id"]: record for record in STORE.list()}
     records.update({inv_id: _view(item) for inv_id, item in INV.items()})
-    return [{k: record.get(k) for k in ("id", "status", "key", "created")}
-            for record in sorted(records.values(), key=lambda item: item.get("created", ""), reverse=True)]
+    return [
+        _investigation_summary(record)
+        for record in sorted(records.values(), key=lambda item: item.get("created", ""), reverse=True)
+    ]
 
 
 @app.get("/investigations/{inv_id}")

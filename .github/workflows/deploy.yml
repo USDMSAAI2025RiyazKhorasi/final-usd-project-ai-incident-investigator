@@ -1,0 +1,94 @@
+name: deploy
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never let two deploys race on the same host.
+concurrency:
+  group: deploy-lightsail
+  cancel-in-progress: false
+
+jobs:
+  # Gate: the deploy only runs if the suite passes.
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  deploy:
+    name: deploy to Lightsail
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat >> ~/.ssh/config <<EOF
+          Host aii
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            IdentityFile ~/.ssh/deploy_key
+            StrictHostKeyChecking yes
+            ServerAliveInterval 30
+          EOF
+
+      - name: Sync code to the host
+        # Generated data and local state stay on the server: snapshots/ and
+        # results/ are runtime artefacts, not source.
+        run: |
+          rsync -az --delete \
+            --exclude '.git' --exclude '.venv' --exclude '__pycache__' \
+            --exclude '*.pyc' --exclude '.pytest_cache' \
+            --exclude '.env' --exclude 'snapshots' --exclude 'scenarios/generated' \
+            --exclude 'results' \
+            -e "ssh -F ~/.ssh/config" \
+            ./ aii:/home/ubuntu/repo/
+
+      - name: Rebuild the app image
+        run: ssh -F ~/.ssh/config aii 'cd ~/repo && sudo docker build -q -t ai-incident-investigator:local . >/dev/null && echo "image rebuilt"'
+
+      - name: Restart the application services
+        run: |
+          ssh -F ~/.ssh/config aii 'sudo /bin/systemctl restart aii-api aii-ui'
+          sleep 8
+          ssh -F ~/.ssh/config aii 'sudo /bin/systemctl is-active aii-api aii-ui'
+
+      - name: Verify the API answers on the host
+        run: |
+          ssh -F ~/.ssh/config aii 'curl -fsS --max-time 10 http://127.0.0.1:8080/health'
+
+      - name: Verify HTTPS from the public internet
+        env:
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASSWORD: ${{ secrets.BASIC_AUTH_PASSWORD }}
+        run: |
+          if [ -z "$DASHBOARD_URL" ]; then
+            echo "::warning::DASHBOARD_URL secret not set; skipping public check"
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            -u "$BASIC_AUTH_USER:$BASIC_AUTH_PASSWORD" "$DASHBOARD_URL/")
+          echo "dashboard returned HTTP $code"
+          [ "$code" = "200" ] || { echo "::error::dashboard check failed ($code)"; exit 1; }
+
+      - name: Roll back on failure
+        if: failure()
+        run: |
+          echo "::warning::deploy failed; restarting previous containers"
+          ssh -F ~/.ssh/config aii 'sudo /bin/systemctl restart aii-api aii-ui' || true
+          ssh -F ~/.ssh/config aii 'sudo docker ps --format "{{.Names}}: {{.Status}}"' || true

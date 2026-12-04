@@ -4,6 +4,11 @@ on:
   push:
     branches: [deploy]
   workflow_dispatch:
+    inputs:
+      rebuild_live_stack:
+        description: Rebuild the simulated microservice stack (target_app/infra changes)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -22,10 +27,14 @@ jobs:
     name: deploy to Lightsail
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+
+    env:
+      # Pushes always rebuild; a manual run can skip it.
+      REBUILD_LIVE: ${{ github.event_name == 'push' || inputs.rebuild_live_stack }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure SSH
         env:
@@ -66,6 +75,39 @@ jobs:
       - name: Rebuild the app image
         run: ssh -F ~/.ssh/config aii 'cd ~/repo && sudo docker build -q -t ai-incident-investigator:local . >/dev/null && echo "image rebuilt"'
 
+      - name: Rebuild the live microservice stack
+        # Rebuilds the five simulated services from target_app/ and re-applies
+        # the observability configs. `up -d` is idempotent: unchanged containers
+        # keep running, changed ones are recreated.
+        if: env.REBUILD_LIVE == 'true'
+        run: |
+          ssh -F ~/.ssh/config aii 'cd ~/repo && \
+            sudo docker compose -f infra/docker-compose.yml -f infra/compose.linux.yml \
+              up -d --build --remove-orphans 2>&1 | tail -20'
+
+      - name: Verify the live stack is healthy
+        if: env.REBUILD_LIVE == 'true'
+        run: |
+          # Every service must be running, and each service's own /health must
+          # answer. We deliberately do not gate on Prometheus "scrape targets
+          # up": the load generator keeps orders saturated, so a single scrape
+          # can exceed the 5s timeout even when the service is healthy.
+          ssh -F ~/.ssh/config aii 'cd ~/repo && \
+            bad=$(sudo docker compose -f infra/docker-compose.yml -f infra/compose.linux.yml \
+              ps --format "{{.Service}} {{.State}}" | grep -vc "running"); \
+            echo "non-running services: $bad"; \
+            [ "$bad" = "0" ] || { sudo docker compose -f infra/docker-compose.yml -f infra/compose.linux.yml ps; exit 1; }'
+          for i in $(seq 1 20); do
+            ok=$(ssh -F ~/.ssh/config aii \
+              'n=0; for p in 8000 8001 8002 8003 8004 8005; do \
+                 curl -fsS --max-time 10 -o /dev/null http://127.0.0.1:$p/health && n=$((n+1)); \
+               done; echo $n')
+            echo "attempt $i: healthy services = ${ok:-0}/6"
+            [ "${ok:-0}" -ge 6 ] && break
+            [ "$i" = "20" ] && { echo "::error::not all services reported healthy"; exit 1; }
+            sleep 6
+          done
+
       - name: Restart the application services
         run: |
           ssh -F ~/.ssh/config aii 'sudo /bin/systemctl restart aii-api aii-ui'
@@ -103,4 +145,5 @@ jobs:
         run: |
           echo "::warning::deploy failed; restarting previous containers"
           ssh -F ~/.ssh/config aii 'sudo /bin/systemctl restart aii-api aii-ui' || true
+          ssh -F ~/.ssh/config aii 'sudo docker compose -f ~/repo/infra/docker-compose.yml -f ~/repo/infra/compose.linux.yml ps' || true
           ssh -F ~/.ssh/config aii 'sudo docker ps --format "{{.Names}}: {{.Status}}"' || true

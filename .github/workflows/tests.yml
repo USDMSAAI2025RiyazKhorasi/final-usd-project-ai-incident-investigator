@@ -10,8 +10,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: true
+  # A called workflow (workflow_call) must not share the push-level group, or
+  # the caller and the standalone run cancel each other out.
+  group: tests-${{ github.event_name == 'workflow_call' && 'gate' || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
 
 jobs:
   pytest:

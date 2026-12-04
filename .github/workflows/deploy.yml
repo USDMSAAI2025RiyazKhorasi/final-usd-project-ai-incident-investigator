@@ -37,14 +37,17 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          cat >> ~/.ssh/config <<EOF
-          Host aii
-            HostName $DEPLOY_HOST
-            User $DEPLOY_USER
-            IdentityFile ~/.ssh/deploy_key
-            StrictHostKeyChecking yes
-            ServerAliveInterval 30
-          EOF
+          {
+            echo "Host aii"
+            echo "  HostName $DEPLOY_HOST"
+            echo "  User $DEPLOY_USER"
+            echo "  IdentityFile ~/.ssh/deploy_key"
+            echo "  StrictHostKeyChecking yes"
+            echo "  ServerAliveInterval 30"
+          } > ~/.ssh/config
+          chmod 600 ~/.ssh/config
+          # Fail fast and clearly if the key is not authorised on the host.
+          ssh -F ~/.ssh/config -o BatchMode=yes aii 'echo ssh-ok'
 
       - name: Sync code to the host
         # Generated data and local state stay on the server: snapshots/ and
@@ -64,7 +67,14 @@ jobs:
       - name: Restart the application services
         run: |
           ssh -F ~/.ssh/config aii 'sudo /bin/systemctl restart aii-api aii-ui'
-          sleep 8
+          for i in $(seq 1 20); do
+            if ssh -F ~/.ssh/config aii 'curl -fsS --max-time 5 http://127.0.0.1:8080/health' >/dev/null 2>&1; then
+              echo "API healthy after ${i} attempt(s)"
+              break
+            fi
+            [ "$i" = "20" ] && { echo "::error::API did not become healthy"; exit 1; }
+            sleep 3
+          done
           ssh -F ~/.ssh/config aii 'sudo /bin/systemctl is-active aii-api aii-ui'
 
       - name: Verify the API answers on the host

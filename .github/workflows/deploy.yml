@@ -128,17 +128,22 @@ jobs:
       - name: Verify HTTPS from the public internet
         env:
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
-          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
-          BASIC_AUTH_PASSWORD: ${{ secrets.BASIC_AUTH_PASSWORD }}
+          API_URL: ${{ secrets.API_URL }}
         run: |
+          # The demo endpoints are intentionally unauthenticated: the graded
+          # audience opens them directly, with no credentials to distribute.
           if [ -z "$DASHBOARD_URL" ]; then
             echo "::warning::DASHBOARD_URL secret not set; skipping public check"
             exit 0
           fi
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
-            -u "$BASIC_AUTH_USER:$BASIC_AUTH_PASSWORD" "$DASHBOARD_URL/")
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$DASHBOARD_URL/")
           echo "dashboard returned HTTP $code"
           [ "$code" = "200" ] || { echo "::error::dashboard check failed ($code)"; exit 1; }
+          if [ -n "$API_URL" ]; then
+            body=$(curl -fsS --max-time 30 "$API_URL/health")
+            echo "api /health: $body"
+            echo "$body" | grep -q '"ok":true' || { echo "::error::api health check failed"; exit 1; }
+          fi
 
       - name: Roll back on failure
         if: failure()

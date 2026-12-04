@@ -5,14 +5,18 @@ For a 10-day demo expect **~$8.60**; deleting the instance ends billing.
 
 ## Access
 
-| What | URL | Auth |
+| What | URL | Access |
 |---|---|---|
-| Dashboard | https://<STATIC_IP_DASHED>.sslip.io | basic auth |
-| API | https://api-<STATIC_IP_DASHED>.sslip.io | basic auth |
+| Dashboard | https://<STATIC_IP_DASHED>.sslip.io | open |
+| API | https://api-<STATIC_IP_DASHED>.sslip.io | open |
 
-Basic auth username: `demo`
-Password: generated at deploy time (not committed). Change it with
-`caddy hash-password --plaintext '<new>'` and update `/etc/caddy/Caddyfile`.
+The demo endpoints are intentionally unauthenticated so a graded audience can open
+them directly. **There is no real authentication behind them**: the dashboard's
+approval flow trusts an `X-User` header, so anyone with the URL can approve a
+remediation (which really runs `docker restart`) and can start investigations that
+spend Sarvam credit. Acceptable only for a short, supervised demo. To put the
+password back, use `deploy/Caddyfile.template` instead of `deploy/Caddyfile.open.template`
+and reload Caddy.
 
 SSH: `ssh -i ~/.ssh/<keyfile> ubuntu@<STATIC_IP>`
 

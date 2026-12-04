@@ -10,3 +10,9 @@ snapshots-live/
 scenarios/generated/
 results/*
 !results/.gitkeep
+
+# Local deployment artefacts (never commit generated configs or credentials)
+deploy/Caddyfile
+deploy/creds.txt
+*.pem
+*.key

@@ -1,0 +1,22 @@
+# Production/demo override for a Linux host (e.g. AWS Lightsail).
+#   docker compose -f compose.app.yml -f compose.demo.yml up -d --no-build
+# Differences from the base file:
+#   * binds published ports to 127.0.0.1 only; Caddy terminates TLS and proxies
+#   * adds the Linux host-gateway mapping so host.docker.internal resolves
+services:
+  api:
+    ports: !override
+      - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      INVESTIGATOR_DATABASE_URL: sqlite:///results/live/investigations.db
+      PROMETHEUS_URL: http://host.docker.internal:9090
+      ALERTMANAGER_URL: http://host.docker.internal:9093
+      LOKI_URL: http://host.docker.internal:3100
+
+  dashboard:
+    ports: !override
+      - "127.0.0.1:8501:8501"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

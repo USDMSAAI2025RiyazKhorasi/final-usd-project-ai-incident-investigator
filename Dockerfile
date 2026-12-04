@@ -2,7 +2,8 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app
 
 WORKDIR /app
 
@@ -14,12 +15,14 @@ RUN pip install --no-cache-dir -r requirements.txt \
 COPY --chown=investigator:investigator agent/ agent/
 COPY --chown=investigator:investigator backend/ backend/
 COPY --chown=investigator:investigator eval/ eval/
+COPY --chown=investigator:investigator knowledge/ knowledge/
+COPY --chown=investigator:investigator recorder/ recorder/
 COPY --chown=investigator:investigator scenarios/ scenarios/
 COPY --chown=investigator:investigator tools/ tools/
 COPY --chown=investigator:investigator ui/ ui/
 
-RUN mkdir -p /app/results/live /app/snapshots \
-    && chown -R investigator:investigator /app/results /app/snapshots
+RUN mkdir -p /app/results/live /app/snapshots /app/.streamlit \
+    && chown -R investigator:investigator /app/results /app/snapshots /app/.streamlit
 
 USER investigator
 

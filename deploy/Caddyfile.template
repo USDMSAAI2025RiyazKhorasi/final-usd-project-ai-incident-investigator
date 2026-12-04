@@ -1,0 +1,36 @@
+# Caddy reverse proxy for the AI Incident Investigator graded demo.
+# Replace HASH_PLACEHOLDER with the bcrypt hash from `caddy hash-password`.
+# TLS is issued automatically by Let's Encrypt for the sslip.io hostname.
+{
+	email admin@example.com
+}
+
+# Streamlit dashboard (operator UI)
+98-94-229-120.sslip.io {
+	encode zstd gzip
+	basic_auth {
+		demo HASH_PLACEHOLDER
+	}
+	reverse_proxy 127.0.0.1:8501 {
+		# Streamlit needs websocket upgrades
+		header_up Host {host}
+		transport http {
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+}
+
+# Backend API (used by the dashboard internally, exposed for curl/debug)
+api-98-94-229-120.sslip.io {
+	encode zstd gzip
+	basic_auth {
+		demo HASH_PLACEHOLDER
+	}
+	reverse_proxy 127.0.0.1:8080 {
+		transport http {
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+}

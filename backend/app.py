@@ -26,6 +26,7 @@ from pathlib import Path
 
 import yaml
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException
+from pydantic import BaseModel, Field
 
 from agent.common import Result
 from agent.gate import load_policy
@@ -53,11 +54,17 @@ def _configured_path(name: str, default: Path) -> Path:
 
 LIVE_DIR = _configured_path("AII_LIVE_RESULTS_DIR", ROOT / "results" / "live")
 OUT = _configured_path("AII_LIVE_INVESTIGATION_DIR", LIVE_DIR / "investigations")
+CONFIGS = {path.stem for path in (ROOT / "eval" / "configs").glob("*.yaml")}
 USERS = yaml.safe_load((ROOT / "agent" / "users.yaml").read_text())
 _lock = threading.Lock()
 INV: dict[str, dict] = {}            # id -> {status, key, result, approvals, env, snapshot}
 STORE = InvestigationStore.from_env()
 log = logging.getLogger(__name__)
+
+
+class SnapshotRequest(BaseModel):
+    snapshot: str = Field(min_length=1)
+    config: str = "C2"
 
 
 def _view(i: dict) -> dict:
@@ -276,13 +283,15 @@ def alerts(payload: dict):
 
 
 @app.post("/investigations/snapshot")
-def from_snapshot(body: dict):
-    snap = Path(body["snapshot"])
+def from_snapshot(body: SnapshotRequest):
+    snap = Path(body.snapshot)
     snap = snap if snap.is_absolute() else ROOT / snap
     if not (snap / "alert.json").exists():
         raise HTTPException(404, f"no snapshot at {snap}")
+    if body.config not in CONFIGS:
+        raise HTTPException(422, f"unknown config {body.config}")
     inv_id = f"inv-{snap.name}-{uuid.uuid4().hex[:4]}"
-    _start(inv_id, SnapshotBackend(snap), lambda: SimulatedEnvironment(snap), body.get("config", "C2"),
+    _start(inv_id, SnapshotBackend(snap), lambda: SimulatedEnvironment(snap), body.config,
            f"snapshot|{snap.name}|{inv_id}", str(snap))
     return {"id": inv_id}
 

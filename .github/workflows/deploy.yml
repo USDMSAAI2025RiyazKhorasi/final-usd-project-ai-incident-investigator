@@ -52,13 +52,15 @@ jobs:
       - name: Sync code to the host
         # Generated data and local state stay on the server: snapshots/ and
         # results/ are runtime artefacts, not source.
+        # rsync does not run a login shell, so use an absolute path for the
+        # ssh config rather than relying on "~".
         run: |
           rsync -az --delete \
             --exclude '.git' --exclude '.venv' --exclude '__pycache__' \
             --exclude '*.pyc' --exclude '.pytest_cache' \
             --exclude '.env' --exclude 'snapshots' --exclude 'scenarios/generated' \
             --exclude 'results' \
-            -e "ssh -F ~/.ssh/config" \
+            -e "ssh -F $HOME/.ssh/config" \
             ./ aii:/home/ubuntu/repo/
 
       - name: Rebuild the app image

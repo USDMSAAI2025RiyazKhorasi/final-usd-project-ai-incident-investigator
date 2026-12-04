@@ -1,0 +1,27 @@
+{
+	email admin@example.com
+}
+
+# Streamlit dashboard (operator UI)
+98-94-229-120.sslip.io {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8501 {
+		# Streamlit needs websocket upgrades
+		header_up Host {host}
+		transport http {
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+}
+
+# Backend API (used by the dashboard internally, exposed for curl/debug)
+api-98-94-229-120.sslip.io {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8080 {
+		transport http {
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+}

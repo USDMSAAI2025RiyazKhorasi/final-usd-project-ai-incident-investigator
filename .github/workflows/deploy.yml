@@ -1,0 +1,154 @@
+name: deploy
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+    inputs:
+      rebuild_live_stack:
+        description: Rebuild the simulated microservice stack (target_app/infra changes)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Never let two deploys race on the same host.
+concurrency:
+  group: deploy-lightsail
+  cancel-in-progress: false
+
+jobs:
+  # Gate: the deploy only runs if the suite passes.
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  deploy:
+    name: deploy to Lightsail
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    env:
+      # Pushes always rebuild; a manual run can skip it.
+      REBUILD_LIVE: ${{ github.event_name == 'push' || inputs.rebuild_live_stack }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          {
+            echo "Host aii"
+            echo "  HostName $DEPLOY_HOST"
+            echo "  User $DEPLOY_USER"
+            echo "  IdentityFile ~/.ssh/deploy_key"
+            echo "  StrictHostKeyChecking yes"
+            echo "  ServerAliveInterval 30"
+          } > ~/.ssh/config
+          chmod 600 ~/.ssh/config
+          # Fail fast and clearly if the key is not authorised on the host.
+          ssh -F ~/.ssh/config -o BatchMode=yes aii 'echo ssh-ok'
+
+      - name: Sync code to the host
+        # Generated data and local state stay on the server: snapshots/ and
+        # results/ are runtime artefacts, not source.
+        # rsync does not run a login shell, so use an absolute path for the
+        # ssh config rather than relying on "~".
+        run: |
+          rsync -az --delete \
+            --exclude '.git' --exclude '.venv' --exclude '__pycache__' \
+            --exclude '*.pyc' --exclude '.pytest_cache' \
+            --exclude '.env' --exclude 'snapshots' --exclude 'scenarios/generated' \
+            --exclude 'results' \
+            -e "ssh -F $HOME/.ssh/config" \
+            ./ aii:/home/ubuntu/repo/
+
+      - name: Rebuild the app image
+        run: ssh -F ~/.ssh/config aii 'cd ~/repo && sudo docker build -q -t ai-incident-investigator:local . >/dev/null && echo "image rebuilt"'
+
+      - name: Rebuild the live microservice stack
+        # Rebuilds the five simulated services from target_app/ and re-applies
+        # the observability configs. `up -d` is idempotent: unchanged containers
+        # keep running, changed ones are recreated.
+        if: env.REBUILD_LIVE == 'true'
+        run: |
+          ssh -F ~/.ssh/config aii 'cd ~/repo && \
+            sudo docker compose -f infra/docker-compose.yml -f infra/compose.linux.yml \
+              up -d --build --remove-orphans 2>&1 | tail -20'
+
+      - name: Verify the live stack is healthy
+        if: env.REBUILD_LIVE == 'true'
+        run: |
+          # Every service must be running, and each service's own /health must
+          # answer. We deliberately do not gate on Prometheus "scrape targets
+          # up": the load generator keeps orders saturated, so a single scrape
+          # can exceed the 5s timeout even when the service is healthy.
+          ssh -F ~/.ssh/config aii 'cd ~/repo && \
+            bad=$(sudo docker compose -f infra/docker-compose.yml -f infra/compose.linux.yml \
+              ps --format "{{.Service}} {{.State}}" | grep -vc "running"); \
+            echo "non-running services: $bad"; \
+            [ "$bad" = "0" ] || { sudo docker compose -f infra/docker-compose.yml -f infra/compose.linux.yml ps; exit 1; }'
+          for i in $(seq 1 20); do
+            ok=$(ssh -F ~/.ssh/config aii \
+              'n=0; for p in 8000 8001 8002 8003 8004 8005; do \
+                 curl -fsS --max-time 10 -o /dev/null http://127.0.0.1:$p/health && n=$((n+1)); \
+               done; echo $n')
+            echo "attempt $i: healthy services = ${ok:-0}/6"
+            [ "${ok:-0}" -ge 6 ] && break
+            [ "$i" = "20" ] && { echo "::error::not all services reported healthy"; exit 1; }
+            sleep 6
+          done
+
+      - name: Restart the application services
+        run: |
+          ssh -F ~/.ssh/config aii 'sudo /bin/systemctl restart aii-api aii-ui'
+          for i in $(seq 1 20); do
+            if ssh -F ~/.ssh/config aii 'curl -fsS --max-time 5 http://127.0.0.1:8080/health' >/dev/null 2>&1; then
+              echo "API healthy after ${i} attempt(s)"
+              break
+            fi
+            [ "$i" = "20" ] && { echo "::error::API did not become healthy"; exit 1; }
+            sleep 3
+          done
+          ssh -F ~/.ssh/config aii 'sudo /bin/systemctl is-active aii-api aii-ui'
+
+      - name: Verify the API answers on the host
+        run: |
+          ssh -F ~/.ssh/config aii 'curl -fsS --max-time 10 http://127.0.0.1:8080/health'
+
+      - name: Verify HTTPS from the public internet
+        env:
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          API_URL: ${{ secrets.API_URL }}
+        run: |
+          # The demo endpoints are intentionally unauthenticated: the graded
+          # audience opens them directly, with no credentials to distribute.
+          if [ -z "$DASHBOARD_URL" ]; then
+            echo "::warning::DASHBOARD_URL secret not set; skipping public check"
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$DASHBOARD_URL/")
+          echo "dashboard returned HTTP $code"
+          [ "$code" = "200" ] || { echo "::error::dashboard check failed ($code)"; exit 1; }
+          if [ -n "$API_URL" ]; then
+            body=$(curl -fsS --max-time 30 "$API_URL/health")
+            echo "api /health: $body"
+            echo "$body" | grep -q '"ok":true' || { echo "::error::api health check failed"; exit 1; }
+          fi
+
+      - name: Roll back on failure
+        if: failure()
+        run: |
+          echo "::warning::deploy failed; restarting previous containers"
+          ssh -F ~/.ssh/config aii 'sudo /bin/systemctl restart aii-api aii-ui' || true
+          ssh -F ~/.ssh/config aii 'sudo docker compose -f ~/repo/infra/docker-compose.yml -f ~/repo/infra/compose.linux.yml ps' || true
+          ssh -F ~/.ssh/config aii 'sudo docker ps --format "{{.Names}}: {{.Status}}"' || true

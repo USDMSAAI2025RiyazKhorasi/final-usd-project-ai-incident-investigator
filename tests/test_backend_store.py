@@ -179,3 +179,29 @@ def test_backend_restores_pending_snapshot_approval_after_restart(monkeypatch, t
     assert any(event["event"] == "approved" for event in final.json()["audit"])
     final_report_path = tmp_path / "investigations" / inv_id / "final_report.md"
     assert "₹1.00" in final_report_path.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("body", [{}, {"config": "C2"}, {"snapshot": ""}])
+def test_snapshot_investigation_rejects_missing_snapshot(monkeypatch, tmp_path, body):
+    store = InvestigationStore(f"sqlite:///{(tmp_path / 'api.db').as_posix()}")
+    monkeypatch.setattr(backend_app, "STORE", store)
+
+    with TestClient(backend_app.app) as client:
+        response = client.post("/investigations/snapshot", json=body)
+
+    assert response.status_code == 422
+
+
+def test_snapshot_investigation_rejects_unknown_config(monkeypatch, tmp_path, snapshot_dir):
+    snapshot = sorted(snapshot_dir.glob("*/sc-*"))[0]
+    store = InvestigationStore(f"sqlite:///{(tmp_path / 'api.db').as_posix()}")
+    monkeypatch.setattr(backend_app, "STORE", store)
+
+    with TestClient(backend_app.app) as client:
+        response = client.post(
+            "/investigations/snapshot",
+            json={"snapshot": str(snapshot), "config": "Z9"},
+        )
+
+    assert response.status_code == 422
+    assert "unknown config" in response.json()["detail"]

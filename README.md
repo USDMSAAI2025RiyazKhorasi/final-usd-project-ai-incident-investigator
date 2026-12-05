@@ -284,9 +284,7 @@ results/     Evaluation outputs and research artifacts
 4. **Add specialist decision agents** — Evaluate risk assessment, change impact analysis, and incident prioritization agents individually against the existing baselines.
 5. **Add LangSmith observability** — Trace agent steps, tool calls, latency, cost, and evaluation results with sensitive data redaction and configurable retention.
 6. **Expand real-time ingestion** — Correlate and deduplicate events from multiple monitoring systems into a shared incident timeline.
-7. **Broaden model compatibility** — Add conformance tests for structured outputs, tool calls, latency, and cost across hosted and local models such as Gemini, Ollama, and vLLM.
-8. **Improve production readiness** — Add OIDC/SSO, production-grade RBAC, managed secret storage, tenant isolation, and configurable audit retention.
-9. **Strengthen remediation controls** — Explore canary actions, automatic rollback triggers, and longer verification windows while retaining genuine human approval.
+7. **Strengthen remediation controls** — Explore canary actions, automatic rollback triggers, and longer verification windows while retaining genuine human approval.
 
 ---
 

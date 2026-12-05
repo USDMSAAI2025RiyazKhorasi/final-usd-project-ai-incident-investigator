@@ -276,16 +276,69 @@ results/     Evaluation outputs and research artifacts
 
 ---
 
-## 🙏 Acknowledgments
+## 🔭 Future Enhancements
 
-Built as a University of San Diego MS in Applied Artificial Intelligence capstone using open-source tools including LangGraph, FastAPI, Streamlit, and Prometheus.
+1. **Complete empirical validation** — Run the full test matrix, collect genuine labels from two independent annotators, and complete the authorized live-remediation trials.
+2. **Evolve the agentic workflow** — Extend the current supervisor, specialists, and critic with bounded adaptive planning, while keeping tool, time, and cost limits.
+3. **Add enterprise integrations** — Start with a read-only Splunk or Datadog connector, then consider Elasticsearch, Confluence runbooks, and ServiceNow ticket workflows with approval gates.
+4. **Add specialist decision agents** — Evaluate risk assessment, change impact analysis, and incident prioritization agents individually against the existing baselines.
+5. **Add LangSmith observability** — Trace agent steps, tool calls, latency, cost, and evaluation results with sensitive data redaction and configurable retention.
+6. **Expand real-time ingestion** — Correlate and deduplicate events from multiple monitoring systems into a shared incident timeline.
+7. **Broaden model compatibility** — Add conformance tests for structured outputs, tool calls, latency, and cost across hosted and local models such as Gemini, Ollama, and vLLM.
+8. **Improve production readiness** — Add OIDC/SSO, production-grade RBAC, managed secret storage, tenant isolation, and configurable audit retention.
+9. **Strengthen remediation controls** — Explore canary actions, automatic rollback triggers, and longer verification windows while retaining genuine human approval.
 
 ---
 
+## 📚 Research & Documentation
+
+**Research question:** Does an evidence-validated, critic-driven multi-agent architecture improve root-cause identification accuracy and decision reliability compared with a single-agent approach?
+
+- [Dataset design, splits, and validation](DATASET.md)
+- [Evaluation configurations](eval/configs/)
+- [Frozen evaluation inputs and hashes](results/freeze.json)
+- [Limited test-matrix projection](results/test-matrix-projection.json) — based on a narrow smoke sample; not a substitute for full-test results
+- [Live-remediation trial manifest](eval/live_remediation_manifest.yaml)
+- [Blind evidence-label sample](results/annotations/items.jsonl)
+
+Synthetic annotation data is kept separate and is for pipeline testing only. It must not be presented as human-label study evidence.
+
+---
+
+## 📞 Contact & Collaboration
+
+### Project Team
+
+| Team member | Role | Contact |
+|---|---|---|
+| **Sourangshu Pal** | Senior Visual Computing Engineer | [Email](mailto:spal@sandiego.edu) · LinkedIn: `sourangshu.pal` · [GitHub](https://github.com/sourangshupal) |
+| **Riyaz Khorasi** | Senior Data Scientist – Gen AI | [Email](mailto:rkhorasi@sandiego.edu) · LinkedIn: `riyazkhorasi` · [GitHub](https://github.com/Riyazmk1995) |
+| **Tanvi Singh** | Software Engineer | [Email](mailto:tanvisingh@sandiego.edu) · LinkedIn: `tanvisingh` · [GitHub](https://github.com/tanvisingh-11) |
+
+### Academic Institution
+
+🎓 **University of San Diego** · MS in Applied Artificial Intelligence · AAI-590 Capstone Project
+
 <div align="center">
+
+### 💖 Built with Passion
+
+**Sourangshu Pal · Riyaz Khorasi · Tanvi Singh**
 
 **University of San Diego | MS in Applied Artificial Intelligence**
 
-**AI Incident Investigator**
+*Evidence-driven incident response through responsible AI.*
 
 </div>
+
+---
+
+## ⚠️ Disclaimer
+
+This project is for educational and research purposes. It is not a production incident-response service.
+
+- Dataset and offline-provider results are simulated and do not establish production performance.
+- The test smoke and projection do not replace the full evaluation matrix.
+- Live remediation must run only in the isolated, authorized study environment and requires genuine human approval.
+- Do not use the demo identity or expose the dashboard/API to untrusted networks.
+- Keep provider credentials private and never commit them to the repository.

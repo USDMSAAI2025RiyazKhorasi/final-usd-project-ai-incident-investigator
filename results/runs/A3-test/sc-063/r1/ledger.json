@@ -1,0 +1,52 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e3",
+  "resolved_by_critic": "e3 is not a contradiction to h1 because h1 already identifies the root cause as the bank dependency failure in payments, and e3 merely confirms that gateway errors are downstream symptoms of that same root cause."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The e4 metric showing payments error_rate rose first is expected because the payments service itself is the root cause; the subsequent orders and gateway errors are downstream symptoms, not contradictions to h5."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e5",
+  "resolved_by_critic": "The e5 and e15 metrics show dependency_up remained 1.00 because the bank gateway returned 401 Unauthorized rather than a network timeout or outage, so the dependency was technically reachable but rejected the request due to the expired token."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e6",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e10",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e11",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e16",
+  "resolved_by_critic": null
+ }
+]

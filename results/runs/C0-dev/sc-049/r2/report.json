@@ -1,0 +1,166 @@
+{
+  "investigation_id": "C0-sc-049-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "notifications",
+    "cause_type": "dependency_unavailable",
+    "description": "The notifications service cannot connect to its redis dependency, which started at 07:50:10 UTC and caused a 5xx error rate spike.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "notifications",
+      "cause_type": "dependency_unavailable",
+      "description": "The notifications service cannot connect to its redis dependency, which started at 07:50:10 UTC and caused a 5xx error rate spike.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders error rate rose at 07:50:25 after notifications failed, but this is a downstream effect of the notifications failure.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 3.0,
+    "combined": 0.8417305368015218
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e5",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-5e97a2e1",
+    "idempotency_key": "5e2fc854180523d6",
+    "action": "restart",
+    "target": "redis",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-fd4",
+      "previous_deploy_id": "d-50b",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:26:30.090262Z",
+    "expires_at": "2026-12-05T07:41:30.090262Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The notifications service began failing at 07:50:10 UTC because it could not connect to its redis dependency (connection refused). This caused its error rate to spike to 0.702 and triggered the HighErrorRate alert. The orders service error rate rose later at 07:50:25 as a downstream effect, since orders calls notifications. No recent code or config change in notifications caused this.",
+  "timeline": [
+    {
+      "t": 0.648,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.938,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.185,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.632,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.21,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.632,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.339,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.958,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 5.412,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.634,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 6.634,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 6.634,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 6.634,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 6.634,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    }
+  ],
+  "outcome": null
+}

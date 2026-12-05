@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e9",
+  "resolved_by_critic": "The dependency_up metric remaining at 1.00 does not rule out a transient or partial bank failure that still caused the payments error_rate spike at 23:50:55; the metric may not capture brief dependency unavailability."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": "The payments dependency_up metric remained at 1.00 because the failure mode is a transient or authenticated error (such as a credential mismatch or bank API rejection) that does not register as a full dependency outage in that specific metric, so the lack of a sustained departure does not invalidate"
+ }
+]

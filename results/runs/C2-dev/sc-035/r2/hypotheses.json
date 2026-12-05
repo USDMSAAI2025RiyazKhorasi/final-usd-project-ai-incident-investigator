@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "A code change in a recent release introduced a bug in gateway that causes 5xx errors, because the error rate spike started at the gateway and no upstream or downstream service shows a prior anomaly.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing a dependency failure (e.g., postgres or one of its downstream services) that causes gateway to see 5xx errors when it calls orders.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' database queries became slow or timed out, leading to gateway 5xx errors on the orders call path.",
+  "created_by": "supervisor"
+ }
+]

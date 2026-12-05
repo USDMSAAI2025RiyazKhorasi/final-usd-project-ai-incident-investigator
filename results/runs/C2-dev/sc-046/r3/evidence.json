@@ -1,0 +1,371 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Inventory showed 3x ERROR first 10:43:30 last 10:45:05 for 'retrying request after transient error: read ECONNRESET' and 3x ERROR first 10:43:55 last 10:45:15 for 'cache refresh failed: upstream returned 503 (will retry)', with 8x ERROR first 10:44:00 last 10:45:55 for 'metrics exporter push failed: context deadline exceeded', indicating an initial error spike at 10:43:30.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:27:57.931793Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\search_logs-e56e4eb3d73241f8.json",
+   "raw_hash": "e56e4eb3d73241f85ac7fc25fee60123da49cd105104a66546a392bcb5015a6f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The logs show errors in inventory (ECONNRESET, cache 503, metrics exporter deadline exceeded) but do not contain any explicit evidence of slow PostgreSQL queries in the inventory service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Orders first error was 1x ERROR first 10:44:25 last 10:44:25 for 'POST /orders 500 231ms', which is after the inventory spike at 10:43:30, consistent with downstream impact.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:27:59.560324Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\search_logs-f55e3a3934934adc.json",
+   "raw_hash": "f55e3a3934934adc5b89fff5bfb33515171848af90fb6d18e5d390c256622728",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The orders service logs show errors and timeouts from upstream (payments), which are symptoms of downstream impact rather than evidence of inventory database performance issues, and the single GC pause in orders is unrelated to the hypothesized inventory root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "Orders logs (c7) do not show any 'inventory timeout' or 'inventory retry' patterns in the 10:43:00-10:45:00 window, and the first orders error at 10:44:25 is a generic 500 rather than an explicit inventory failure.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:27:57.931793Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\search_logs-e56e4eb3d73241f8.json",
+   "raw_hash": "e56e4eb3d73241f85ac7fc25fee60123da49cd105104a66546a392bcb5015a6f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['inventory timeout', 'inventory retry', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "Orders logs show no evidence of a payments CPU surge or retry storm from orders; the only orders-related error is 'gave up on payments after upstream timeout' at 10:45:35, which is later and points to payments as a downstream victim, not the root cause.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:27:59.560324Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\search_logs-f55e3a3934934adc.json",
+   "raw_hash": "f55e3a3934934adc5b89fff5bfb33515171848af90fb6d18e5d390c256622728",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The orders service logs show it is experiencing upstream timeouts from payments and its own 500 errors, which indicates orders is a downstream victim of the payments service slowdown rather than the root cause of resource exhaustion in payments.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory error_rate went up at 10:43:30 (normal 0.003, now 0.035), the earliest anomaly, before any downstream service was affected.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:28:05.193849Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\scan_anomalies-efe619acd57c6156.json",
+   "raw_hash": "efe619acd57c6156b4e7c54e004c8155634ba5b55aac33d297a344a1c0c73871",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows inventory's error rate spiking at 10:43:30, followed by downstream latency and error increases in orders, payments, and gateway, which is consistent with inventory's database performance causing the observed cascade.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "inventory latency_p95 showed no sustained departure from normal (max 0.066 vs normal 0.052), so the error spike was not accompanied by latency degradation.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:28:06.282844Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\query_metrics-442e7008825622fa.json",
+   "raw_hash": "442e7008825622fa02942a8b1a3e3e8ca9677d64125d318d905c88321b255530",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The inventory service's p95 latency shows a sustained increase from the normal baseline of 0.052s to around 0.061s starting around 10:41 and persisting past 10:45, which is consistent with the hypothesis that database performance degradation in inventory began around 10:43:30 and caused downstream i",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory error_rate departed at 10:43:30 with max 0.039, confirming a failure at that time.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T08:28:06.600785Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\query_metrics-fe45fc6576b9439e.json",
+   "raw_hash": "fe45fc6576b9439e992f141dedc9f05c28a063deebd4e6f0f34d19d580bce5c0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The error rate in inventory started increasing from 10:41:05 and peaked around 10:45:50, which is consistent with the hypothesis that inventory's database performance issues around 10:43:30 caused its error rate to spike and propagate downstream.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "inventory db_pool_in_use showed no sustained departure from normal (max 5.23 vs normal 3.99), so resource exhaustion in the connection pool is not supported by the data.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:28:06.902240Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\query_metrics-d87968ff6cd86448.json",
+   "raw_hash": "d87968ff6cd86448ac50b83d00b44b710f7be7190202ea86bb0f83c2fcaafb7f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The metric shows the database connection pool in use for inventory remained within normal bounds and did not spike around 10:43:30, so it does not support or contradict a database performance root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate and latency_p95 departed at 10:43:45 and 10:43:55 respectively, which is after inventory's 10:43:30 error spike, so orders' issues are downstream symptoms rather than the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:28:05.193849Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\scan_anomalies-efe619acd57c6156.json",
+   "raw_hash": "efe619acd57c6156b4e7c54e004c8155634ba5b55aac33d297a344a1c0c73871",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['s 10:43:30 error spike, so orders']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments cpu went up at 10:44:00, after inventory's 10:43:30 error spike and orders' 10:43:45 error spike, so payments CPU surge is a downstream effect, not the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:28:05.193849Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\scan_anomalies-efe619acd57c6156.json",
+   "raw_hash": "efe619acd57c6156b4e7c54e004c8155634ba5b55aac33d297a344a1c0c73871",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['s 10:43:30 error spike and orders']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows inventory is called by orders and depends on postgres, so a database_performance issue in inventory would directly cause downstream latency and error increases in orders.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:28:09.796628Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call and dependency relationships and does not contain any timing, error, or performance data about the inventory service or its database.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The only inventory release in the last 72 hours is d-3ad at 2026-10-12 03:41:00, which is well before the 10:43:30 incident time.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:28:10.071152Z",
+   "data_start": "2026-10-11T10:46:04Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\list_deploys-b49eb14dcb725dd9.json",
+   "raw_hash": "b49eb14dcb725dd9e9968c1f0e5c1bbe23f746ba861ffdbc4c39a01b6a1e4e6c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['43', '30']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit diff for inventory release d-3ad (be8f31cfb5) only changes app/handlers/cart.py with a 'fix: handle empty cart', which is a minor code change unlikely to cause a database performance degradation at 10:43:30.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "be8f31cfb5"
+   },
+   "called_at": "2026-12-05T08:28:10.350400Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\get_commit_diff-ac521a04eb479521.json",
+   "raw_hash": "ac521a04eb47952171e808a937866634007845699cfd9c1a07c3070b10e3e49f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['10', '43', '30']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is d-06f at 2026-10-12 03:41:00, which is also well before the incident and only adds a 'feat: add request id to logs', a config_change or code_change unlikely to cause the inventory error_rate jump.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:28:10.581759Z",
+   "data_start": "2026-10-11T10:46:04Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-046\\r3\\raw\\list_deploys-10461f8f3ace8ea8.json",
+   "raw_hash": "10461f8f3ace8ea87423f50a01bd654c377389a79679a784d9a54034b45b39dd",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data for the orders service only shows a log enhancement from over 11 hours before the incident and contains no information about the inventory service or its database performance.",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "A config change reduced bank_timeout_ms from 2000 to 50, causing all bank calls to time out and triggering a 5xx error spike.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank external API is timing out, which could be interpreted as the bank being unavailable.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders error_rate rose at 01:14:30, but this is downstream of payments and likely a symptom.",
+  "created_by": "single"
+ }
+]

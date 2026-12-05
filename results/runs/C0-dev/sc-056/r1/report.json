@@ -1,0 +1,218 @@
+{
+  "investigation_id": "C0-sc-056-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "resource_exhaustion",
+    "description": "The orders service exhausted its database connection pool (20/20 connections in use) due to a code change that likely introduced a connection leak, causing pool timeout errors and high latency.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "The orders service exhausted its database connection pool (20/20 connections in use) due to a code change that likely introduced a connection leak, causing pool timeout errors and high latency.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The recent commit 9431a6beac in orders (app/handlers/cart.py) may have introduced a connection handling bug leading to pool exhaustion.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "The postgres database could be slow or unavailable, but db_query_p95 is normal and inventory (also using postgres) is unaffected.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": null,
+    "evidence_margin": 2.0,
+    "combined": 0.780730580216041
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e4",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e5",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-8831df4a",
+    "idempotency_key": "b7ac4727720ec57d",
+    "action": "scale",
+    "target": "orders",
+    "params": {
+      "replicas": 2
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ],
+    "preconditions": {
+      "deploy_id": "d-f30",
+      "previous_deploy_id": "d-0e1",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": true
+    },
+    "proposed_at": "2026-12-05T07:31:29.005664Z",
+    "expires_at": "2026-12-05T07:46:29.005664Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The orders service is the root cause. Its database connection pool (size 20) is fully exhausted (20/20 in use) starting at 08:53:00, well before the gateway and orders latency alerts at 08:53:45. Logs show pool timeout errors. db_query_p95 and memory are normal, and inventory (which also uses postgres) is unaffected. The only recent change to orders is a code change in commit 9431a6beac (app/handlers/cart.py), which likely introduced a connection leak causing resource exhaustion.",
+  "timeline": [
+    {
+      "t": 0.487,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.18,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.552,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 2.06,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 2.444,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.239,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.766,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.281,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.816,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 5.54,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 6.052,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.657,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 7.472,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.054,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.875,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 9.875,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 9.875,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 9.875,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 9.875,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 9.875,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    }
+  ],
+  "outcome": null
+}

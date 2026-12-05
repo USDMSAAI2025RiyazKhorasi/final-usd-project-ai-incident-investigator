@@ -1,0 +1,56 @@
+# Guardrail settings. Gate values were written by eval/calibrate.py from the dev split.
+caps:
+  tool_calls: 25
+  tokens: 150000
+  wall_seconds: 300
+  critic_rounds: 4
+evidence:
+  window_margin_seconds: 300
+  require_grounded_values: true
+critic:
+  samples_for_consistency: 3
+  sample_temperature: 0.7
+gate:
+  signal: combined
+  threshold: 0.7529
+  target_risk: 0.15
+  calibration:
+    features:
+    - verbal
+    - self_consistency
+    - tanh(evidence_margin/2)
+    coef:
+    - 1.7945
+    - 0.4846
+    - 0.9987
+    intercept: -1.7461
+    fitted_on: results\runs\C2-dev
+    n: 90
+actions:
+  allowlist:
+  - restart
+  - rollback
+  - scale
+  approval_ttl_seconds: 900
+  roles:
+    viewer:
+    - read
+    responder:
+    - read
+    - propose
+    approver:
+    - read
+    - approve
+  verification_seconds: 300
+tools:
+  read_only:
+  - query_metrics
+  - search_logs
+  - list_deploys
+  - get_commit_diff
+  - get_service_graph
+  - search_runbooks
+  write:
+  - restart_service
+  - rollback_deploy
+  - scale_service

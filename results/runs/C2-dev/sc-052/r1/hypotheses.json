@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders is experiencing a memory leak or memory pressure that started at 04:19:45 and caused its own latency to rise before gateway was affected.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' database queries to postgres became slow around 04:19:50, increasing memory and latency as the service retries or buffers.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "a recent code change in orders introduced a memory regression or inefficient query path that began at 04:19:45.",
+  "created_by": "supervisor"
+ }
+]

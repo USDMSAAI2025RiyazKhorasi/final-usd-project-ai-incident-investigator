@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications could not connect to its redis dependency (connection refused), causing a spike in 5xx errors starting at 00:57:40 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "orders error_rate spiked at 00:57:40, but this is a downstream effect of notifications failing, not the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "notifications",
+  "cause_type": "resource_exhaustion",
+  "description": "notifications could have run out of a resource, but CPU, memory, and disk all remained normal.",
+  "created_by": "single"
+ }
+]

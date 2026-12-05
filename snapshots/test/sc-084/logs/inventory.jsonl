@@ -1,0 +1,114 @@
+{"ts": "2026-10-25T12:04:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 31ms", "trace_id": "4a758e4d790f90b3"}
+{"ts": "2026-10-25T12:04:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 35ms", "trace_id": "923c908f01e7c7e4"}
+{"ts": "2026-10-25T12:04:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 29ms", "trace_id": "c0707518a610af7c"}
+{"ts": "2026-10-25T12:04:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 58ms", "trace_id": "6dc75811ca2848a9"}
+{"ts": "2026-10-25T12:04:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 49ms", "trace_id": "8c33f631cc85a0aa"}
+{"ts": "2026-10-25T12:04:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 44ms", "trace_id": "585f9805274a2240"}
+{"ts": "2026-10-25T12:04:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 57ms", "trace_id": "bf1db6f486f88f7f"}
+{"ts": "2026-10-25T12:04:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 30ms", "trace_id": "95b8737273735ffc"}
+{"ts": "2026-10-25T12:04:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 41ms", "trace_id": "3cb81b0f38d64fdf"}
+{"ts": "2026-10-25T12:04:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 56ms", "trace_id": "f0dc01e61a5bfc35"}
+{"ts": "2026-10-25T12:04:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 28ms", "trace_id": "35cf96252179c079"}
+{"ts": "2026-10-25T12:04:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 63ms", "trace_id": "a7b54473750f665a"}
+{"ts": "2026-10-25T12:05:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 35ms", "trace_id": "b62d6b9384932a9d"}
+{"ts": "2026-10-25T12:05:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 31ms", "trace_id": "afc499c3aeb1df40"}
+{"ts": "2026-10-25T12:05:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 55ms", "trace_id": "2a1c8199fc11090e"}
+{"ts": "2026-10-25T12:05:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 35ms", "trace_id": "7fc32e977ce57e64"}
+{"ts": "2026-10-25T12:05:15.150Z", "service": "inventory", "level": "WARN", "message": "slow request to /health took 363ms", "trace_id": "d84c000c275f6871"}
+{"ts": "2026-10-25T12:05:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 38ms", "trace_id": "1e65fe19d92ba4d1"}
+{"ts": "2026-10-25T12:05:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 36ms", "trace_id": "79e2c3199381a134"}
+{"ts": "2026-10-25T12:05:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 40ms", "trace_id": "a68f1ad44b14cbe0"}
+{"ts": "2026-10-25T12:05:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 57ms", "trace_id": "760a137affd13eea"}
+{"ts": "2026-10-25T12:05:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 60ms", "trace_id": "b2d3e9ddcfecffb6"}
+{"ts": "2026-10-25T12:05:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 47ms", "trace_id": "6bf739605d6848e2"}
+{"ts": "2026-10-25T12:05:50.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 34ms", "trace_id": "7f5b8a2924529232"}
+{"ts": "2026-10-25T12:05:55.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 49ms", "trace_id": "1bec73c43df261c5"}
+{"ts": "2026-10-25T12:05:55.150Z", "service": "inventory", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "bd89f0540bd5baf6"}
+{"ts": "2026-10-25T12:06:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 56ms", "trace_id": "210b5c9d6a0310f5"}
+{"ts": "2026-10-25T12:06:00.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "2fdef17b59e71853"}
+{"ts": "2026-10-25T12:06:05.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 47ms", "trace_id": "71e5934b83e0507a"}
+{"ts": "2026-10-25T12:06:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 26ms", "trace_id": "7a5e5364e90b15e2"}
+{"ts": "2026-10-25T12:06:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 32ms", "trace_id": "1227dcd396d59520"}
+{"ts": "2026-10-25T12:06:20.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 40ms", "trace_id": "94e4903aebe4baf5"}
+{"ts": "2026-10-25T12:06:20.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "7f4abc1482d92f5d"}
+{"ts": "2026-10-25T12:06:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 28ms", "trace_id": "b8e6c670f0ca21a1"}
+{"ts": "2026-10-25T12:06:25.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "795a0844e060e869"}
+{"ts": "2026-10-25T12:06:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 59ms", "trace_id": "a653be2a7c812fd2"}
+{"ts": "2026-10-25T12:06:35.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 29ms", "trace_id": "240c708f166bb665"}
+{"ts": "2026-10-25T12:06:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 41ms", "trace_id": "eb9498b7320e477b"}
+{"ts": "2026-10-25T12:06:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 48ms", "trace_id": "e3766f8eba78903b"}
+{"ts": "2026-10-25T12:06:45.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "c1bd2bbaa45cedc5"}
+{"ts": "2026-10-25T12:06:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 36ms", "trace_id": "85f8a32656bbbb05"}
+{"ts": "2026-10-25T12:06:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 60ms", "trace_id": "cbc4fa6e87f73715"}
+{"ts": "2026-10-25T12:07:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 30ms", "trace_id": "479ff60fbd835308"}
+{"ts": "2026-10-25T12:07:00.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "27f8a4224c9c1fce"}
+{"ts": "2026-10-25T12:07:05.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 31ms", "trace_id": "da78e144eb6e4841"}
+{"ts": "2026-10-25T12:07:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 45ms", "trace_id": "ceb03fbd4871c08c"}
+{"ts": "2026-10-25T12:07:10.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "96459088beac424d"}
+{"ts": "2026-10-25T12:07:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 46ms", "trace_id": "f423dd83bb07cb77"}
+{"ts": "2026-10-25T12:07:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 54ms", "trace_id": "b21654965a06807f"}
+{"ts": "2026-10-25T12:07:25.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 63ms", "trace_id": "1769d21f783ff4e0"}
+{"ts": "2026-10-25T12:07:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 35ms", "trace_id": "a76bd38d0d8e409c"}
+{"ts": "2026-10-25T12:07:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 38ms", "trace_id": "bd44cac9408e1ded"}
+{"ts": "2026-10-25T12:07:35.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "544a8604032deeb3"}
+{"ts": "2026-10-25T12:07:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 42ms", "trace_id": "13963fad579e8d31"}
+{"ts": "2026-10-25T12:07:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 36ms", "trace_id": "d10d0a786eedf311"}
+{"ts": "2026-10-25T12:07:45.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "d7f40ab8be7683be"}
+{"ts": "2026-10-25T12:07:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 50ms", "trace_id": "9b7c7f043296dd33"}
+{"ts": "2026-10-25T12:07:55.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 41ms", "trace_id": "a238c8f3ecd2fd04"}
+{"ts": "2026-10-25T12:08:00.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 50ms", "trace_id": "5f07775cd3176ee7"}
+{"ts": "2026-10-25T12:08:00.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "0e4013e273bc1361"}
+{"ts": "2026-10-25T12:08:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 52ms", "trace_id": "5eff5ee2636da429"}
+{"ts": "2026-10-25T12:08:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 52ms", "trace_id": "18f644a37a535dc2"}
+{"ts": "2026-10-25T12:08:10.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "5864e5a87f99b295"}
+{"ts": "2026-10-25T12:08:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 29ms", "trace_id": "a74dece0ca6e1652"}
+{"ts": "2026-10-25T12:08:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 37ms", "trace_id": "bfc76f54f76f7577"}
+{"ts": "2026-10-25T12:08:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 41ms", "trace_id": "49a7fe3844211ded"}
+{"ts": "2026-10-25T12:08:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 49ms", "trace_id": "6e54529a5dfa019a"}
+{"ts": "2026-10-25T12:08:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 41ms", "trace_id": "9d304b6397bb559d"}
+{"ts": "2026-10-25T12:08:35.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "ff868043cb84489c"}
+{"ts": "2026-10-25T12:08:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 50ms", "trace_id": "20251e8f9a910169"}
+{"ts": "2026-10-25T12:08:40.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "af8979014a157659"}
+{"ts": "2026-10-25T12:08:45.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 38ms", "trace_id": "3e2d90a24ccb562e"}
+{"ts": "2026-10-25T12:08:45.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "daf9412ca20be891"}
+{"ts": "2026-10-25T12:08:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 34ms", "trace_id": "43cef37d0333fb76"}
+{"ts": "2026-10-25T12:08:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 42ms", "trace_id": "3eb5328e19b77196"}
+{"ts": "2026-10-25T12:09:00.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 51ms", "trace_id": "b7989791500cc5d0"}
+{"ts": "2026-10-25T12:09:00.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "bf106975a6a92d8e"}
+{"ts": "2026-10-25T12:09:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 56ms", "trace_id": "d2704d4646811162"}
+{"ts": "2026-10-25T12:09:05.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "ee4dd3877492ca7a"}
+{"ts": "2026-10-25T12:09:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 36ms", "trace_id": "e7553c734c09a083"}
+{"ts": "2026-10-25T12:09:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 67ms", "trace_id": "b2b48473a420efb2"}
+{"ts": "2026-10-25T12:09:15.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "30c3597213e470a0"}
+{"ts": "2026-10-25T12:09:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 34ms", "trace_id": "ae18738c32fbc72b"}
+{"ts": "2026-10-25T12:09:20.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "47bae50e0a99097f"}
+{"ts": "2026-10-25T12:09:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 54ms", "trace_id": "b95793ff1fd3d997"}
+{"ts": "2026-10-25T12:09:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "a77e4376063d3152"}
+{"ts": "2026-10-25T12:09:35.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 32ms", "trace_id": "65daa138baf4f375"}
+{"ts": "2026-10-25T12:09:40.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 58ms", "trace_id": "35dde2543b66c062"}
+{"ts": "2026-10-25T12:09:40.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "74d803ffefb7de03"}
+{"ts": "2026-10-25T12:09:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "b1a2ea0a4b7db1e4"}
+{"ts": "2026-10-25T12:09:45.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "0e4e35a664376190"}
+{"ts": "2026-10-25T12:09:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 37ms", "trace_id": "2f3fca8a9eed47d5"}
+{"ts": "2026-10-25T12:09:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 69ms", "trace_id": "24084d77bc050a40"}
+{"ts": "2026-10-25T12:10:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 47ms", "trace_id": "62a343e2b6d1ec90"}
+{"ts": "2026-10-25T12:10:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 37ms", "trace_id": "e3eadfe492fdad8c"}
+{"ts": "2026-10-25T12:10:10.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 28ms", "trace_id": "bed4b0ee8a2ec23d"}
+{"ts": "2026-10-25T12:10:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 37ms", "trace_id": "c682aeaf2a293198"}
+{"ts": "2026-10-25T12:10:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 46ms", "trace_id": "73bedc8bc8576354"}
+{"ts": "2026-10-25T12:10:20.150Z", "service": "inventory", "level": "WARN", "message": "deprecated header X-Client-Id seen", "trace_id": "11a29ec2e27521ae"}
+{"ts": "2026-10-25T12:10:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 29ms", "trace_id": "585ea9573a252c07"}
+{"ts": "2026-10-25T12:10:25.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "a82e3d7864170d4e"}
+{"ts": "2026-10-25T12:10:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 42ms", "trace_id": "43a6bf61ae15b07a"}
+{"ts": "2026-10-25T12:10:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 52ms", "trace_id": "42f71a9cfca3df44"}
+{"ts": "2026-10-25T12:10:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 60ms", "trace_id": "883561a17cb630bf"}
+{"ts": "2026-10-25T12:10:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 48ms", "trace_id": "2ccbb6d9a3eae17b"}
+{"ts": "2026-10-25T12:10:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 30ms", "trace_id": "5a19b3f640a6b9f3"}
+{"ts": "2026-10-25T12:10:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 40ms", "trace_id": "b1bf1e5207f356e3"}
+{"ts": "2026-10-25T12:10:55.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "96986b026e16807b"}
+{"ts": "2026-10-25T12:11:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 38ms", "trace_id": "508a664200f86cd0"}
+{"ts": "2026-10-25T12:11:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 39ms", "trace_id": "7e4f18fb99428cb9"}
+{"ts": "2026-10-25T12:11:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 32ms", "trace_id": "89d1c9d6f796ea80"}
+{"ts": "2026-10-25T12:11:10.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "d6459ff7ab18f4b5"}
+{"ts": "2026-10-25T12:11:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 43ms", "trace_id": "8062fcfebfd284e2"}
+{"ts": "2026-10-25T12:11:15.150Z", "service": "inventory", "level": "ERROR", "message": "Unhandled exception in POST /checkout: Traceback (most recent call last) ... KeyError: 'discount_code'", "trace_id": "186638389de9f755"}

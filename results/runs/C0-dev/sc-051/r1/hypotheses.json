@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The orders service memory spiked to 502 MB (from a normal 173 MB) at 21:35:05 following the release d-b18 at 16:33:00 which added request id logging in app/logging.py (+14 -3 lines), and no other service or dependency shows anomalies.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders could be experiencing a memory leak or heap growth due to an unclosed data structure or object accumulation, though no specific code change is definitively identified beyond the recent logging commit.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders calls payments, inventory, and notifications; if one of these dependencies became slow or unresponsive, orders might accumulate in-flight requests and grow memory, but all dependency_up and error_rate metrics remain normal.",
+  "created_by": "single"
+ }
+]

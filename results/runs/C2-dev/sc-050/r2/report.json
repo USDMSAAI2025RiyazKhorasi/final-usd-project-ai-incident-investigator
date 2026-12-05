@@ -1,0 +1,265 @@
+{
+  "investigation_id": "C2-sc-050-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "notifications",
+    "cause_type": "dependency_unavailable",
+    "description": "notifications lost its redis dependency at 14:07:30, causing a spike in 5xx errors and downstream gateway/orders errors.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "notifications",
+      "cause_type": "dependency_unavailable",
+      "description": "notifications lost its redis dependency at 14:07:30, causing a spike in 5xx errors and downstream gateway/orders errors.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "notifications",
+      "cause_type": "resource_exhaustion",
+      "description": "notifications may be experiencing a resource exhaustion (e.g., memory or connection pool) that coincides with the redis dependency drop and the error spike.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "notifications",
+      "cause_type": "database_performance",
+      "description": "notifications could be suffering from slow database queries against its own store or an upstream dependency, though the immediate redis drop points to a connectivity issue.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": 1.0,
+    "evidence_margin": 7.0,
+    "combined": 0.8614748137555841
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-6b72cb8a",
+    "idempotency_key": "728068d6c326d878",
+    "action": "restart",
+    "target": "redis",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ],
+    "preconditions": {
+      "deploy_id": "d-291",
+      "previous_deploy_id": "d-e1c",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:32:05.216473Z",
+    "expires_at": "2026-12-05T08:47:05.216473Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The evidence for h1 shows a precise temporal correlation between the redis connection refusal at 14:07:30 and the notifications error rate spike, with downstream gateway and orders errors following immediately, which is the classic pattern of a dependency outage causing cascading failures. The rejected code-change evidence confirms the redis drop was an external infrastructure event, not a service-side code or config change.",
+  "timeline": [
+    {
+      "t": 0.007,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.008,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.017,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.228,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.576,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 1.947,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.399,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.002,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 4.922,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 5.232,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 5.52,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e3"
+    },
+    {
+      "t": 5.852,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 6.167,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 7.518,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 8.238,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.715,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.868,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 10.141,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 11.476,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 11.785,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 13.666,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 14.142,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 14.547,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 15.91,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e7"
+    },
+    {
+      "t": 15.911,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e8"
+    },
+    {
+      "t": 15.915,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 15.916,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 15.928,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 16.186,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 16.762,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

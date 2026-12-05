@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unavailable to payments, causing 5xx errors that then propagated to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "Payments ran out of a resource it owns (e.g., memory or database connections to its own store), causing 5xx errors and cascading failures upstream.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could not reach a dependent service (payments, inventory, or notifications), and the first failure in the chain is the root cause rather than payments itself.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders started failing first at 19:27:10 with 5xx errors, causing gateway to retry and then fail; the initial error spike originated in orders, not payments or an external dependency.",
+  "created_by": "investigator"
+ }
+]

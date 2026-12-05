@@ -1,0 +1,128 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighErrorRate on payments fired at 19:28:01 UTC with payments 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:56:25.708208Z",
+   "data_start": "2026-10-18T19:28:01Z",
+   "data_end": "2026-10-18T19:28:01Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r2\\raw\\get_alert-fb1c6f7155cda7a9.json",
+   "raw_hash": "fb1c6f7155cda7a9ebdbf23470809895030db4bb66bbc4b7743dc854289703d4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Gateway error_rate went up at 19:27:05 (0.002 to 0.087), orders at 19:27:10 (0.002 to 0.163), and payments at 19:27:20 (0.003 to 0.303).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:56:26.385134Z",
+   "data_start": "2026-10-18T19:25:00Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r2\\raw\\scan_anomalies-6e04072206da61a0.json",
+   "raw_hash": "6e04072206da61a0542d952b0ee9c58cc842b2d50bded0bab4bcc0ee6e5dd49b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "List_deploys showed a payments release at 2026-10-18 19:27:13 by m.chen with commit bee472da4e titled 'ops: rotate bank API credentials'.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {},
+   "called_at": "2026-12-05T08:56:30.340934Z",
+   "data_start": "2026-10-15T19:28:31Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r2\\raw\\list_deploys-4aac88de50a341c0.json",
+   "raw_hash": "4aac88de50a341c0c606f249fffdf750ffe26f763f965d1f70fef4ea835419e9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_commit_diff for bee472da4e showed config/secrets.ref.yaml changed bank_token_ref from vault://bank/token/v7 to vault://bank/token/v6.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "bee472da4e"
+   },
+   "called_at": "2026-12-05T08:56:31.074520Z",
+   "data_start": "2026-10-18T19:25:00Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r2\\raw\\get_commit_diff-47a8a24e3804087c.json",
+   "raw_hash": "47a8a24e3804087ced2488f282c63b75865ec0c84b96d10d51432557deb026ad",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for payments with level ERROR and query 'bank' found 14x ERROR first 19:27:20 last 19:28:30: bank API returned 401 Unauthorized: token expired.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "ERROR",
+    "query": "bank"
+   },
+   "called_at": "2026-12-05T08:56:31.481199Z",
+   "data_start": "2026-10-18T19:25:00Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r2\\raw\\search_logs-63206db4af17fd6e.json",
+   "raw_hash": "63206db4af17fd6e551f711241ebd450cf9a2d89c2e676fc52ae1d87ac5909ed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

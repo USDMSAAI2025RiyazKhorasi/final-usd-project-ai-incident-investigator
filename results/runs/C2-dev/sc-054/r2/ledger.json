@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The absence of an OOM log does not rule out memory pressure or a leak, because the service is still running within its 480 MB limit and the observed heap growth to 422 MB with long GC pauses is consistent with a leak or pressure rather than a fatal out-of-memory kill."
+ }
+]

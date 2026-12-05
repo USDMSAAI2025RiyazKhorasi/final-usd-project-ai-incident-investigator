@@ -1,0 +1,183 @@
+{
+  "investigation_id": "C0-sc-059-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "database_performance",
+    "description": "inventory's database query p95 latency spiked to 1.82s at 05:01:25 due to slow postgres queries, causing downstream orders and gateway latency.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "database_performance",
+      "description": "inventory's database query p95 latency spiked to 1.82s at 05:01:25 due to slow postgres queries, causing downstream orders and gateway latency.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders could appear slow because it calls inventory, but this is a symptom of inventory's database performance issue.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "inventory",
+      "cause_type": "resource_exhaustion",
+      "description": "inventory could be out of memory or CPU, but db_pool_in_use and no other resource metrics show sustained departure.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.852122083037913
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e6",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-2a19837c",
+    "idempotency_key": "d7af88cc244fd1e3",
+    "action": "rollback",
+    "target": "inventory",
+    "params": {
+      "to_deploy": "d-a27"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ],
+    "preconditions": {
+      "deploy_id": "d-d85",
+      "previous_deploy_id": "d-a27",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:33:26.319367Z",
+    "expires_at": "2026-12-05T07:48:26.319367Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The inventory service experienced a database performance degradation at 05:01:25, with db_query_p95 rising to 1.82s and latency_p95 to 1.87s. This preceded the orders alert at 05:03:11 and gateway impact at 05:02:00. No resource exhaustion or recent code changes were found, pointing to a database performance issue in inventory as the root cause.",
+  "timeline": [
+    {
+      "t": 0.941,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 1.359,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.861,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.548,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.094,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.6,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 3.93,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.068,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.665,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.515,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 8.515,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 8.515,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 8.515,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 8.515,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 8.515,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    }
+  ],
+  "outcome": null
+}

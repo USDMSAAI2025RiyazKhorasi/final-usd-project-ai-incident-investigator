@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": "The dependency_up metric staying at 1.00 is a false negative because the bank may be alive but too slow to respond within the new 50ms timeout, so the metric does not reflect the actual timeout-induced failure."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e9",
+  "resolved_by_critic": "The config change is a contributing factor that made the dependency appear unavailable, but the direct evidence of a timeout against the bank in the logs (e1) and the earliest error spike in payments metrics (e4, e5) still point to the dependency being the immediate trigger of the 5xx alert."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e14",
+  "resolved_by_critic": "Gateway is downstream of orders and therefore cannot be the root cause; this contradiction is already expected and does not affect the h1 assessment."
+ }
+]

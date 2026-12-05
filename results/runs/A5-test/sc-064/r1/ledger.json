@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e12",
+  "resolved_by_critic": "The metric e12 shows dependency_up remained at 1.00, which contradicts the claim that the bank became unavailable; this could be explained if the bank began rejecting the rotated credentials with HTTP 5xx errors while still reporting a healthy TCP/dependency check, so the dependency_up flag did not "
+ }
+]

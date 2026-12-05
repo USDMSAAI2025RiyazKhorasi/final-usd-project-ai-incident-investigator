@@ -1,0 +1,24 @@
+id: sc-078
+family: bad_config_deploy|orders|unrelated_deploy
+split: test
+fault: bad_config_deploy
+target: orders
+noise: unrelated_deploy
+difficulty: medium
+intensity: low
+onset_offset_s: 156
+alert_name: HighErrorRate
+alert_service: orders
+held_out_fault: false
+seed: 1266692168
+ground_truth:
+  root_cause_service: orders
+  root_cause_type: config_change
+  expected_evidence:
+  - deploy:d-4b5
+  - log:timeout after
+  correct_fix:
+    action: rollback
+    target: orders
+  relevant_runbooks:
+  - runbook:orders-bad_config_deploy

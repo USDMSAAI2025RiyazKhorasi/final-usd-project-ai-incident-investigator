@@ -1,0 +1,235 @@
+{
+  "investigation_id": "C0-sc-054-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "resource_exhaustion",
+    "description": "orders experienced a memory leak starting at 18:19:05 UTC, causing heap to climb to 480MB and triggering memory pressure warnings with 854ms GC pauses.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "orders experienced a memory leak starting at 18:19:05 UTC, causing heap to climb to 480MB and triggering memory pressure warnings with 854ms GC pauses.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The Oct 14 dependency bump (commit c972058552) could have introduced a memory leak, though it is well before the anomaly and only changed requirements.txt.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "A slow or failing downstream call to payments, inventory, or notifications could cause orders to buffer responses and grow memory, but all downstream services show normal error rates and latency.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.8441742794250475
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-c080dc15",
+    "idempotency_key": "7ff032827dda1302",
+    "action": "restart",
+    "target": "orders",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3"
+    ],
+    "preconditions": {
+      "deploy_id": "d-ea8",
+      "previous_deploy_id": "d-2b8",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:30:47.441852Z",
+    "expires_at": "2026-12-05T07:45:47.441852Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The earliest anomaly is orders memory at 18:19:05 UTC, climbing from 231MB to 480MB. Logs confirm memory pressure with 854ms GC pauses. All downstream services and database metrics are normal, and the only recent deploy was a dependency bump on Oct 14, which is too early to explain the sudden spike. The root cause is a memory leak in orders (resource exhaustion).",
+  "timeline": [
+    {
+      "t": 0.39,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.692,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.064,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.379,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 1.975,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 2.648,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.231,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.677,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.14,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.717,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 5.134,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.516,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.825,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.231,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.825,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.355,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.464,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 10.522,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 11.47,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.752,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 13.752,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 13.752,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 13.752,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 13.752,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 13.752,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 13.752,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    }
+  ],
+  "outcome": null
+}

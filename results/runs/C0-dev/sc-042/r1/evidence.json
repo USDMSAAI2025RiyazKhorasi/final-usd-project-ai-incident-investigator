@@ -1,0 +1,163 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed at 06:15:15 (normal 0.136, now 4.66).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:21:27.551837Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r1\\raw\\scan_anomalies-444664006d3894df.json",
+   "raw_hash": "444664006d3894df9259c80e061368914674e0053413ef1f43884dea80178237",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments error_rate was normal (0.001) despite high latency, indicating a queue/backlog rather than outright failure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:21:32.748507Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r1\\raw\\query_metrics-f15fe3757932b8a1.json",
+   "raw_hash": "f15fe3757932b8a13bdb0fb5a819d4aa6e092d0349d041f196be78e7a8412de0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs showed 'backlog growing: 188 requests queued' from 06:15:50 to 06:18:25.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:21:34.846176Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r1\\raw\\search_logs-a7f693bc38563042.json",
+   "raw_hash": "a7f693bc3856304267dd518b2232262009d30756e923a621a1412904d3c06191",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments latency_p95 was 4.66s with max 4.66 and min 0.112, departed at 06:15:15.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:21:32.326385Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r1\\raw\\query_metrics-7fbbb7ee32423fae.json",
+   "raw_hash": "7fbbb7ee32423fae17ee2ae61215acde59b0aaa1863ac2e6db39958a06a739a7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments cpu was 0.824 (normal 0.227) starting at 06:16:00, max 0.824.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:21:33.263462Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r1\\raw\\query_metrics-baf8d297f88d337c.json",
+   "raw_hash": "baf8d297f88d337c6014f554b8d6c48ff3d46f6092eac81cbee717421fa2b37b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders logs showed 'payments: upstream timeout (5s)' from 06:16:55, which is after the payments latency spike and thus a downstream symptom.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:21:37.155549Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r1\\raw\\search_logs-45470f90badeac2e.json",
+   "raw_hash": "45470f90badeac2e188d0532c30b3388218106ca12eacdfa463fb3d253a54f57",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

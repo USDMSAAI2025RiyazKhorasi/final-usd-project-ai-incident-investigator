@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool around 01:55:55, causing latency and errors that cascaded to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "A slow database query or lock on the orders postgres instance caused the connection pool to spike and orders to become unresponsive.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A code or release change in orders introduced a connection leak or inefficient query that started before 01:53:00 and only became visible under load.",
+  "created_by": "supervisor"
+ }
+]

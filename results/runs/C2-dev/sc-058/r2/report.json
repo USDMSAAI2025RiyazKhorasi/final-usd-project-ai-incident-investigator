@@ -1,0 +1,265 @@
+{
+  "investigation_id": "C2-sc-058-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "database_performance",
+    "description": "Inventory's postgres queries slowed at 22:43:20, causing its latency to spike and propagate to orders and gateway.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "database_performance",
+      "description": "Inventory's postgres queries slowed at 22:43:20, causing its latency to spike and propagate to orders and gateway.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "Orders' own postgres queries may have also slowed, contributing to its latency rise at 22:43:25.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "inventory",
+      "cause_type": "resource_exhaustion",
+      "description": "Inventory may have exhausted a resource (CPU or DB connections) at 22:43:20, leading to the observed query and latency degradation.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": 1.0,
+    "evidence_margin": 2.0,
+    "combined": 0.8117679359928687
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e6"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-53077bdf",
+    "idempotency_key": "dee64b1de1ba4633",
+    "action": "rollback",
+    "target": "inventory",
+    "params": {
+      "to_deploy": "d-02f"
+    },
+    "evidence_ids": [
+      "e1",
+      "e6"
+    ],
+    "preconditions": {
+      "deploy_id": "d-221",
+      "previous_deploy_id": "d-02f",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:43:17.993675Z",
+    "expires_at": "2026-12-05T08:58:17.993675Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The inventory database performance degradation is directly supported by slow query logs and correlated latency/query metrics at the exact incident time, and it fully explains the high latency observed in orders as a downstream effect. The other hypotheses are either unsupported or directly contradicted by the available evidence.",
+  "timeline": [
+    {
+      "t": 0.007,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.008,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.018,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.561,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.922,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.379,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.684,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.2,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.531,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 4.746,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 4.748,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e3"
+    },
+    {
+      "t": 6.04,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e4"
+    },
+    {
+      "t": 6.345,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e5"
+    },
+    {
+      "t": 6.754,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 8.199,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 9.551,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.437,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.09,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 12.318,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 12.617,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e7"
+    },
+    {
+      "t": 12.923,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e8"
+    },
+    {
+      "t": 13.167,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e9"
+    },
+    {
+      "t": 13.65,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 14.3,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 14.766,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 15.162,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 16.211,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 16.213,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 16.397,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 16.406,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e13"
+    },
+    {
+      "t": 16.787,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

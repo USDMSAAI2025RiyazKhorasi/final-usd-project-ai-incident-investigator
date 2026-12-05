@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway release at 05:21:03 UTC (commit 42ef3403d1) added discount code handling in checkout.py that likely raises 5xx when discount_code is missing from the request JSON, causing the error_rate spike at 05:21:10 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "An earlier orders release at 03:19:00 added request id to logs, but no metric departure was observed before the gateway error spike.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments depends on bank, but dependency_up remained 1.00 and no error spike was seen in payments before the gateway alert.",
+  "created_by": "single"
+ }
+]

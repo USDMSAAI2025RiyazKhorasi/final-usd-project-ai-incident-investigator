@@ -1,0 +1,157 @@
+{
+  "investigation_id": "C0-sc-047-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "notifications",
+    "cause_type": "dependency_unavailable",
+    "description": "notifications could not reach its redis dependency starting at 17:53:20, causing its own 5xx error rate to spike to 0.272.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "notifications",
+      "cause_type": "dependency_unavailable",
+      "description": "notifications could not reach its redis dependency starting at 17:53:20, causing its own 5xx error rate to spike to 0.272.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "the most recent orders release at 10:51:00 or an earlier code change could have introduced a bug that caused orders to fail and propagate errors to notifications.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "code_change",
+      "description": "the gateway release at 16:51:00 with commit 3f87b8fb66 could have introduced a regression that increased upstream error rates before the notification failure.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.8242777259094675
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-8d5c8cff",
+    "idempotency_key": "ce42dba64e49c109",
+    "action": "restart",
+    "target": "redis",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3"
+    ],
+    "preconditions": {
+      "deploy_id": "d-8e4",
+      "previous_deploy_id": "d-31f",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:25:18.672857Z",
+    "expires_at": "2026-12-05T07:40:18.672857Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The notifications service experienced a dependency_up failure to redis at 17:53:20, which directly caused its error_rate to jump to 0.272 and triggered the HighErrorRate alert. Gateway and orders error rates rose slightly earlier but are likely downstream symptoms of the same incident propagating through the call graph. The most recent deploy to gateway at 16:51:00 is too early and unrelated to the specific dependency failure.",
+  "timeline": [
+    {
+      "t": 0.645,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.855,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.087,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.497,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.44,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.774,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.462,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 12.296,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 12.296,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 12.296,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 12.296,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 12.296,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 12.296,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    }
+  ],
+  "outcome": null
+}

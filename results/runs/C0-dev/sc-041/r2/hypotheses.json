@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced a latency spike starting at 23:01:20 due to request queue depth approaching its limit and elevated CPU, causing downstream orders timeouts and gateway 5xx errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose at 23:02:20 due to upstream timeout from payments, but this is a downstream symptom rather than the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "gateway had a dependency bump at 22:00:00, but the latency and error anomalies started in payments at 23:01:20, well after the deploy, making this unlikely.",
+  "created_by": "single"
+ }
+]

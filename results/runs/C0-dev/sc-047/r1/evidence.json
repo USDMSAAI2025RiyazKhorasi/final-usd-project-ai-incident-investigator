@@ -1,0 +1,155 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed notifications dependency_up departed from normal (down) at 17:53:20 with value 0.000, and notifications error_rate departed (up) at 17:53:20 with value 0.272.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:25:07.463316Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r1\\raw\\scan_anomalies-f167a923a41ba0ad.json",
+   "raw_hash": "f167a923a41ba0ad9ebc9bc57ee3a5f3a61d791e25fd65368af4a925f084cf1d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for notifications dependency_up confirmed normal 1.00, now 0.000, departed at 17:53:20.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:25:07.873060Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r1\\raw\\query_metrics-e5d0afb270e7585d.json",
+   "raw_hash": "e5d0afb270e7585d85018ae4798a48fa9951b43bab4542e4f673997187dd1655",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for notifications error_rate confirmed normal 0.002, now 0.272, departed at 17:53:20.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:25:08.816402Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r1\\raw\\query_metrics-b48c9b16b3a150ba.json",
+   "raw_hash": "b48c9b16b3a150bad36631ad2cb9ab11e3069ceed617c3978a2fa08f74fd5aff",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "get_alert showed the alert fired at 17:53:59 on notifications, which is after the 17:53:20 departure of notifications dependency_up and error_rate, indicating the alert is a symptom of the earlier dependency failure.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:25:07.020793Z",
+   "data_start": "2026-10-14T17:53:59Z",
+   "data_end": "2026-10-14T17:53:59Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r1\\raw\\get_alert-6e83229213aba8b2.json",
+   "raw_hash": "6e83229213aba8b2dd2a056e2e265b88de55ae0851ede42e541751b0ab493049",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "get_service_graph shows orders calls notifications, so orders error_rate increase at 17:53:10 could be a downstream effect of notifications failing rather than the root cause.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:25:07.231362Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders error_rate showed departure at 17:53:10, but orders depends on postgres and calls notifications; without evidence of an orders-specific resource or database issue, the earlier timing is likely propagation from the same incident.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:25:09.150426Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r1\\raw\\query_metrics-54d2ada8ad39e41d.json",
+   "raw_hash": "54d2ada8ad39e41d218bece8fd0db0522acc3059e6a0934aceb6561572705628",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

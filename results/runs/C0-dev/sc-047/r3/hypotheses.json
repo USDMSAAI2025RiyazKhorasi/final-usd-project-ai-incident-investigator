@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications depends on redis which became unavailable at 17:53:20, causing its error_rate to spike and dependency_up to drop to 0.000.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error_rate increased at 17:53:10 due to calling notifications which was returning 503 errors, but this is a symptom of the notifications failure.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error_rate increased at 17:53:10 due to calling orders which was experiencing errors, but this is a downstream symptom.",
+  "created_by": "single"
+ }
+]

@@ -1,0 +1,165 @@
+{
+  "investigation_id": "C0-sc-047-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "notifications",
+    "cause_type": "dependency_unavailable",
+    "description": "The notifications service cannot reach its redis dependency because redis:6379 is refusing connections, causing dependency_up to drop to 0.000 and error_rate to spike to 0.272 at 17:53:20.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "notifications",
+      "cause_type": "dependency_unavailable",
+      "description": "The notifications service cannot reach its redis dependency because redis:6379 is refusing connections, causing dependency_up to drop to 0.000 and error_rate to spike to 0.272 at 17:53:20.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "Orders had a deploy at 10:51:00 and its error_rate rose at 17:53:10, but no specific error pattern in logs links it to the notifications failure.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "dependency_unavailable",
+      "description": "Gateway error_rate rose at 17:53:10, but it is upstream of orders and the alert is on notifications; gateway issues are likely a downstream symptom of orders/notifications problems.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.852122083037913
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-40b4fe26",
+    "idempotency_key": "ce42dba64e49c109",
+    "action": "restart",
+    "target": "redis",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-8e4",
+      "previous_deploy_id": "d-31f",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:25:27.335525Z",
+    "expires_at": "2026-12-05T07:40:27.335525Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The notifications service started failing at 17:53:20 because it could not connect to redis:6379 (Connection refused), as shown by dependency_up dropping to 0.000 and logs showing repeated connection errors. This is a dependency_unavailable issue. The earlier error_rate spikes in gateway and orders at 17:53:10 are likely downstream symptoms or noise, since the specific failure pattern in notifications directly points to redis being unreachable.",
+  "timeline": [
+    {
+      "t": 0.642,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.879,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.49,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.042,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 2.636,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 3.588,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.306,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.183,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.534,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 7.187,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.657,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 8.657,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 8.657,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 8.657,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    }
+  ],
+  "outcome": null
+}

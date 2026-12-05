@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders memory rose from normal 175 MB to max 502 MB at 11:28:50, with memory pressure warnings starting at 11:30:20, indicating the service ran out of memory.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "the only recent deploy at 09:27:00 added request id to logs, which could have introduced a memory leak causing the spike at 11:28:50.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders calls payments, inventory, and notifications, and a failure in one of those could have caused retries and memory growth.",
+  "created_by": "single"
+ }
+]

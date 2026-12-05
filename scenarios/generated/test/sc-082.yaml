@@ -1,0 +1,24 @@
+id: sc-082
+family: buggy_code_deploy|gateway|none
+split: test
+fault: buggy_code_deploy
+target: gateway
+noise: none
+difficulty: easy
+intensity: low
+onset_offset_s: 155
+alert_name: HighErrorRate
+alert_service: gateway
+held_out_fault: false
+seed: 89850700
+ground_truth:
+  root_cause_service: gateway
+  root_cause_type: code_change
+  expected_evidence:
+  - deploy:d-88a
+  - log:Traceback
+  correct_fix:
+    action: rollback
+    target: gateway
+  relevant_runbooks:
+  - runbook:gateway-buggy_code_deploy

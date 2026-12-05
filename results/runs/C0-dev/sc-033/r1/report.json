@@ -1,0 +1,197 @@
+{
+  "investigation_id": "C0-sc-033-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "config_change",
+    "description": "The bank_timeout_ms was reduced from 2000 to 50 in a config change, causing all bank calls to time out and return 500 errors.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "The bank_timeout_ms was reduced from 2000 to 50 in a config change, causing all bank calls to time out and return 500 errors.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "The bank API could be down or unreachable, but dependency_up shows 1.00 and the logs show timeouts at exactly 50ms matching the new config.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "Orders could be the root cause if a recent deploy changed how it calls payments, but the only recent deploy was in payments itself at 15:46:11.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.98,
+    "self_consistency": null,
+    "evidence_margin": 7.0,
+    "combined": 0.8652468972399449
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-a3cc33c7",
+    "idempotency_key": "71d7cc097081b65e",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-7a4"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ],
+    "preconditions": {
+      "deploy_id": "d-a60",
+      "previous_deploy_id": "d-7a4",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:04:09.152284Z",
+    "expires_at": "2026-12-05T07:19:09.152284Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The root cause is a config change in the payments service at 15:46:11 UTC that reduced bank_timeout_ms from 2000 to 50 ms. This caused all bank API calls to time out after 50 ms, producing 10x timeout errors and 5x 500 errors on /charge and /refund, which raised the payments error_rate to 0.562 starting at 15:46:20. The subsequent error_rate spikes in orders (15:46:25) and gateway (15:46:45) are symptoms because they call payments.",
+  "timeline": [
+    {
+      "t": 0.617,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 1.065,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.463,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.168,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.759,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.146,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.63,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.045,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.689,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 6.353,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 14.257,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 17.006,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 17.006,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 17.006,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 17.006,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 17.006,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 17.006,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 17.006,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    }
+  ],
+  "outcome": null
+}

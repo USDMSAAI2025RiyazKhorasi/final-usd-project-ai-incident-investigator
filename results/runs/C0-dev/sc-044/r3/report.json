@@ -1,0 +1,207 @@
+{
+  "investigation_id": "C0-sc-044-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "resource_exhaustion",
+    "description": "Inventory's background job compaction caused CPU exhaustion, cascading to orders and payments latency.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "resource_exhaustion",
+      "description": "Inventory's background job compaction caused CPU exhaustion, cascading to orders and payments latency.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "resource_exhaustion",
+      "description": "Payments worker became CPU starved causing delayed heartbeats and high latency.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "Orders dependency bump release at 19:08:00 introduced a regression causing slowness and 500 errors.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.82,
+    "self_consistency": null,
+    "evidence_margin": 3.0,
+    "combined": 0.8027701908216714
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-641441ef",
+    "idempotency_key": "6ff229cee5a6a37a",
+    "action": "restart",
+    "target": "inventory",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-03c",
+      "previous_deploy_id": "d-7b9",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:23:46.695496Z",
+    "expires_at": "2026-12-05T07:38:46.695496Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The earliest anomaly is inventory CPU rising at 20:10:55 due to a background job compaction, with logs confirming CPU above 80%. This cascaded to orders latency at 20:11:10 and payments latency at 20:11:05. Payments later showed CPU starvation (20:12:45), but that is a downstream symptom. The orders release was only a dependency bump and is unlikely to be the root cause.",
+  "timeline": [
+    {
+      "t": 0.349,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.571,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.247,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.483,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.688,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.978,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.207,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.471,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.774,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.038,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 6.385,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 6.673,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 8.206,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 8.783,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 13.96,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 15.237,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 15.237,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 15.237,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 15.237,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 15.237,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 15.237,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    }
+  ],
+  "outcome": null
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's database queries became slow starting at 12:19:10, causing orders latency to spike as a downstream symptom.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The orders release d-708 at 05:17:00 could have introduced a bug causing high latency, but the anomaly started in inventory before orders.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory could be out of memory or CPU causing slow queries, but db_pool_in_use and no CPU/memory anomalies were observed.",
+  "created_by": "single"
+ }
+]

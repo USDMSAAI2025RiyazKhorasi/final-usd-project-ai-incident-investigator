@@ -1,0 +1,175 @@
+{
+  "investigation_id": "C0-sc-059-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "database_performance",
+    "description": "Inventory's database queries became slow starting at 05:01:25, with db_query_p95 rising from 0.023s to 1.82s and logs showing slow UPDATE stock queries.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "database_performance",
+      "description": "Inventory's database queries became slow starting at 05:01:25, with db_query_p95 rising from 0.023s to 1.82s and logs showing slow UPDATE stock queries.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could be slow due to inventory being unavailable, but this is a downstream effect of the inventory database issue.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "dependency_unavailable",
+      "description": "Gateway shows latency and error rate increases after orders, but it is only affected by the upstream orders and inventory problems.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 3.0,
+    "combined": 0.8333334693582165
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e5",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-61b3a8e0",
+    "idempotency_key": "d7af88cc244fd1e3",
+    "action": "rollback",
+    "target": "inventory",
+    "params": {
+      "to_deploy": "d-a27"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-d85",
+      "previous_deploy_id": "d-a27",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:33:06.411303Z",
+    "expires_at": "2026-12-05T07:48:06.411303Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The root cause is inventory, whose database query performance degraded starting at 05:01:25 (db_query_p95 from 0.023s to 1.82s). This is evidenced by the earliest anomaly in the timeline and log entries showing slow UPDATE stock queries. The orders and gateway latency/error rate increases are downstream symptoms. A recent deploy was only a dependency bump and does not explain the issue.",
+  "timeline": [
+    {
+      "t": 0.91,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.54,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.228,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.771,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.398,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.074,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.879,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.713,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.035,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.767,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 8.767,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 8.767,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 8.767,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 8.767,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    }
+  ],
+  "outcome": null
+}

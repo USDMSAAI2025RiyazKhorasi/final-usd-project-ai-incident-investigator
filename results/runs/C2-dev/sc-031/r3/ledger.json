@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": "h2 is rejected because the absence of OOM or connection-pool exhaustion logs directly contradicts a resource exhaustion root cause in payments."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": "The dependency_up metric remaining at 1.00 contradicts a true network outage, but the logs show actual bank timeouts, so the metric may be measuring a different health check or the service is still able to reach the host while the bank API is timing out on the application layer."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The config change to 50 ms is the most plausible trigger for the observed bank timeouts, and the metric contradiction is explained by the metric not reflecting the application-level timeout behavior."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e14",
+  "resolved_by_critic": "The same config change to 50 ms is a direct config_change root cause that would make bank calls appear unreachable, so it supports rather than overturns the dependency_unavailable hypothesis when combined with the log evidence."
+ }
+]

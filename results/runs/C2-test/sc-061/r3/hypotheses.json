@@ -1,0 +1,37 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is failing because its external bank dependency became unavailable or unreachable.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders is experiencing elevated errors because it is calling payments, which is failing due to the bank dependency being unavailable.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway is seeing errors because it is calling orders, which in turn is failing when calling the down payments service.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments is failing because its bank API credentials are being rejected with 401 Unauthorized, starting at 19:27:20 UTC.",
+  "created_by": "logs"
+ },
+ {
+  "id": "h5",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "A code change in the gateway release caused the initial error_rate spike at 19:27:05, which then propagated to orders and payments as downstream symptoms.",
+  "created_by": "metrics"
+ }
+]

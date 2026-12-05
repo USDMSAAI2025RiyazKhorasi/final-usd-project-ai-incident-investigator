@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The absence of connection-pool-related log lines at WARN level is explained by the fact that the pool saturation was a metric-level event (db_pool_in_use rising to 20) that may not have triggered a log entry at the time, and the later error and latency spikes at 16:03:40 did produce observable effec"
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The ALL-level search for db_pool_in_use, pool, postgres, query, or slow returned zero lines because the specific metric name db_pool_in_use is emitted as a time-series metric rather than a text log line, so a log search would not capture it."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e9",
+  "resolved_by_critic": null
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e16",
+  "resolved_by_critic": "The absence of gateway logs in the 06:15:00..06:15:20 window is consistent with a config_change that took effect silently or was applied without emitting a log line in that exact interval, so it does not fully rule out a config change but does weaken the hypothesis and requires further investigation"
+ }
+]

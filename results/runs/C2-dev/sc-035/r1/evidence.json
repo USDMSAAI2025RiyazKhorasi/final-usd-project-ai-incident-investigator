@@ -1,0 +1,532 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "Gateway logs from 05:19:00 to 05:22:24 show no OOM kills, connection pool exhaustion, thread pool saturation, or upstream timeout errors from orders; only a TypeError in pricing.py at 05:21:25 and two 500 errors at 05:21:40 and 05:22:15.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:15:13.190165Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '19', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for gateway matching OOM, out of memory, connection pool, thread pool, timeout, or upstream in the incident window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "query": "OOM OR out of memory OR connection pool OR thread pool OR timeout OR upstream",
+    "level": "ALL"
+   },
+   "called_at": "2026-12-05T07:15:13.649269Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\search_logs-3c42f2b90be4fcf8.json",
+   "raw_hash": "3c42f2b90be4fcf8a949f076561f0977a3110015a25c901c302b4f29f17d266d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for OOM, out of memory, connection pool, thread pool, timeout, or upstream errors in the gateway returned zero matches, which directly contradicts the claim that the gateway ran out of a resource it owns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "Gateway error patterns are a TypeError in app/pricing.py at 05:21:25 and POST /checkout 500 at 05:21:40 and POST /cart 500 at 05:22:15, with no resource exhaustion indicators.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:15:14.156892Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\search_logs-001ca730fd1aadab.json",
+   "raw_hash": "001ca730fd1aadab5b0674b34e415fd52cb8e75f85744835703b65ed0841094e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The logs show TypeError exceptions in pricing.py and 500 errors on specific endpoints, which indicate a code or data issue rather than resource exhaustion such as memory or CPU limits being reached.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "Orders logs show only one warning at 05:19:00 for cache miss ratio above 20% for 1m, and no slow query or connection failure errors in the incident window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:15:14.499776Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\search_logs-64296e4cc03a36bb.json",
+   "raw_hash": "64296e4cc03a36bb4e1b01610947ee07a9be09cebc25ed64e0e56c9ea6ae38c9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data shows a cache miss ratio warning in orders at 05:19:00, which is before the hypothesized database performance issue at 05:21:10 and does not directly indicate slow PostgreSQL queries.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for orders in the incident window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:15:14.834327Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\search_logs-8de5936cf9a069b5.json",
+   "raw_hash": "8de5936cf9a069b52589c5a804a0cb30d303ce27f33b522f9bbd23bf81100365",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The search returned zero error lines for the orders service, which does not confirm or deny whether its database queries became slow around the specified time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed gateway error_rate departed from normal (0.002 to 0.139) at 05:21:10.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:15:11.026565Z",
+   "data_start": "2026-10-11T05:21:54Z",
+   "data_end": "2026-10-11T05:21:54Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\get_alert-ab8312806dc87b13.json",
+   "raw_hash": "ab8312806dc87b13297ac5ed60dd348d760d93dd48ac2780fb5ac737766afbed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.002', '0.139']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics confirmed gateway error_rate departed from normal (up) at 05:21:10 with max 0.142 and min 0.001.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:15:18.716460Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\query_metrics-67e2c168b1e18f05.json",
+   "raw_hash": "67e2c168b1e18f05fa183514b864a62b2112d64f6a04d215114d7e9b533375df",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The error_rate metric for gateway shows a clear spike from a normal value of 0.002 to 0.139 starting at 05:22:10, which aligns with the reported departure time of 05:21:10 and is consistent with resource exhaustion causing elevated 5xx errors.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The gateway release d-461 at 2026-10-11 05:21:03 is after 05:19:00, so it cannot explain the incident at 05:21:10 which started at 05:21:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:15:21.909988Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The deploy data shows a code change in the gateway at 05:21:03, which is close to but not exactly the 05:21:10 resource exhaustion time, and does not provide any direct evidence of memory or CPU exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The gateway release d-461 at 2026-10-11 05:21:03 is after 05:19:00 and the TypeError in app/pricing.py at 05:21:25 is after the incident start at 05:21:10, so it cannot be the root cause.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:15:21.909988Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release d-be4 at 2026-10-09 03:19:00 is well before 05:19:00 and is a dependency bump, with no code or config change that would cause slow queries at 05:21:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:15:22.239436Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\list_deploys-33ca5cb9db42a39f.json",
+   "raw_hash": "33ca5cb9db42a39f16b8c0fa746ea64c884527603cbb131397e901943739e9c4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The orders release d-be4 at 2026-10-09 03:19:00 is well before 05:19:00 and is a dependency bump, with no change to payments, inventory, or notifications that would cause unavailability at 05:21:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:15:21.909988Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows deploys for the gateway service and does not contain any information about the orders service, its dependencies, or the incident at 05:21:10.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The list_deploys call showed gateway release d-461 at 2026-10-11 05:21:03 with commit 42ef3403d1, which is the time of the incident.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:15:24.708283Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The deploy at 05:21:03 on October 11th is the code change in the gateway service that immediately precedes the reported TypeError in app/pricing.py at 05:21:25, directly supporting the hypothesis that a code change introduced the type mismatch.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The get_commit_diff call for commit 42ef3403d1 only modified app/handlers/checkout.py and did not touch app/pricing.py, so there is no evidence in this release of a type mismatch in the pricing module.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:15:25.984491Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The commit diff shows a code change in app/handlers/checkout.py in the gateway service, not in app/pricing.py as claimed by the hypothesis, and the diff content does not mention discount_code or a type mismatch in the pricing module.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The repeated get_commit_diff call for the same commit 42ef3403d1 again only showed app/handlers/checkout.py changes, confirming app/pricing.py was not changed in this release.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:15:27.447460Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The commit diff shows a code change in the gateway service's checkout handler that added a direct key access to request.json['discount_code'], which could introduce a TypeError if the key is missing and thereby cause 500 errors on /checkout and /cart.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for gateway matching OOM killer, out of memory, memory full, killed process, thread pool, connection pool, pool exhausted, or max connections terms were found.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": "OOM killer|out of memory|memory.*full|killed process|thread pool|connection pool|pool.*exhausted|max.*connections"
+   },
+   "called_at": "2026-12-05T07:15:34.074769Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\search_logs-e392d9667d133723.json",
+   "raw_hash": "e392d9667d133723bb6bacdc1ea7f777b19c5128ee5f386a1507ea0386861f05",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for explicit resource exhaustion indicators in the gateway ERROR logs returned zero matches, which contradicts the hypothesis that the gateway ran out of a resource it owns at 05:21:10.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for gateway matching OOM, out of memory, memory full, killed process, thread pool, connection pool, pool exhausted, max connections, cpu high, or cpu full terms were found.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "OOM|out of memory|memory.*full|killed process|thread pool|connection pool|pool.*exhausted|max.*connections|cpu.*high|cpu.*full",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:15:34.640291Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\search_logs-c30d439acd9dcd42.json",
+   "raw_hash": "c30d439acd9dcd42ad377447c46a9324a29a88dc24665a958c1309fca78a6d1c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for resource exhaustion indicators in the gateway logs returned zero matches, which contradicts the hypothesis that the gateway experienced resource exhaustion at 05:21:10.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for gateway matching OOM, out of memory, memory full, killed process, thread pool, connection pool, pool exhausted, or max connections terms were found.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "OOM|out of memory|memory.*full|killed process|thread pool|connection pool|pool.*exhausted|max.*connections",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:15:35.218260Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\search_logs-9451806227205b88.json",
+   "raw_hash": "9451806227205b8815cc0749b628d1a9816e83a87fe30e288d4103b0a9cce644",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for OOM, memory full, pool exhausted, and similar resource exhaustion indicators in the gateway logs returned zero matches, which directly contradicts the hypothesis that the gateway ran out of a resource it owns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The earliest anomaly at 05:21:10 is gateway error_rate going up to 0.139 from normal 0.002, but no gateway resource metrics (cpu, memory, file descriptors) were retrieved to confirm a resource threshold was crossed at that time.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:15:37.361005Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\scan_anomalies-41f09226e2296508.json",
+   "raw_hash": "41f09226e22965089f89f2e4cdc57a127b757fb031e42bfbe0de53115a065c8b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data shows a spike in gateway error_rate at 05:21:10 but does not indicate which resource was exhausted or provide any resource-level metrics to confirm resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres and is called by gateway, but no orders metric departure was reported in c25 before the gateway error_rate spike at 05:21:10.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:15:37.181567Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '21', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls payments, inventory, and notifications, but no dependency_up or downstream service anomaly was reported before the gateway error_rate spike at 05:21:10.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:15:37.181567Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '21', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

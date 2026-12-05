@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The absence of pre-TypeError gateway logs is explained by the TypeError being the first observable error in gateway logs, consistent with a code change introducing a new bug that manifests as a TypeError at 05:21:25."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e3",
+  "resolved_by_critic": "Orders shows no errors because the root cause is a bug in gateway's own code when calling orders, not a failure within orders itself."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e4",
+  "resolved_by_critic": "Orders has no ERROR+ log lines because the 5xx errors originate in gateway's handling of the response, not in orders producing an error."
+ }
+]

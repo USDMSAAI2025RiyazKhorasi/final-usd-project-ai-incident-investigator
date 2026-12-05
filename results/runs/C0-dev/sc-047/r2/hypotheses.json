@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "The notifications service cannot reach its redis dependency because redis:6379 is refusing connections, causing dependency_up to drop to 0.000 and error_rate to spike to 0.272 at 17:53:20.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders had a deploy at 10:51:00 and its error_rate rose at 17:53:10, but no specific error pattern in logs links it to the notifications failure.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error_rate rose at 17:53:10, but it is upstream of orders and the alert is on notifications; gateway issues are likely a downstream symptom of orders/notifications problems.",
+  "created_by": "single"
+ }
+]

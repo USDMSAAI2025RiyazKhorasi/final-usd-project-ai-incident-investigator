@@ -1,0 +1,233 @@
+{
+  "investigation_id": "C0-sc-040-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "code_change",
+    "description": "The payments service began experiencing high latency and CPU starting at 16:27:15 after a release, causing a backlog of 306 queued requests that propagated to orders and gateway.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The payments service began experiencing high latency and CPU starting at 16:27:15 after a release, causing a backlog of 306 queued requests that propagated to orders and gateway.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The orders service release at 14:25 could have introduced a logging or request handling issue that increased latency and error rate.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "payments",
+      "cause_type": "resource_exhaustion",
+      "description": "High CPU in payments (0.839 vs normal 0.243) could indicate resource exhaustion, though memory remains normal.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.75,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.7924673712276958
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-26329c35",
+    "idempotency_key": "9faf38643588f473",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-011"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-856",
+      "previous_deploy_id": "d-011",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:20:14.367564Z",
+    "expires_at": "2026-12-05T07:35:14.367564Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The earliest anomaly was payments latency_p95 at 16:27:15, followed by orders and gateway issues. The payments service shows high CPU (0.839) and a backlog of 306 queued requests, with no error logs. This indicates a code or performance issue in payments that caused a processing bottleneck, which then propagated to orders and gateway. The most recent payments release at 09:25 on 2026-10-10 (commit 7126e7d0cd) is a candidate, though the exact code change is small.",
+  "timeline": [
+    {
+      "t": 0.698,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.995,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.239,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.47,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.75,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.15,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.406,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.595,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.824,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.006,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.644,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.856,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.001,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 5.428,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.612,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.991,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.161,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.592,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.381,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 9.037,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 9.63,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 11.083,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 11.083,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 11.083,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 11.083,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    }
+  ],
+  "outcome": null
+}

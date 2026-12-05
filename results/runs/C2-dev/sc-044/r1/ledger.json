@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The h2 hypothesis claims inventory CPU spiked at 20:10:55, but the logs show the first CPU above 80% warning at 20:11:00 and no data at 20:10:55, so the exact timing of the inventory CPU rise is unverified and cannot be used to explain the initial payments latency spike at 20:11:05."
+ }
+]

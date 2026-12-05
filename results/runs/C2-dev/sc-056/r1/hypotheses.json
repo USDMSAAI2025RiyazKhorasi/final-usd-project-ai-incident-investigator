@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool (db_pool_in_use jumped from 4.39 to 20.00), causing its own latency and error rate to spike, which in turn made the gateway slow and error-prone.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "A sudden degradation in orders' PostgreSQL queries (or a lock/contention event) caused the connection pool to saturate and orders to slow down.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A recent code change in orders introduced a query or transaction pattern that is holding connections and causing the pool to exhaust.",
+  "created_by": "supervisor"
+ }
+]

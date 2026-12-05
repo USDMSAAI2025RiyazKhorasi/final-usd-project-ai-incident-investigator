@@ -1,0 +1,131 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments error_rate went up at 08:17:00, the earliest departure, before gateway and orders at 08:17:10.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:03:50.657172Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r2\\raw\\scan_anomalies-f63ae34bf76b66bb.json",
+   "raw_hash": "f63ae34bf76b66bbd3fa25b014bbdd0898f9d461e24144ae315c1b797393548c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "list_deploys showed the most recent payments release d-3d3 at 2026-10-10 08:16:54 by asha.k with message 'config: tune outbound timeouts for bank'.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:03:53.708472Z",
+   "data_start": "2026-10-07T08:18:15Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r2\\raw\\list_deploys-6937706bf7c76649.json",
+   "raw_hash": "6937706bf7c766490366c843fd888e2a17d8a74240658d63ae2c728c39549d74",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_commit_diff for commit 669a68b0c8 showed config/settings.yaml changed bank_timeout_ms from 2000 to 50.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "669a68b0c8"
+   },
+   "called_at": "2026-12-05T07:03:54.206351Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r2\\raw\\get_commit_diff-d6e76b02cc8804f4.json",
+   "raw_hash": "d6e76b02cc8804f435f9a2ae284d77f91a15e99671b5b1a32f24f85fdcc4fa6f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for payments level=WARN query=timeout found 4x ERROR first 08:17:05 last 08:18:00: timeout after 50ms calling bank.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": "timeout"
+   },
+   "called_at": "2026-12-05T07:03:54.782420Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r2\\raw\\search_logs-1c24dc3f4d0cb3b4.json",
+   "raw_hash": "1c24dc3f4d0cb3b40f7c8500830b1550c916b934a8e07509b57e5d2ea4144f1b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_alert confirmed the HighErrorRate alert on payments fired at 08:17:45 UTC for payments 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:03:49.955162Z",
+   "data_start": "2026-10-10T08:17:45Z",
+   "data_end": "2026-10-10T08:17:45Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r2\\raw\\get_alert-21ccb7bae96196e5.json",
+   "raw_hash": "21ccb7bae96196e5261c8af4723d8616afa520b9f1a6f338fa53a7a0deda6f8f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

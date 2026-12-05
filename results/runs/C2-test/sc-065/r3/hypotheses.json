@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency for payments became unavailable or started rejecting requests, causing payments errors that cascaded to orders and then gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing high 5xx errors because one or more of its downstream dependencies (payments, inventory, notifications) is failing or timing out.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' own postgres database queries became slow or failed, leading to the observed order 5xx surge.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The bank API credentials were rotated in the payments release d-e92 on 2026-10-19 23:50:47, causing the bank dependency to reject requests and cascading errors to orders and gateway.",
+  "created_by": "changes"
+ }
+]

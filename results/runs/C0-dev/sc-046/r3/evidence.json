@@ -1,0 +1,135 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory error_rate departed at 10:43:30 (normal 0.003, now 0.035), the earliest anomaly, followed by payments latency_p95 at 10:43:35 (normal 0.123, now 1.92).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:24:50.167801Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r3\\raw\\scan_anomalies-efe619acd57c6156.json",
+   "raw_hash": "efe619acd57c6156b4e7c54e004c8155634ba5b55aac33d297a344a1c0c73871",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory logs show 3x ERROR first 10:43:30 last 10:45:05: retrying request after transient error: read ECONNRESET, matching the anomaly start time.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": "empty cart"
+   },
+   "called_at": "2026-12-05T07:24:54.589760Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r3\\raw\\search_logs-2e78068b8f22eb35.json",
+   "raw_hash": "2e78068b8f22eb35822108ab79aed27fe9be115a4963df6efdecd9ccf977732c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory logs also show 3x ERROR first 10:43:30 last 10:45:15: cache refresh failed: upstream returned 503, indicating downstream impact from the same time window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T07:24:56.323521Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r3\\raw\\search_logs-e56e4eb3d73241f8.json",
+   "raw_hash": "e56e4eb3d73241f85ac7fc25fee60123da49cd105104a66546a392bcb5015a6f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Releases list shows inventory release d-3ad (commit be8f31cfb5, by dev.patel) at 2026-10-12 03:41:00 with 'fix: handle empty cart', deployed hours before the anomaly.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:24:50.621125Z",
+   "data_start": "2026-10-11T10:46:04Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r3\\raw\\list_deploys-9a8a05c9d78ed198.json",
+   "raw_hash": "9a8a05c9d78ed198f5acfaa25481b1f0d077314e5c399627810230f095e85b64",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments latency_p95 departed at 10:43:35, 5 seconds after inventory error_rate, confirming payments is a downstream symptom rather than the root cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:25:01.710802Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r3\\raw\\query_metrics-2a5ea1c9f68f5eff.json",
+   "raw_hash": "2a5ea1c9f68f5effccda6eca670d53930081ea88d3acb4e229b60ae5fcc63f4c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

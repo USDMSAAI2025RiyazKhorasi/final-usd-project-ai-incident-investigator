@@ -1,0 +1,337 @@
+{
+  "investigation_id": "A2-sc-063-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h4",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "payments is failing because its bank API token expired, causing 401 Unauthorized errors on charge and refund requests starting at 09:06:10 UTC.",
+    "created_by": "logs"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h4",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "payments is failing because its bank API token expired, causing 401 Unauthorized errors on charge and refund requests starting at 09:06:10 UTC.",
+      "created_by": "logs"
+    },
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "payments is failing because its downstream dependency (bank) is unreachable or timing out, causing the 5xx surge.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders error rate rose after payments because it calls payments and is now receiving errors/timeouts from it, making it a secondary symptom rather than the root cause.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": 1.0,
+    "evidence_margin": 3.0,
+    "combined": 0.7847240714760956
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e12",
+    "e18"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-71f7ec15",
+    "idempotency_key": "ef72ce31e60850a0",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-3c2"
+    },
+    "evidence_ids": [
+      "e12",
+      "e18"
+    ],
+    "preconditions": {
+      "deploy_id": "d-483",
+      "previous_deploy_id": "d-3c2",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T09:09:08.742940Z",
+    "expires_at": "2026-12-05T09:24:08.742940Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The evidence directly links the 09:05:58 credential rotation rollback to the 09:06:10 401 errors in payments logs, and the subsequent error rate spikes in orders and gateway are clearly secondary symptoms on the call path. The contradictions are resolved by recognizing that a credential failure causes immediate authentication rejections without latency spikes or dependency unavailability.",
+  "timeline": [
+    {
+      "t": 0.004,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.005,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.012,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.183,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 1.622,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 1.915,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.253,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.632,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.33,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 4.338,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 4.6,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 4.827,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 5.264,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.598,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.916,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.442,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e3"
+    },
+    {
+      "t": 8.444,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 8.445,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 8.446,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 8.45,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e7"
+    },
+    {
+      "t": 8.452,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e8"
+    },
+    {
+      "t": 8.452,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e9"
+    },
+    {
+      "t": 8.453,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e10"
+    },
+    {
+      "t": 9.203,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 9.559,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 9.96,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 10.383,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 11.249,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 11.25,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 11.25,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e13"
+    },
+    {
+      "t": 11.252,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e14"
+    },
+    {
+      "t": 12.234,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 12.522,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 12.771,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 13.057,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 13.863,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e15"
+    },
+    {
+      "t": 13.864,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e16"
+    },
+    {
+      "t": 14.451,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 14.785,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 15.312,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 16.111,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e17"
+    },
+    {
+      "t": 16.113,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e18"
+    },
+    {
+      "t": 17.31,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

@@ -1,0 +1,24 @@
+id: sc-085
+family: cascading_failure|payments|concurrent_anomaly
+split: test
+fault: cascading_failure
+target: payments
+noise: concurrent_anomaly
+difficulty: hard
+intensity: medium
+onset_offset_s: 165
+alert_name: HighErrorRate
+alert_service: gateway
+held_out_fault: false
+seed: 1299738806
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:http_request_duration_seconds
+  - log:upstream timeout
+  correct_fix:
+    action: restart
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-cascading_failure

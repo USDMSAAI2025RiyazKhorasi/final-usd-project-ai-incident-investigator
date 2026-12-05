@@ -1,0 +1,205 @@
+{
+  "investigation_id": "C0-sc-063-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The payments service's bank API credentials were rotated to an invalid token version (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The payments service's bank API credentials were rotated to an invalid token version (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The orders service was deployed with a fix for empty cart that could have caused downstream errors, but the error pattern and timing point to payments credentials.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "config_change",
+      "description": "The gateway was deployed with a fix for empty cart, but its error_rate increase is a downstream symptom of payments failures, not the root cause.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.98,
+    "self_consistency": null,
+    "evidence_margin": 8.0,
+    "combined": 0.8153940848807693
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-8e90a8b1",
+    "idempotency_key": "ef72ce31e60850a0",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-3c2"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+    ],
+    "preconditions": {
+      "deploy_id": "d-483",
+      "previous_deploy_id": "d-3c2",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:57:43.598885Z",
+    "expires_at": "2026-12-05T09:12:43.598885Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The payments service experienced a sudden spike in 5xx errors starting at 09:06:05 UTC, with no latency or dependency availability issues. The most recent deployment at 09:05:58 rotated bank API credentials to an invalid token version (vault://bank/token/v6), and logs confirm 401 Unauthorized errors from the bank gateway due to an expired token. This is a credential_failure in the payments service.",
+  "timeline": [
+    {
+      "t": 0.498,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.74,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.03,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.574,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.922,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.216,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.654,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.122,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.608,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 5.281,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 6.167,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 7.833,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    }
+  ],
+  "outcome": null
+}

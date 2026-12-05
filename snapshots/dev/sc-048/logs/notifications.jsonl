@@ -1,0 +1,141 @@
+{"ts": "2026-10-15T00:56:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 50ms", "trace_id": "14e47c6413273495"}
+{"ts": "2026-10-15T00:56:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 46ms", "trace_id": "2ee8d87696e5f9ea"}
+{"ts": "2026-10-15T00:56:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 45ms", "trace_id": "49556c4e82261690"}
+{"ts": "2026-10-15T00:56:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 47ms", "trace_id": "7f5c432b2c666f00"}
+{"ts": "2026-10-15T00:56:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 27ms", "trace_id": "352bfbb59f508500"}
+{"ts": "2026-10-15T00:56:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 37ms", "trace_id": "abe562caded202d9"}
+{"ts": "2026-10-15T00:56:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "9a798d6a6b2ce61d"}
+{"ts": "2026-10-15T00:56:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 30ms", "trace_id": "efddbaf36465eb3e"}
+{"ts": "2026-10-15T00:56:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 41ms", "trace_id": "33aab918f55613f8"}
+{"ts": "2026-10-15T00:56:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 43ms", "trace_id": "08ad97880435422f"}
+{"ts": "2026-10-15T00:56:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 42ms", "trace_id": "a87838a1de3c1cbe"}
+{"ts": "2026-10-15T00:56:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 42ms", "trace_id": "fe28c54b7de50926"}
+{"ts": "2026-10-15T00:57:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 35ms", "trace_id": "fd82470cbaf2d79e"}
+{"ts": "2026-10-15T00:57:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 33ms", "trace_id": "1b85f2b53a08dfb4"}
+{"ts": "2026-10-15T00:57:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 30ms", "trace_id": "5e0e1707f60c9398"}
+{"ts": "2026-10-15T00:57:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 24ms", "trace_id": "73de02637f7f863b"}
+{"ts": "2026-10-15T00:57:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "428c7f5a51106624"}
+{"ts": "2026-10-15T00:57:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 44ms", "trace_id": "e39d487efbc7eb7b"}
+{"ts": "2026-10-15T00:57:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 42ms", "trace_id": "f0d1f967bd7b5ed5"}
+{"ts": "2026-10-15T00:57:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 18ms", "trace_id": "c5f2a2863accca3a"}
+{"ts": "2026-10-15T00:57:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 32ms", "trace_id": "6e10168c8ced54e9"}
+{"ts": "2026-10-15T00:57:40.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "def30eb953527d97"}
+{"ts": "2026-10-15T00:57:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 37ms", "trace_id": "9bff0f097044b998"}
+{"ts": "2026-10-15T00:57:45.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "01b0f03f9391a1cf"}
+{"ts": "2026-10-15T00:57:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 23ms", "trace_id": "9de1c11d309bd573"}
+{"ts": "2026-10-15T00:57:50.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "9c9c7544e95cce02"}
+{"ts": "2026-10-15T00:57:55.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 21ms", "trace_id": "6f07f2f9700e6fca"}
+{"ts": "2026-10-15T00:57:55.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "7a7efde903ba580d"}
+{"ts": "2026-10-15T00:58:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 29ms", "trace_id": "fbc7dd876e89e335"}
+{"ts": "2026-10-15T00:58:00.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "1d3258b4a999de32"}
+{"ts": "2026-10-15T00:58:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 50ms", "trace_id": "6c0eedb645145c2a"}
+{"ts": "2026-10-15T00:58:05.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "cbe3c38553c1402d"}
+{"ts": "2026-10-15T00:58:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 39ms", "trace_id": "51733e793f70bc88"}
+{"ts": "2026-10-15T00:58:10.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "c789918ece280d5e"}
+{"ts": "2026-10-15T00:58:15.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 22ms", "trace_id": "f35bbb09bf2392d2"}
+{"ts": "2026-10-15T00:58:15.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "b9a1326eedcc5db5"}
+{"ts": "2026-10-15T00:58:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "ac36d18c96ac8cb6"}
+{"ts": "2026-10-15T00:58:20.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "7b0673825ae904fb"}
+{"ts": "2026-10-15T00:58:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 29ms", "trace_id": "f955f750eec4f9cd"}
+{"ts": "2026-10-15T00:58:25.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "a4f72ceba325960d"}
+{"ts": "2026-10-15T00:58:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 22ms", "trace_id": "ff932d150dc67fec"}
+{"ts": "2026-10-15T00:58:30.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "072bb61779281ccd"}
+{"ts": "2026-10-15T00:58:35.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 27ms", "trace_id": "cc13f16c55aee526"}
+{"ts": "2026-10-15T00:58:40.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 27ms", "trace_id": "80cc511e22ffe799"}
+{"ts": "2026-10-15T00:58:40.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "95ae202d9f8b8dbe"}
+{"ts": "2026-10-15T00:58:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 31ms", "trace_id": "226fec910d91653c"}
+{"ts": "2026-10-15T00:58:45.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "1095308b17371a40"}
+{"ts": "2026-10-15T00:58:50.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 36ms", "trace_id": "9f633f6c9462787e"}
+{"ts": "2026-10-15T00:58:50.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "11edcec4402106cf"}
+{"ts": "2026-10-15T00:58:55.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 49ms", "trace_id": "06cba0a4abb093ba"}
+{"ts": "2026-10-15T00:58:55.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "68a969ac217cc08e"}
+{"ts": "2026-10-15T00:59:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 42ms", "trace_id": "385e3f5e4510c8a2"}
+{"ts": "2026-10-15T00:59:00.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "53f2f92a29160453"}
+{"ts": "2026-10-15T00:59:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 36ms", "trace_id": "1b4f81ae8e4f4c4e"}
+{"ts": "2026-10-15T00:59:05.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "80eb2a6a9d8a7499"}
+{"ts": "2026-10-15T00:59:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 31ms", "trace_id": "5bb05c2bd4d5f10e"}
+{"ts": "2026-10-15T00:59:10.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "716b7fd740eef44d"}
+{"ts": "2026-10-15T00:59:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 21ms", "trace_id": "34a553cae0613e24"}
+{"ts": "2026-10-15T00:59:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 20ms", "trace_id": "62e9d2e61f494a68"}
+{"ts": "2026-10-15T00:59:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 48ms", "trace_id": "dba4e82826358b58"}
+{"ts": "2026-10-15T00:59:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 27ms", "trace_id": "a55d96fb11160be4"}
+{"ts": "2026-10-15T00:59:30.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "7f8d0aaaba18a6a4"}
+{"ts": "2026-10-15T00:59:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 50ms", "trace_id": "dc9036a9c1af3e67"}
+{"ts": "2026-10-15T00:59:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 21ms", "trace_id": "3992ea48f68df513"}
+{"ts": "2026-10-15T00:59:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 20ms", "trace_id": "7be5d2c57c9d5a0e"}
+{"ts": "2026-10-15T00:59:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 44ms", "trace_id": "f43cd3397f043668"}
+{"ts": "2026-10-15T00:59:50.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "8131d3862d4339e4"}
+{"ts": "2026-10-15T00:59:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 45ms", "trace_id": "e8e7ce29b4dc16aa"}
+{"ts": "2026-10-15T01:00:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 33ms", "trace_id": "ddf4623cb4a597d7"}
+{"ts": "2026-10-15T01:00:00.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "9799e731c2f7ad7c"}
+{"ts": "2026-10-15T01:00:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 46ms", "trace_id": "6cb28ca16e20258e"}
+{"ts": "2026-10-15T01:00:10.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 30ms", "trace_id": "443f67f15b55fbdd"}
+{"ts": "2026-10-15T01:00:10.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "4300c3f797f35fca"}
+{"ts": "2026-10-15T01:00:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 19ms", "trace_id": "d1b6590fb6e46f22"}
+{"ts": "2026-10-15T01:00:15.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "4b1b27cb8ec75b4e"}
+{"ts": "2026-10-15T01:00:20.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 42ms", "trace_id": "8bf29eabeafb07e8"}
+{"ts": "2026-10-15T01:00:20.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "7f4eac85c92956d3"}
+{"ts": "2026-10-15T01:00:25.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 36ms", "trace_id": "93335b68c317ebfe"}
+{"ts": "2026-10-15T01:00:25.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "d312f38f5ff86291"}
+{"ts": "2026-10-15T01:00:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 24ms", "trace_id": "b8fc3790fde27ac2"}
+{"ts": "2026-10-15T01:00:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 43ms", "trace_id": "889f9c02fae78d8e"}
+{"ts": "2026-10-15T01:00:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 28ms", "trace_id": "e6de0015f0c622d3"}
+{"ts": "2026-10-15T01:00:40.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "102fe4ccd41d7eea"}
+{"ts": "2026-10-15T01:00:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 32ms", "trace_id": "f4f17d6821909f30"}
+{"ts": "2026-10-15T01:00:45.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "714a049a0dec1e81"}
+{"ts": "2026-10-15T01:00:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 48ms", "trace_id": "1b7efdf2b3ea6be0"}
+{"ts": "2026-10-15T01:00:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 23ms", "trace_id": "130561afa7782aee"}
+{"ts": "2026-10-15T01:00:55.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "456e5c4a7c99ab7f"}
+{"ts": "2026-10-15T01:01:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 20ms", "trace_id": "6ffa2ae6d2dfa0c9"}
+{"ts": "2026-10-15T01:01:00.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "36e5c82a89ce8264"}
+{"ts": "2026-10-15T01:01:05.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 32ms", "trace_id": "c3065af2631ae9a2"}
+{"ts": "2026-10-15T01:01:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 30ms", "trace_id": "280866e26ed4fe11"}
+{"ts": "2026-10-15T01:01:10.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "5f11eae0c611fa89"}
+{"ts": "2026-10-15T01:01:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 41ms", "trace_id": "69571182b7d89ac4"}
+{"ts": "2026-10-15T01:01:15.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "d1583ce69fbf7764"}
+{"ts": "2026-10-15T01:01:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 45ms", "trace_id": "1ec10f74affc85ff"}
+{"ts": "2026-10-15T01:01:20.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "340efb34f23d4ea5"}
+{"ts": "2026-10-15T01:01:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 31ms", "trace_id": "210312737ac3fd4d"}
+{"ts": "2026-10-15T01:01:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 29ms", "trace_id": "3183bb0ecdb8c0d5"}
+{"ts": "2026-10-15T01:01:30.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "2c2649ede237557f"}
+{"ts": "2026-10-15T01:01:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 27ms", "trace_id": "fc199662645deb2f"}
+{"ts": "2026-10-15T01:01:35.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "8c786e0552b9f156"}
+{"ts": "2026-10-15T01:01:40.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 23ms", "trace_id": "b9072fb669e83b04"}
+{"ts": "2026-10-15T01:01:40.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "5f899ef94e0330bf"}
+{"ts": "2026-10-15T01:01:45.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 24ms", "trace_id": "7cece636de85b347"}
+{"ts": "2026-10-15T01:01:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 22ms", "trace_id": "0e8619b8a0a066db"}
+{"ts": "2026-10-15T01:01:50.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "10ff44f9635917dc"}
+{"ts": "2026-10-15T01:01:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 39ms", "trace_id": "b35af9c63fc56b0e"}
+{"ts": "2026-10-15T01:02:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 29ms", "trace_id": "053e6fea40c1fe29"}
+{"ts": "2026-10-15T01:02:00.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "1716395585af3124"}
+{"ts": "2026-10-15T01:02:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 32ms", "trace_id": "c9ecc8c900dec6ae"}
+{"ts": "2026-10-15T01:02:05.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "42afd9c2f44eb7c8"}
+{"ts": "2026-10-15T01:02:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 36ms", "trace_id": "16df8197e53a92e5"}
+{"ts": "2026-10-15T01:02:10.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "d0c92dc5810f5104"}
+{"ts": "2026-10-15T01:02:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 35ms", "trace_id": "75b35587d5fb2397"}
+{"ts": "2026-10-15T01:02:15.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "a602dec206c6240b"}
+{"ts": "2026-10-15T01:02:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 49ms", "trace_id": "f1490f1b7ec29981"}
+{"ts": "2026-10-15T01:02:20.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "ce3f8eaab0a9817a"}
+{"ts": "2026-10-15T01:02:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 48ms", "trace_id": "84d14755b28b3382"}
+{"ts": "2026-10-15T01:02:25.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "1badbaee446e2e0c"}
+{"ts": "2026-10-15T01:02:30.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 36ms", "trace_id": "5c8522b1657f7d8a"}
+{"ts": "2026-10-15T01:02:30.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "d7c76fd86e220e7a"}
+{"ts": "2026-10-15T01:02:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 19ms", "trace_id": "0986a0349692bad5"}
+{"ts": "2026-10-15T01:02:35.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "82655004aada4e83"}
+{"ts": "2026-10-15T01:02:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 36ms", "trace_id": "fe55655fde26618f"}
+{"ts": "2026-10-15T01:02:40.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "2717816ce6a697c8"}
+{"ts": "2026-10-15T01:02:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 56ms", "trace_id": "d0c9aff1d28be47b"}
+{"ts": "2026-10-15T01:02:45.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "62b0744a28e63d4c"}
+{"ts": "2026-10-15T01:02:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 43ms", "trace_id": "d6321bfee2fa0111"}
+{"ts": "2026-10-15T01:02:50.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "0d9267091187f9b0"}
+{"ts": "2026-10-15T01:02:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 22ms", "trace_id": "76f5710101bf63c2"}
+{"ts": "2026-10-15T01:02:55.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "c53ac0bd45b64846"}
+{"ts": "2026-10-15T01:03:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 35ms", "trace_id": "8e83055706f51574"}
+{"ts": "2026-10-15T01:03:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 45ms", "trace_id": "33c4720bcfe53d3d"}
+{"ts": "2026-10-15T01:03:05.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "40a497710038ae67"}
+{"ts": "2026-10-15T01:03:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 19ms", "trace_id": "56162df3819ee039"}
+{"ts": "2026-10-15T01:03:10.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "3a0bfc90cdc763c7"}
+{"ts": "2026-10-15T01:03:15.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 21ms", "trace_id": "ec6cbb75ed202024"}
+{"ts": "2026-10-15T01:03:15.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "92edee0b06a4cfd2"}
+{"ts": "2026-10-15T01:03:20.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 32ms", "trace_id": "b864b202974b362e"}
+{"ts": "2026-10-15T01:03:20.150Z", "service": "notifications", "level": "ERROR", "message": "could not connect to redis:6379: Connection refused", "trace_id": "c73065664c262820"}

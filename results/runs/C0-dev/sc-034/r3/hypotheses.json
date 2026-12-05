@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The bank_timeout_ms config was reduced from 2000ms to 50ms in a release at 22:09:15 UTC, causing all bank calls to time out and produce 5xx errors starting at 22:09:25 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank external API could be considered unavailable due to the 50ms timeout, but the actual issue is the misconfigured timeout value, not a network outage.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders error rate rose after payments, but orders has no recent deploy and its errors are a direct symptom of payments failing.",
+  "created_by": "single"
+ }
+]

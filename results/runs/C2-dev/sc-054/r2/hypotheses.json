@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders is experiencing a memory leak or memory pressure that started at 18:19:05 and caused the HighMemory alert at 18:23:21.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A code change in a recent release introduced a memory leak or inefficient data structure in orders, with the memory anomaly beginning at 18:19:05.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders database queries slowed down around 18:19:05, causing increased memory usage and latency as the service buffers or retries.",
+  "created_by": "supervisor"
+ }
+]

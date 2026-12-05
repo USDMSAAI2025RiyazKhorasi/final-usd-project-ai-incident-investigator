@@ -1,0 +1,659 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders logs from 19:17:00 to 19:20:09 show 23x POST /orders/{id} 200 55ms and 15x POST /orders 200 79ms with no query-failure or timeout patterns, and the one WARN at 19:19:30 is a recovered connection reset by peer, not a database performance issue.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:36:04.578035Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['19', '17', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The ALL+ search for orders with 'timeout OR connection_pool OR query_failure OR error OR 5xx OR slow OR pool' returned zero matching lines, contradicting the claim that orders had slow postgres queries or connection-pool exhaustion.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ALL",
+    "query": "timeout OR connection_pool OR query_failure OR error OR 5xx OR slow OR pool"
+   },
+   "called_at": "2026-12-05T07:36:04.939747Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\search_logs-25ab186b9432f2f2.json",
+   "raw_hash": "25ab186b9432f2f222f821b507efb16be187aee83b42934a422ad9070cb9b3e4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search returned zero matched lines for any timeout, connection pool, query failure, error, 5xx, slow, or pool related terms in the orders service, which directly contradicts the hypothesis that orders' postgres queries slowed down.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders logs show no resource exhaustion indicators such as connection-pool errors, memory pressure, or request queuing; all order requests returned 200 with normal latency (55ms and 79ms).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:36:05.454327Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\search_logs-822e1ebabed0c28d.json",
+   "raw_hash": "822e1ebabed0c28d84d02517c89633a1472985dc5d9c773de515bb7225020d2b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The logs show only normal 200 responses and a single recovered connection reset warning in orders, with no explicit evidence of resource exhaustion such as out-of-memory errors, connection pool depletion, or request queuing.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders logs show no dependency unavailability errors for postgres, payments, inventory, or notifications; the only non-200 line is a single recovered 'connection reset by peer' at 19:19:30.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "5xx OR error OR timeout OR /orders",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:36:05.792648Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\search_logs-af25168aaef9fa6e.json",
+   "raw_hash": "af25168aaef9fa6e41c6fb4d691882b6032200b31a3941b2528921a8977a9e1f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['connection reset by peer', '200', '19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "gateway logs show 11x ERROR Traceback in app/pricing.py line 41 TypeError unsupported operand type(s), not 5xx from orders timeouts, and the 1x WARN is a slow /health request at 19:19:25, not a gateway 5xx surge from orders.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:36:07.265446Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\search_logs-b37800c5f1999a23.json",
+   "raw_hash": "b37800c5f1999a2311667d332329358dbd0d01186e9a7f1c4364537143b37945",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The gateway logs show only normal 200 responses and a minor pricing error unrelated to database performance, and do not provide any information about the orders service's database queries or their timing.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 normal 0.012, now 0.010, max 0.014, min 0.009 with no sustained departure from normal, contradicting the claim that orders' postgres queries slowed down starting before 19:18:45.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:36:14.032664Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\query_metrics-f33d0a739e68eb6e.json",
+   "raw_hash": "f33d0a739e68eb6eb0eb4d9865901fc27bc88bbf01e72b921ab5c3cffaa89a77",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The p95 query latency for orders remained consistently around 0.01s, which is normal and shows no degradation before or during the incident window.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders error_rate normal 0.002, now 0.002, max 0.003, min 0.000 with no sustained departure from normal, contradicting the claim that downstream timeouts from orders caused the gateway 5xx surge.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:36:15.590831Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\query_metrics-445bbab61da75286.json",
+   "raw_hash": "445bbab61da752869ffc997833397f41fb085bb33f80ca1365ebd50d552c823a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The error_rate metric for the orders service shows a consistently low and normal value around 0.002, which does not indicate any database performance degradation or provide information about query latency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours was on 2026-10-09 15:17:00 (d-991), which is a minor log feature and occurred well before 19:17:00 with no code changes to queries.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:19.686895Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-386d5593c4919796.json",
+   "raw_hash": "386d5593c4919796e475c48c47093054ee7915f91f771bd8ecdaecae5a0849e9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours was on 2026-10-09 15:17:00 (d-991), which is a minor log feature and occurred well before 19:17:00 with no code changes to resource usage.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:19.686895Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-386d5593c4919796.json",
+   "raw_hash": "386d5593c4919796e475c48c47093054ee7915f91f771bd8ecdaecae5a0849e9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours was on 2026-10-09 15:17:00 (d-991), which is a minor log feature and occurred well before 19:17:00 with no code changes to dependency connectivity.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:19.686895Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-386d5593c4919796.json",
+   "raw_hash": "386d5593c4919796e475c48c47093054ee7915f91f771bd8ecdaecae5a0849e9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments had a release on 2026-10-09 17:17:00 (d-eb7) and 2026-10-11 19:16:31 (d-822), but these are after 19:17:00 and not on the direct call path before the incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:19.992434Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-f51e7393cd64a945.json",
+   "raw_hash": "f51e7393cd64a945539c31b42612aa3742808c80f85652a4cc88d8d41ff3d072",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows deploy history for the payments service, which is not on the call path to the orders service and does not provide any information about database performance in orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments had a release on 2026-10-09 17:17:00 (d-eb7) and 2026-10-11 19:16:31 (d-822), but these are after 19:17:00 and not on the direct call path before the incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:19.992434Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-f51e7393cd64a945.json",
+   "raw_hash": "f51e7393cd64a945539c31b42612aa3742808c80f85652a4cc88d8d41ff3d072",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The evidence shows deploy history for the payments service, which is unrelated to the orders service and its resource exhaustion hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments had a release on 2026-10-09 17:17:00 (d-eb7) and 2026-10-11 19:16:31 (d-822), but these are after 19:17:00 and not on the direct call path before the incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:19.992434Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-f51e7393cd64a945.json",
+   "raw_hash": "f51e7393cd64a945539c31b42612aa3742808c80f85652a4cc88d8d41ff3d072",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows deploy history for the payments service and does not indicate any dependency unavailability in the orders service or any related failure after 19:17:00.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "inventory had a release on 2026-10-09 17:17:00 (d-0a2), which is after 19:17:00 and not before the incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:21.475769Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-5d74a89a83f07410.json",
+   "raw_hash": "5d74a89a83f0741010003cb20c267c75ae9d6feb3d3de396d406aecf10b29ecc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "inventory had a release on 2026-10-09 17:17:00 (d-0a2), which is after 19:17:00 and not before the incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:21.475769Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-5d74a89a83f07410.json",
+   "raw_hash": "5d74a89a83f0741010003cb20c267c75ae9d6feb3d3de396d406aecf10b29ecc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory had a release on 2026-10-09 17:17:00 (d-0a2), which is after 19:17:00 and not before the incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:36:21.475769Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\list_deploys-5d74a89a83f07410.json",
+   "raw_hash": "5d74a89a83f0741010003cb20c267c75ae9d6feb3d3de396d406aecf10b29ecc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The service graph shows gateway calls orders and depends on nothing external, so gateway errors are not caused by downstream services and any direct gateway error is a root cause.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:36:26.720160Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows the call topology and database dependencies, which does not provide any information about a code change in the gateway or a TypeError in the pricing module.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "Gateway logs show 11x ERROR first 19:19:05 last 19:20:05 with Traceback in app/pricing.py line 41 TypeError unsupported operand type(s), directly matching the h4 claim.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "pricing.py",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:36:29.209404Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\search_logs-1f5685e3d4af4fa0.json",
+   "raw_hash": "1f5685e3d4af4fa0e2b4d31144aaaf9d81166c47737bea6d8f7c2c67235cb53a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw error logs show repeated TypeError tracebacks in app/pricing.py line 41 within the gateway service starting at 19:19:05, directly supporting the hypothesis that a code change in the gateway's pricing module is the root cause.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e19",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway error_rate went up at 19:18:45 (normal 0.002, now 0.152), which is after the claimed orders database slowdown start of before 19:18:45 but consistent with downstream propagation.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:36:34.809050Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data only shows a gateway error rate increase since 19:18:45, which is consistent with downstream propagation but does not provide any information about orders service database performance or the earlier start time of 19:18:45.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "gateway error_rate went up at 19:18:45 (normal 0.002, now 0.152), which is after the claimed orders resource exhaustion start of after 19:17:00 and consistent with downstream propagation.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:36:34.809050Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data only shows a gateway error rate increase after 19:18:45, which is consistent with a downstream symptom but does not provide any direct evidence of resource exhaustion in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e21",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "gateway error_rate went up at 19:18:45 (normal 0.002, now 0.152), which is after the claimed orders dependency unavailability start of after 19:17:00 and consistent with downstream propagation.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:36:34.809050Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data only shows a spike in error_rate for the gateway service after 19:18:45, which is consistent with a cascading effect but does not identify which dependency the orders service could not reach or when the orders service itself started failing.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e22",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "gateway error_rate went up at 19:18:45 (normal 0.002, now 0.152), which is before the claimed gateway code_change at 19:19:05, so the 5xx surge cannot be caused by the pricing module TypeError at 19:19:05.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:36:34.809050Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e23",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows orders depends on postgres and is called by gateway, so database_performance in orders is a plausible root cause for downstream gateway 5xx errors.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:36:02.772487Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e24",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph confirms orders calls payments, inventory, and notifications and depends on postgres, making it a central call path for gateway errors.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:36:40.598461Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph shows that orders depends on postgres and is called by gateway, which is consistent with the hypothesis, but the raw data does not contain any information about query performance, timing, or slowness.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e25",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "No ALL-level gateway log lines were returned for the 19:18:00..19:19:00 window, so the initial 5xx surge before 19:19:05 could not be directly observed in the logs.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ALL",
+    "query": "19:18:00..19:19:00"
+   },
+   "called_at": "2026-12-05T07:36:41.087397Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r2\\raw\\search_logs-d7ac468f2bbf60b4.json",
+   "raw_hash": "d7ac468f2bbf60b4ff7560031048d452b321f12bc0ce1ca4b74ede884c95cf45",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5', '05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

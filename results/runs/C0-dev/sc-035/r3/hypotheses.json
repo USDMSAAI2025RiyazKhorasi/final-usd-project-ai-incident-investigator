@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway release d-461 at 05:21:03 added discount code handling in checkout.py that reads request.json['discount_code'], causing a TypeError in app/pricing.py line 41 and 5xx errors starting at 05:21:10.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders database queries could be slow, but db_query_p95 and db_pool_in_use show no sustained departure from normal.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "Payments depends on a bank external API, but error_rate is normal and no dependency_up issues are seen.",
+  "created_by": "single"
+ }
+]

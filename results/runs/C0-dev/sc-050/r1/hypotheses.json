@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications could not connect to its redis dependency starting at 14:07:30 UTC because redis:6379 returned Connection refused, causing its error rate to spike to 0.451 and triggering downstream errors in gateway and orders.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "orders might be failing because a recent code change in notifications broke the call path, but the deploy timestamp (12:06) predates the incident and logs point to redis connection failure instead.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "redis",
+  "cause_type": "resource_exhaustion",
+  "description": "redis itself may be out of memory or CPU, but redis is not in the monitored service list and no metrics were queried for it; the direct evidence is the connection refused error in notifications.",
+  "created_by": "single"
+ }
+]

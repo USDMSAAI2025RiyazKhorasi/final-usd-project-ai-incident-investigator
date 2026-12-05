@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unreachable or started rejecting requests, causing payments to return 5xx and triggering the high error rate alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "Payments exhausted a resource it owns (e.g., memory or DB connections to its own store) and began returning 5xx errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders became slow or erroring because it could not reach payments, which then cascaded to gateway; however, payments is the root cause so this is a secondary effect.",
+  "created_by": "supervisor"
+ }
+]

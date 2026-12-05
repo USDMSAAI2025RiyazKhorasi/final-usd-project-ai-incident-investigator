@@ -1,0 +1,240 @@
+{
+  "investigation_id": "C0-sc-045-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "resource_exhaustion",
+    "description": "The payments service experienced a CPU spike to 0.990 cores starting at 03:54:35, causing worker heartbeat delays due to CPU starvation and resulting in p95 latency rising to 1.97s.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "resource_exhaustion",
+      "description": "The payments service experienced a CPU spike to 0.990 cores starting at 03:54:35, causing worker heartbeat delays due to CPU starvation and resulting in p95 latency rising to 1.97s.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The recent release d-8cd (commit 7eb814a0da) fixing empty cart could have introduced a CPU-intensive bug, though no direct evidence links it to the spike.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could be slow because payments is slow, but the root cause is payments, not orders.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 2.0,
+    "combined": 0.8043877304874946
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e5",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e6",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-b7bb1d3c",
+    "idempotency_key": "961f911c4c35abd5",
+    "action": "restart",
+    "target": "payments",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ],
+    "preconditions": {
+      "deploy_id": "d-8cd",
+      "previous_deploy_id": "d-027",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:24:12.288819Z",
+    "expires_at": "2026-12-05T07:39:12.288819Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The payments service is the root cause: its latency_p95 and cpu both departed from normal starting at 03:54:15/03:54:35, and logs confirm CPU starvation. The orders and gateway latency spikes are downstream effects. Database and dependency metrics are normal, and the recent code change has no direct evidence linking it to the resource spike.",
+  "timeline": [
+    {
+      "t": 0.607,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.792,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.95,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.177,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.431,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.265,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.464,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.241,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.461,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.375,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.731,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.98,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.336,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.071,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.281,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.806,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 10.623,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    }
+  ],
+  "outcome": null
+}

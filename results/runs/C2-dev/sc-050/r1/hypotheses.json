@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications became unable to reach its redis dependency at 14:07:30, causing the 5xx error rate spike and the subsequent gateway and orders error rate increases.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "notifications",
+  "cause_type": "resource_exhaustion",
+  "description": "notifications ran out of a resource it owns (e.g., memory or file descriptors) at 14:07:30, which also caused its dependency_up to drop to 0.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could not reach notifications (or another downstream service) at 14:07:45, propagating errors back to gateway and causing the observed order and gateway error rate increases.",
+  "created_by": "supervisor"
+ }
+]

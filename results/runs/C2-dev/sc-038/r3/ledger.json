@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The absence of gateway WARN lines for timeouts or 5xx is consistent with a TypeError in pricing.py that throws an unhandled exception, which would produce ERROR-level log lines rather than WARN-level timeout or 5xx patterns."
+ }
+]

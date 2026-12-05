@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The recent bank API credential rotation deployed at 19:27:13 changed the token reference to an expired v6 token, causing the bank to return 401 Unauthorized and payments to fail with a 5xx error rate of 30.3%.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be failing because it calls payments, inventory, and notifications, and a failure in any of these downstream services would propagate as errors in orders.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway could be failing because it calls orders, and if orders is returning errors due to downstream issues, gateway would also show elevated error rates.",
+  "created_by": "single"
+ }
+]

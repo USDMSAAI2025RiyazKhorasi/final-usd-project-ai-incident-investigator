@@ -1,0 +1,551 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 12x ERROR from 06:16:55 to 06:18:35 for payments: upstream timeout (5s), indicating orders is timing out on its downstream call to payments.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "payments",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:25:02.279138Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\search_logs-de8c2658e44cd1d5.json",
+   "raw_hash": "de8c2658e44cd1d52787fcb392ba61fef7a2d757edddf290a216841baa797046",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service logs show repeated upstream timeouts to payments, which is consistent with orders experiencing resource exhaustion that is causing its downstream calls to slow and fail.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "The same 12x ERROR from 06:16:55 to 06:18:35 for payments: upstream timeout (5s) in orders is consistent with orders' own database queries being slow or saturated, causing it to time out on downstream calls.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "payments",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:25:02.279138Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\search_logs-de8c2658e44cd1d5.json",
+   "raw_hash": "de8c2658e44cd1d52787fcb392ba61fef7a2d757edddf290a216841baa797046",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The errors show orders service timing out when calling the payments service, which is consistent with orders being slowed down by its own database performance issues causing downstream call failures.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "The 12x ERROR for payments: upstream timeout (5s) from 06:16:55 to 06:18:35 in orders supports the idea that orders cannot reach one of its dependencies (payments) due to a network or availability issue, causing cascading timeouts.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "payments",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:25:02.279138Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\search_logs-de8c2658e44cd1d5.json",
+   "raw_hash": "de8c2658e44cd1d52787fcb392ba61fef7a2d757edddf290a216841baa797046",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service logs show repeated upstream timeouts to the payments service, which is consistent with the orders service being unable to reach a downstream dependency.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "At 06:15:15 gateway latency_p95 went up to 3.70 and payments latency_p95 went up to 4.66, which is before orders latency_p95 went up at 06:15:20, contradicting the claim that orders resource exhaustion caused downstream slowness.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:25:05.946325Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\scan_anomalies-444664006d3894df.json",
+   "raw_hash": "444664006d3894df9259c80e061368914674e0053413ef1f43884dea80178237",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows orders latency and error rate increasing after gateway and payments, consistent with orders being a downstream victim of resource exhaustion that then propagates to other services.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders cpu max was 0.336 with normal 0.301 and now 0.282, showing no sustained departure from normal, contradicting the resource_exhaustion hypothesis.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:25:08.104122Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\query_metrics-f304d926cb25eee5.json",
+   "raw_hash": "f304d926cb25eee597e2a50378ef57cf55b43296e67d578804de61c67dbe1256",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The CPU metric for the orders service shows values around 0.28-0.30 cores, which is within the normal range of 0.301 and far below typical exhaustion thresholds, so it does not support the claim of resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders memory max was 206 with normal 196 and now 192, showing no sustained departure from normal, contradicting the resource_exhaustion hypothesis.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:25:08.515292Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\query_metrics-f9e132599a9973b3.json",
+   "raw_hash": "f9e132599a9973b30ff7f67330f6db21cacfd520218843db50dd466f5ad1dd2a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The memory usage for the orders service remains within a normal range (186-206 MB, normal 196 MB), which does not support a claim of resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres and calls payments, inventory, and notifications, but no resource exhaustion symptoms like memory or CPU pressure are mentioned in the graph data.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:25:11.514328Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The service graph shows orders calls payments, inventory, and notifications, which matches the hypothesis that orders' resource exhaustion causes downstream failures and gateway 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is a dependency bump on 2026-10-10 23:13:00 (d-74e), which is unlikely to cause resource exhaustion.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:25:11.820085Z",
+   "data_start": "2026-10-10T06:18:38Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\list_deploys-3a14232b79e499d3.json",
+   "raw_hash": "3a14232b79e499d387c12393552d47f005c5ff77a8cdcfaed54b65d97a5f60e2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows a routine dependency bump in the orders service 72 hours prior to the incident, which does not indicate resource exhaustion or any other root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only payments release in the last 72 hours is a dependency bump on 2026-10-10 22:13:00 (d-44c), with no code changes that would affect orders' resource usage.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:25:13.149056Z",
+   "data_start": "2026-10-10T06:18:38Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\list_deploys-0e3a8226d86ac60d.json",
+   "raw_hash": "0e3a8226d86ac60dd01df1b6b81e34d19e7d54de319b5b1b4c92a5feb63512c1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data for the payments service only shows a routine dependency bump and does not provide any information about resource exhaustion in the orders service or its impact on downstream services.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only inventory release in the last 72 hours is a dependency bump on 2026-10-11 00:13:00 (d-6ee), which does not explain resource exhaustion in orders.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:25:13.428134Z",
+   "data_start": "2026-10-10T06:18:38Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\list_deploys-cf5c9b5f0989dd0c.json",
+   "raw_hash": "cf5c9b5f0989dd0cb4e290c90a1250c3ea578247d020b2718e656bfe7cb40773",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data for inventory only shows a routine dependency bump and provides no information about resource exhaustion in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres, but no specific query performance degradation or slow query patterns are indicated in the graph data.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:25:11.514328Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows the static call and dependency structure, not any actual database performance metrics or query latency data for the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is a dependency bump on 2026-10-10 23:13:00 (d-74e), which is unlikely to introduce database query regressions.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:25:11.820085Z",
+   "data_start": "2026-10-10T06:18:38Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\list_deploys-3a14232b79e499d3.json",
+   "raw_hash": "3a14232b79e499d387c12393552d47f005c5ff77a8cdcfaed54b65d97a5f60e2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows a routine dependency bump with no indication of database performance issues or query slowdowns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls payments, inventory, and notifications, and depends on postgres, but no network or availability issues are indicated in the graph data.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:25:11.514328Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call and dependency relationships and does not contain any information about network failures, availability issues, or actual errors that would support a dependency_unavailable root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is a dependency bump on 2026-10-10 23:13:00 (d-74e), which is unlikely to cause dependency unavailability.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:25:11.820085Z",
+   "data_start": "2026-10-10T06:18:38Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\list_deploys-3a14232b79e499d3.json",
+   "raw_hash": "3a14232b79e499d387c12393552d47f005c5ff77a8cdcfaed54b65d97a5f60e2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows a routine dependency bump in the orders service and provides no information about network connectivity, service availability, or dependency reachability.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only payments release in the last 72 hours is a dependency bump on 2026-10-10 22:13:00 (d-44c), with no network or availability changes that would make payments unavailable to orders.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:25:13.149056Z",
+   "data_start": "2026-10-10T06:18:38Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\list_deploys-0e3a8226d86ac60d.json",
+   "raw_hash": "0e3a8226d86ac60dd01df1b6b81e34d19e7d54de319b5b1b4c92a5feb63512c1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data for the payments service is unrelated to whether the orders service is experiencing a dependency availability issue.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only inventory release in the last 72 hours is a dependency bump on 2026-10-11 00:13:00 (d-6ee), which does not explain dependency unavailability in orders.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:25:13.428134Z",
+   "data_start": "2026-10-10T06:18:38Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\list_deploys-cf5c9b5f0989dd0c.json",
+   "raw_hash": "cf5c9b5f0989dd0cb4e290c90a1250c3ea578247d020b2718e656bfe7cb40773",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows a dependency bump deploy in the inventory service, which is not on the call path to the orders service and does not indicate any dependency unavailability in orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "scan_anomalies shows orders latency_p95 departed at 06:15:20 (normal 0.090, now 4.10), which is 5 seconds after the initial gateway and payments latency spike at 06:15:15 (normal 0.099->3.70 and normal 0.136->4.66).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:25:22.782852Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\scan_anomalies-444664006d3894df.json",
+   "raw_hash": "444664006d3894df9259c80e061368914674e0053413ef1f43884dea80178237",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows orders latency and error rate increasing shortly after gateway and payments, consistent with orders being the root cause of downstream degradation.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders db_pool_in_use shows normal 3.85, now 3.67, max 5.12, min 2.47 with no sustained departure from normal during the window.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:25:23.597223Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\query_metrics-6a6d310f13cddf6d.json",
+   "raw_hash": "6a6d310f13cddf6d5635db5e4fdceeec2d7215a7e96605ae70bceb23092215e0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The db_pool_in_use metric for orders shows values near the normal baseline of 3.85 and a maximum of only 5.12, which is not indicative of significant resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments calls no other service and depends on bank, and is called by orders, so a payments dependency_unavailable at 06:15:15 cannot explain an initial latency spike in gateway before orders was affected at 06:15:20 because payments is downstream of orders and cannot be the source of a gateway spike.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:25:25.509660Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['06', '15', '15']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "At 06:15:15, gateway latency_p95 went up to 3.70 and payments latency_p95 went up to 4.66, with orders latency_p95 not spiking until 06:15:20.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:25:28.519852Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\scan_anomalies-444664006d3894df.json",
+   "raw_hash": "444664006d3894df9259c80e061368914674e0053413ef1f43884dea80178237",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows latency spikes in gateway and payments starting at 06:15:15 and in orders at 06:15:20, which aligns with the hypothesis that a dependency (bank) became unavailable in payments at 06:15:15 and caused cascading latency before errors appeared.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e21",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "payments dependency_up remained at 1.00 with no sustained departure from normal at 06:15:15, so the initial latency spike in payments and gateway is not explained by payments' dependency being down.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T08:25:28.904890Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-042\\r2\\raw\\query_metrics-c9c8920aaba46bc0.json",
+   "raw_hash": "c9c8920aaba46bc091e5477f751d634f96f16a1b079a1becf63a5cf17f391ebe",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The dependency_up metric for the payments service shows a value of 1.00 (up) throughout the entire time range including the incident window, which directly contradicts the hypothesis that the bank dependency became unavailable at 06:15:15.",
+  "precedes_symptom": null
+ }
+]

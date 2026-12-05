@@ -1,0 +1,24 @@
+id: sc-032
+family: bad_config_deploy|payments|background_errors
+split: dev
+fault: bad_config_deploy
+target: payments
+noise: background_errors
+difficulty: medium
+intensity: medium
+onset_offset_s: 119
+alert_name: HighErrorRate
+alert_service: payments
+held_out_fault: false
+seed: 24313142
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: config_change
+  expected_evidence:
+  - deploy:d-3d3
+  - log:timeout after
+  correct_fix:
+    action: rollback
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-bad_config_deploy

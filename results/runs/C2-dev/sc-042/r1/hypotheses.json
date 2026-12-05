@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' postgres queries slowed down starting at 06:15:20, causing downstream latency and error spikes in gateway, orders, and payments.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "Orders experienced a resource exhaustion (CPU or connection pool) around 06:16:00, leading to the observed latency and error rate increases.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "A recent config change in the orders release introduced a misconfiguration (e.g., connection pool or query timeout) that degraded performance starting at 06:15:20.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "A config change in the gateway release around 06:15:15 caused the initial latency spike, which then propagated to payments and orders, with the later error rate spike at 06:16:15 being a downstream effect.",
+  "created_by": "metrics"
+ }
+]

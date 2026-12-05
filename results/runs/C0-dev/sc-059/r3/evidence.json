@@ -1,0 +1,155 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory latency_p95 and db_query_p95 both departed from normal (up) at 05:01:25, before orders at 05:01:35 and gateway at 05:02:00.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:33:19.161948Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r3\\raw\\scan_anomalies-d59bf2669ff09e78.json",
+   "raw_hash": "d59bf2669ff09e78fff8668225297a207be1ed8dd6ff2b861d5295e5a315e67b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory db_query_p95 is now 1.82s (normal 0.023), max 1.82, departed at 05:01:25.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:33:20.351752Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r3\\raw\\query_metrics-979b8659ac4de6ca.json",
+   "raw_hash": "979b8659ac4de6ca33e9439790ca1ec638863cb35785334dec85269f065debb9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory db_pool_in_use is now 6.60 (normal 4.99) with no sustained departure, ruling out resource exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:33:21.733712Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r3\\raw\\query_metrics-a8fea58ed385adb5.json",
+   "raw_hash": "a8fea58ed385adb5eb13eda5eb478e7a17e701815bfeac8a4a7851a6abbce38b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighLatency on orders fired at 05:03:11 UTC for orders p95 latency above 1s for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:33:18.744060Z",
+   "data_start": "2026-10-18T05:03:11Z",
+   "data_end": "2026-10-18T05:03:11Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r3\\raw\\get_alert-bd2cbbf36ce805b4.json",
+   "raw_hash": "bd2cbbf36ce805b44ffc7bc8c0a7c37e7fd5d067ef7935947585e6c71cd0b5bd",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Service graph shows orders calls inventory, which depends on postgres, confirming the call path.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:33:19.664274Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "Only recent deploy for inventory was a dependency bump at 04:00:00 with no code changes, so config_change or code_change is unlikely.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:33:20.897586Z",
+   "data_start": "2026-10-15T05:03:41Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r3\\raw\\list_deploys-050bce15213eeb2f.json",
+   "raw_hash": "050bce15213eeb2f10a99c323b1fc2654389959e403f6c5d1d89f57a9447b265",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

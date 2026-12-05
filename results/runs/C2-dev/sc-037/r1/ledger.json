@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The p95 latency only rose to 0.094s, which is a minor blip and does not rule out a database performance issue that could still cause downstream gateway timeouts and 5xx errors at 19:18:45."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e8",
+  "resolved_by_critic": "This contradiction directly refutes the claim that orders database performance degraded at 19:18:45, so the hypothesis cannot be accepted without additional evidence showing a different query or connection path was affected."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The db_query_p95 values are very close to the normal baseline and the max/min range is narrow, but a transient spike in individual slow queries could still have occurred without a sustained departure in the p95 metric."
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e5",
+  "resolved_by_critic": "e5 contradicts h2 by showing orders db_query_p95 remained normal, which means slow queries did not cause the pool exhaustion; this directly undermines h2 and leaves h1 as the only supported explanation for the observed pool saturation."
+ }
+]

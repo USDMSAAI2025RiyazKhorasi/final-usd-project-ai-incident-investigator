@@ -1,0 +1,233 @@
+{
+  "investigation_id": "C0-sc-046-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "code_change",
+    "description": "The payments service's recent code change in app/handlers/cart.py (release d-68a at 05:41:00) introduced a performance regression causing CPU saturation and p95 latency to spike to 1.92s starting at 10:43:35.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The payments service's recent code change in app/handlers/cart.py (release d-68a at 05:41:00) introduced a performance regression causing CPU saturation and p95 latency to spike to 1.92s starting at 10:43:35.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "resource_exhaustion",
+      "description": "High CPU (0.934) could indicate resource exhaustion, but memory and db_pool are normal and the only recent change is the code commit, making this less likely.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders latency rose after payments, but this is a symptom of payments being slow; orders itself has no independent dependency failure.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": null,
+    "evidence_margin": 7.0,
+    "combined": 0.8309125700933659
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-3cec3b11",
+    "idempotency_key": "a5acff7e277f559b",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-517"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ],
+    "preconditions": {
+      "deploy_id": "d-68a",
+      "previous_deploy_id": "d-517",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:24:49.510759Z",
+    "expires_at": "2026-12-05T07:39:49.510759Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The HighLatency alert on payments originated from a code change in the payments service (commit c31f9e0431, release d-68a at 05:41:00) that modified app/handlers/cart.py. This change caused CPU saturation (0.934 cores) and p95 latency to spike to 1.92s starting at 10:43:35, with no corresponding database or dependency issues. Orders and gateway later showed latency and error increases as downstream symptoms.",
+  "timeline": [
+    {
+      "t": 0.757,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.064,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.79,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.278,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 3.701,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.23,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.922,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.31,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.671,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.103,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.552,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.85,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.32,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 8.905,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 9.526,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.39,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 10.908,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 12.589,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 12.589,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 12.589,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 12.589,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 12.589,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 12.589,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 12.589,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    }
+  ],
+  "outcome": null
+}

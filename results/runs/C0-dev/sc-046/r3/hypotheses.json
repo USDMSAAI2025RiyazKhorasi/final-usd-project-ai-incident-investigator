@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "code_change",
+  "description": "The 'fix: handle empty cart' code change deployed to inventory at 03:41 caused transient read ECONNRESET errors starting at 10:43:30, which cascaded to orders and payments.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "The empty cart fix may have introduced a slow or failing database query, though db_query_p95 remains normal.",
+  "created_by": "single"
+ }
+]

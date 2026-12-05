@@ -1,0 +1,228 @@
+{
+  "investigation_id": "C1-sc-064-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The payments service failed after a credential rotation changed the bank token reference to an expired v6 token, causing 401 Unauthorized errors from the bank gateway.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The payments service failed after a credential rotation changed the bank token reference to an expired v6 token, causing 401 Unauthorized errors from the bank gateway.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The commit that rotated bank API credentials introduced a bad token reference, but the direct failure mode is credential rejection rather than a logic bug.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": 1.0,
+    "evidence_margin": 5.0,
+    "combined": 0.8066841305865987
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e2",
+    "e4",
+    "e10",
+    "e11",
+    "e12"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-7bb3885c",
+    "idempotency_key": "50a3684ee46a434c",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-e1f"
+    },
+    "evidence_ids": [
+      "e2",
+      "e4",
+      "e10",
+      "e11",
+      "e12"
+    ],
+    "preconditions": {
+      "deploy_id": "d-1b7",
+      "previous_deploy_id": "d-e1f",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T09:06:25.441230Z",
+    "expires_at": "2026-12-05T09:21:25.441230Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The payments service error rate spiked at 16:29:25 to 0.302, immediately after a deploy at 16:29:17 that rotated bank API credentials to an expired v6 token. Log evidence shows 12x 401 Unauthorized errors from the bank gateway due to the expired token. The bank dependency is up, but credentials are rejected, making this a credential_failure in the payments service.",
+  "timeline": [
+    {
+      "t": 0.643,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.875,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.193,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.58,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.831,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.095,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.319,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.576,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.874,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.199,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 5.667,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 7.185,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.712,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 9.642,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 9.896,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 10.095,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 10.312,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 10.56,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 11.837,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 12.044,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 12.239,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 13.525,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    },
+    {
+      "t": 13.711,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e10"
+    },
+    {
+      "t": 14.917,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e11"
+    },
+    {
+      "t": 15.144,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e12"
+    }
+  ],
+  "outcome": null
+}

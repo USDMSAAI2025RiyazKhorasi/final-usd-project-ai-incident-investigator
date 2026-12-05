@@ -1,0 +1,130 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "List_deploys showed gateway release d-461 at 2026-10-11 05:21:03 by s.okafor with commit 42ef3403d1, which is just before the error spike at 05:21:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:04:27.803476Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r3\\raw\\list_deploys-2ce74f7626e0caac.json",
+   "raw_hash": "2ce74f7626e0caac1df0a448513a1e1ce82642e4f0f196be6e06f9c8acaa3353",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_commit_diff for sha 42ef3403d1 showed app/handlers/checkout.py with +31 -4 lines including 'code = request.json['discount_code']'.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:04:28.156825Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r3\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for gateway ERROR level showed 3x Traceback in app/pricing.py line 41 TypeError: unsupported operand type(s), first 05:21:25 last 05:21:55.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:04:30.419736Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r3\\raw\\search_logs-fbd660ccf1689453.json",
+   "raw_hash": "fbd660ccf16894531eda293f26224f855f88ebbd8468101a2bb99b3e218edb7c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_alert showed HighErrorRate on gateway at 05:21:54 with gateway 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:04:16.932449Z",
+   "data_start": "2026-10-11T05:21:54Z",
+   "data_end": "2026-10-11T05:21:54Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r3\\raw\\get_alert-ab8312806dc87b13.json",
+   "raw_hash": "ab8312806dc87b13297ac5ed60dd348d760d93dd48ac2780fb5ac737766afbed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed gateway error_rate departed from normal (0.002 to 0.139) at 05:21:10.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:04:19.781834Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r3\\raw\\scan_anomalies-41f09226e2296508.json",
+   "raw_hash": "41f09226e22965089f89f2e4cdc57a127b757fb031e42bfbe0de53115a065c8b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

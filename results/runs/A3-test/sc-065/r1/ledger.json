@@ -1,0 +1,32 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e3",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": "The bank dependency was not fully down; it remained reachable but rejected requests with 401 because the rotated credential was invalid, so dependency_up staying at 1.00 is consistent with a credential failure rather than true unavailability."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e8",
+  "resolved_by_critic": "Latency remained low because the 401 rejections were fast network errors rather than slow query performance, so the lack of latency departure does not contradict the hypothesis."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e9",
+  "resolved_by_critic": "Memory usage was normal because the service was not resource-starved; the errors were caused by authentication rejections, not memory pressure."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": "This is a duplicate of e7 and e15 both showing dependency_up at 1.00, which is explained by the same credential rejection pattern rather than a true dependency outage."
+ }
+]

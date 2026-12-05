@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders is experiencing a memory leak or sudden memory growth that started at 18:19:05 UTC, causing high memory and elevated p95 latency by 18:21:00 UTC.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' postgres queries slowed down, causing increased memory pressure and latency as the service holds more data or retries.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "a recent code change in orders introduced a memory leak or inefficient query path that began at 18:19:05 UTC.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "A configuration change in orders (e.g., cache settings or header handling) at 18:19:05 caused a cache miss ratio above 20% by 18:19:50 and subsequent memory pressure by 18:22:05, rather than a code change or resource exhaustion.",
+  "created_by": "logs"
+ }
+]

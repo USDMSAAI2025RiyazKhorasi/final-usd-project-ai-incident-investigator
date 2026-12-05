@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The absence of database-related warnings in orders WARN logs does not rule out a database performance issue, because the actual query latency metric (db_query_p95) never showed a sustained departure from normal, and the first errors in the system were upstream timeout messages to payments rather tha"
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e8",
+  "resolved_by_critic": "The db_pool_in_use metric remaining within normal bounds and not showing a sustained departure indicates that the database connection pool was not exhausted, which contradicts the resource exhaustion mechanism required for a database_performance root cause in orders."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e15",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e21",
+  "resolved_by_critic": "The absence of WARN logs in the exact 16:27:00..16:28:00 window is a time-range filter issue and does not contradict the hypothesis because the critical ERROR and metric evidence for orders is still present and valid."
+ }
+]

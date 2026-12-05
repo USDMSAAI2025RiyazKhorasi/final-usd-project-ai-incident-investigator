@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A code change in the orders service introduced a memory leak that began at 04:19:45 UTC, causing memory to rise and latency to increase before the alert fired.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its memory due to a sudden workload spike or inefficient data structure growth starting at 04:19:45 UTC, triggering the HighMemory alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Slow database queries in orders (postgres) starting at 04:19:45 UTC caused request backpressure and memory growth, which then propagated to gateway latency at 04:22:55 UTC.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "The orders service may be experiencing dependency unavailability (e.g., payments, inventory, or notifications services unreachable), causing request backpressure and memory growth, with gateway latency as a downstream symptom.",
+  "created_by": "logs"
+ }
+]

@@ -1,0 +1,128 @@
+{"ts": "2026-10-28T03:37:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 36ms", "trace_id": "625b3e714218611f"}
+{"ts": "2026-10-28T03:37:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 63ms", "trace_id": "4f2d4b023603e895"}
+{"ts": "2026-10-28T03:37:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 49ms", "trace_id": "676ac5203a1c5681"}
+{"ts": "2026-10-28T03:37:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 45ms", "trace_id": "838a13d65cbb41cc"}
+{"ts": "2026-10-28T03:37:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 65ms", "trace_id": "da37eaf60b591a74"}
+{"ts": "2026-10-28T03:37:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 47ms", "trace_id": "b11f69b4d0c9c682"}
+{"ts": "2026-10-28T03:37:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 46ms", "trace_id": "bd1287908bc208d2"}
+{"ts": "2026-10-28T03:37:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 45ms", "trace_id": "21c4653029d86e1a"}
+{"ts": "2026-10-28T03:37:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 73ms", "trace_id": "bb3b4d98c8a9d257"}
+{"ts": "2026-10-28T03:37:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 43ms", "trace_id": "bc3a473535baa5c9"}
+{"ts": "2026-10-28T03:37:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 67ms", "trace_id": "e3b45029dff29e05"}
+{"ts": "2026-10-28T03:37:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 50ms", "trace_id": "1d575958312c40be"}
+{"ts": "2026-10-28T03:38:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 81ms", "trace_id": "d626afd5ac4e80de"}
+{"ts": "2026-10-28T03:38:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 75ms", "trace_id": "983ee6257da2c822"}
+{"ts": "2026-10-28T03:38:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 47ms", "trace_id": "26f55902f3e8dda1"}
+{"ts": "2026-10-28T03:38:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 62ms", "trace_id": "2b6a67a42b38958f"}
+{"ts": "2026-10-28T03:38:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 38ms", "trace_id": "0c7540086975f950"}
+{"ts": "2026-10-28T03:38:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 85ms", "trace_id": "37c38dccf2b103e5"}
+{"ts": "2026-10-28T03:38:30.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 110ms", "trace_id": "6cdcc089618cb85a"}
+{"ts": "2026-10-28T03:38:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 230ms", "trace_id": "d3679e3c33425a49"}
+{"ts": "2026-10-28T03:38:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 212ms", "trace_id": "c2d16d8da512b012"}
+{"ts": "2026-10-28T03:38:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 295ms", "trace_id": "d4201a9ec53e7056"}
+{"ts": "2026-10-28T03:38:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 300ms", "trace_id": "456a0ba6dccfad4c"}
+{"ts": "2026-10-28T03:38:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 760ms", "trace_id": "c2d7426fd741b9bd"}
+{"ts": "2026-10-28T03:39:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 764ms", "trace_id": "483c83ec1663b629"}
+{"ts": "2026-10-28T03:39:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 858ms", "trace_id": "a45a5022ca0baa73"}
+{"ts": "2026-10-28T03:39:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 715ms", "trace_id": "e15c4b2de4a4796d"}
+{"ts": "2026-10-28T03:39:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 666ms", "trace_id": "72e6acb82195f84c"}
+{"ts": "2026-10-28T03:39:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 878ms", "trace_id": "02cdc106d03ee2ec"}
+{"ts": "2026-10-28T03:39:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1233ms", "trace_id": "4f56518464d249a3"}
+{"ts": "2026-10-28T03:39:25.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "4a3c3f74a89b8815"}
+{"ts": "2026-10-28T03:39:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1120ms", "trace_id": "bd30801e972a57d2"}
+{"ts": "2026-10-28T03:39:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1786ms", "trace_id": "09f6c7432989496c"}
+{"ts": "2026-10-28T03:39:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 822ms", "trace_id": "1c5c5b525462f59c"}
+{"ts": "2026-10-28T03:39:40.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "ff235f3c72b4d1d2"}
+{"ts": "2026-10-28T03:39:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1742ms", "trace_id": "557c2becf94e4464"}
+{"ts": "2026-10-28T03:39:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1986ms", "trace_id": "dd3317d783ce6408"}
+{"ts": "2026-10-28T03:39:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1693ms", "trace_id": "585737c8ae4f7a81"}
+{"ts": "2026-10-28T03:39:55.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "7351c9aa0f8ac1a8"}
+{"ts": "2026-10-28T03:40:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1312ms", "trace_id": "9751fd5b3a202e2b"}
+{"ts": "2026-10-28T03:40:00.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "0c116b79378923c0"}
+{"ts": "2026-10-28T03:40:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1714ms", "trace_id": "40ca914a48088746"}
+{"ts": "2026-10-28T03:40:05.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "6d47f6b3bdb5aa5f"}
+{"ts": "2026-10-28T03:40:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1595ms", "trace_id": "7efa513721addf91"}
+{"ts": "2026-10-28T03:40:10.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "331bf0265227a8ec"}
+{"ts": "2026-10-28T03:40:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1797ms", "trace_id": "e3c8aca63e45235d"}
+{"ts": "2026-10-28T03:40:15.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "8da635e01534b42a"}
+{"ts": "2026-10-28T03:40:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1352ms", "trace_id": "5cfd1f68ecf23291"}
+{"ts": "2026-10-28T03:40:20.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "0b332f8e939d1b78"}
+{"ts": "2026-10-28T03:40:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1537ms", "trace_id": "4bb59b7b7d48876c"}
+{"ts": "2026-10-28T03:40:25.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "ee7e397d7aafe5d4"}
+{"ts": "2026-10-28T03:40:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 897ms", "trace_id": "1abd57f057a7eb10"}
+{"ts": "2026-10-28T03:40:30.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "f6a9240025e67d2b"}
+{"ts": "2026-10-28T03:40:35.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 1091ms", "trace_id": "d28894a63c9dcec6"}
+{"ts": "2026-10-28T03:40:35.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "0b03c082d9aa5a54"}
+{"ts": "2026-10-28T03:40:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1357ms", "trace_id": "c189b8bfeb7a3f01"}
+{"ts": "2026-10-28T03:40:40.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "e6efc237dfdfbffa"}
+{"ts": "2026-10-28T03:40:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1288ms", "trace_id": "2186968aad54faed"}
+{"ts": "2026-10-28T03:40:45.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "9f8b748bcc2c4565"}
+{"ts": "2026-10-28T03:40:50.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 1348ms", "trace_id": "32597e0c1db374d6"}
+{"ts": "2026-10-28T03:40:50.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "5dd966494992e9c8"}
+{"ts": "2026-10-28T03:40:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1380ms", "trace_id": "202c8cd4b85dd177"}
+{"ts": "2026-10-28T03:40:55.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "156936c59a127ddf"}
+{"ts": "2026-10-28T03:41:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1566ms", "trace_id": "78026b88a731645d"}
+{"ts": "2026-10-28T03:41:05.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 1377ms", "trace_id": "30e77748d8c8c075"}
+{"ts": "2026-10-28T03:41:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1042ms", "trace_id": "33aefb60c27255dc"}
+{"ts": "2026-10-28T03:41:10.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "affa655632874f20"}
+{"ts": "2026-10-28T03:41:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1857ms", "trace_id": "5657faa7c1b67495"}
+{"ts": "2026-10-28T03:41:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1158ms", "trace_id": "c66253b51f9b06d1"}
+{"ts": "2026-10-28T03:41:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1113ms", "trace_id": "6d3bb5bfda08506e"}
+{"ts": "2026-10-28T03:41:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 899ms", "trace_id": "0157c652ea144d77"}
+{"ts": "2026-10-28T03:41:30.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "6746af2a2e5a0e03"}
+{"ts": "2026-10-28T03:41:35.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 1624ms", "trace_id": "4cd2b80de75a8375"}
+{"ts": "2026-10-28T03:41:35.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "a5cce231a2bce889"}
+{"ts": "2026-10-28T03:41:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 837ms", "trace_id": "c5831ada633b1ecc"}
+{"ts": "2026-10-28T03:41:40.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "8e7b25dee740ce75"}
+{"ts": "2026-10-28T03:41:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1605ms", "trace_id": "f006df1168ed3d14"}
+{"ts": "2026-10-28T03:41:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1370ms", "trace_id": "e0f9893240141b33"}
+{"ts": "2026-10-28T03:41:50.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "8b4721c248a39fcc"}
+{"ts": "2026-10-28T03:41:55.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 1085ms", "trace_id": "3a89c5576933d47e"}
+{"ts": "2026-10-28T03:41:55.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "62da89ad639d89d6"}
+{"ts": "2026-10-28T03:42:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1013ms", "trace_id": "6c597a372a306ddc"}
+{"ts": "2026-10-28T03:42:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1971ms", "trace_id": "d4bf31aadb2107fa"}
+{"ts": "2026-10-28T03:42:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1266ms", "trace_id": "9d52eb1cbedc7948"}
+{"ts": "2026-10-28T03:42:10.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "24819037f46dc5c1"}
+{"ts": "2026-10-28T03:42:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1775ms", "trace_id": "a6bac85be4e6cb76"}
+{"ts": "2026-10-28T03:42:15.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "89dd0cc127687eb3"}
+{"ts": "2026-10-28T03:42:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1923ms", "trace_id": "5d2be7560cd4b91d"}
+{"ts": "2026-10-28T03:42:20.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "659038a71c22af35"}
+{"ts": "2026-10-28T03:42:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1205ms", "trace_id": "639e3bd0f6c90888"}
+{"ts": "2026-10-28T03:42:25.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "7a85dd60983c514c"}
+{"ts": "2026-10-28T03:42:30.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 1340ms", "trace_id": "8da7d8779d8a4a57"}
+{"ts": "2026-10-28T03:42:30.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "f435ef4afa48092a"}
+{"ts": "2026-10-28T03:42:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1348ms", "trace_id": "443335f31432e1bd"}
+{"ts": "2026-10-28T03:42:35.150Z", "service": "orders", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "30056b69548010ee"}
+{"ts": "2026-10-28T03:42:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1718ms", "trace_id": "604ce90572191a2c"}
+{"ts": "2026-10-28T03:42:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1914ms", "trace_id": "7cfaffd6fa40558d"}
+{"ts": "2026-10-28T03:42:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1552ms", "trace_id": "29054a1114c84c14"}
+{"ts": "2026-10-28T03:42:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1629ms", "trace_id": "16cd83dfe5e3b060"}
+{"ts": "2026-10-28T03:42:55.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "f7637bf8c3cbb349"}
+{"ts": "2026-10-28T03:43:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1282ms", "trace_id": "5cd8337141482155"}
+{"ts": "2026-10-28T03:43:00.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "fba0aff093b99f3d"}
+{"ts": "2026-10-28T03:43:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1411ms", "trace_id": "f85175adfdaa597a"}
+{"ts": "2026-10-28T03:43:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1866ms", "trace_id": "f6a1479d10fd61a3"}
+{"ts": "2026-10-28T03:43:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1919ms", "trace_id": "4ca01138ebd66db4"}
+{"ts": "2026-10-28T03:43:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1356ms", "trace_id": "872265977f51fc20"}
+{"ts": "2026-10-28T03:43:20.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "7040ef3324f0b903"}
+{"ts": "2026-10-28T03:43:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1292ms", "trace_id": "5ea07b7bdd12eb8b"}
+{"ts": "2026-10-28T03:43:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1752ms", "trace_id": "93a251e18534480c"}
+{"ts": "2026-10-28T03:43:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1255ms", "trace_id": "6fb1f04def26eb41"}
+{"ts": "2026-10-28T03:43:35.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "6d527f1f3767ced9"}
+{"ts": "2026-10-28T03:43:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1336ms", "trace_id": "f98edc9c23f435d7"}
+{"ts": "2026-10-28T03:43:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 941ms", "trace_id": "a3b8803114538b5c"}
+{"ts": "2026-10-28T03:43:45.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "3395b30d95fc5d19"}
+{"ts": "2026-10-28T03:43:50.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 907ms", "trace_id": "90e7bc96b3a85e3a"}
+{"ts": "2026-10-28T03:43:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 1169ms", "trace_id": "8caad834166742df"}
+{"ts": "2026-10-28T03:44:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1815ms", "trace_id": "5a8175b2c2d4592c"}
+{"ts": "2026-10-28T03:44:00.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "cdabc0e3db16e7fe"}
+{"ts": "2026-10-28T03:44:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1485ms", "trace_id": "2c90449e20b83c7e"}
+{"ts": "2026-10-28T03:44:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1297ms", "trace_id": "b274a9f76ec3c358"}
+{"ts": "2026-10-28T03:44:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1836ms", "trace_id": "808c9e1a046876cd"}
+{"ts": "2026-10-28T03:44:15.150Z", "service": "orders", "level": "WARN", "message": "cache miss ratio above 20% for 1m", "trace_id": "507c901c157da69b"}
+{"ts": "2026-10-28T03:44:20.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 1692ms", "trace_id": "4f5c61e1e0cc450e"}
+{"ts": "2026-10-28T03:44:20.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "e2e32950f0b7d249"}
+{"ts": "2026-10-28T03:44:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 1342ms", "trace_id": "e909a33d27da23f1"}
+{"ts": "2026-10-28T03:44:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 802ms", "trace_id": "311fb3df08805253"}
+{"ts": "2026-10-28T03:44:30.150Z", "service": "orders", "level": "ERROR", "message": "gave up on inventory after upstream timeout", "trace_id": "8d37335dce9dbf02"}
+{"ts": "2026-10-28T03:44:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 858ms", "trace_id": "528e3e41ce9b278b"}

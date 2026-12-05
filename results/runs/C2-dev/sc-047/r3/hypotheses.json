@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications lost its redis dependency (dependency_up dropped to 0.000), causing 5xx errors and cascading the high error rate observed in the alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders may be experiencing a secondary issue (e.g., postgres or downstream call failures) that contributed to its own error rate spike starting at 17:53:10, but this is likely a consequence of the upstream gateway or a related dependency problem.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose first at 17:53:10, which could indicate an initial connectivity or upstream issue to orders, though the notifications dependency_up drop is the most direct and specific anomaly.",
+  "created_by": "supervisor"
+ }
+]

@@ -1,0 +1,555 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for payments matching 'bank API timeout connection error database query' were found (c5).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:48:40.183917Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['bank API timeout connection error database query']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for orders matching 'bank API timeout connection error database query' were found (c6).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "bank API timeout connection error database query",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:48:40.837643Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\search_logs-d9c55d4064aeb9f1.json",
+   "raw_hash": "d9c55d4064aeb9f178fd75291544257fc4bb4703b5c9f706ea040cd034d7aa88",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows zero matching log lines in the orders service for the given query, providing no information about the payments service's bank dependency or the root cause hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for inventory matching 'CPU error retry' were found (c7).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "CPU error retry",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T08:48:41.094663Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\search_logs-0c4df35f88e88c8a.json",
+   "raw_hash": "0c4df35f88e88c8a651284ba30730ddd02362b0f828c7cf49da0762283cf5383",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search for 'CPU error retry' logs in the inventory service returned no matched lines, so it provides no information about whether inventory experienced resource exhaustion or its impact on the database.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The scan_anomalies c9 shows payments latency_p95 went up at 20:11:05 and orders latency_p95 at 20:11:10, but there is no database connection or query latency anomaly for either service, and payments depends on bank not postgres.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:48:44.982824Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The data shows inventory CPU spiking first at 20:10:55, before payments latency at 20:11:05, and there is no evidence of the bank dependency being unavailable or slow.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The query_metrics c10 for orders db_pool_in_use shows normal 3.70 now 3.78 with no sustained departure from normal, contradicting the idea that inventory CPU spike at 20:10:55 degraded database performance for orders via shared postgres.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:48:46.451363Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\query_metrics-2570071d36cf161a.json",
+   "raw_hash": "2570071d36cf161ac2ad2d8aedfbeebc51f7d8caf650d924be05591e4e407310",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows database connection pool usage in the orders service, which does not provide information about inventory service CPU or resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The query_metrics c11 for orders db_query_p95 shows normal 0.025 now 0.021 with no sustained departure from normal, further contradicting the shared database performance degradation hypothesis.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:48:46.745598Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\query_metrics-338122f52a80eebc.json",
+   "raw_hash": "338122f52a80eebc3cb8edee75a58fa481f8d5b03db50871e87d3dc639401853",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The orders service's db_query_p95 metric shows normal, stable query latency with no degradation during the incident window, which does not support or contradict a root cause of resource exhaustion in the inventory service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The query_metrics c12 for payments db_pool_in_use shows normal 3.90 now 3.32 with no sustained departure from normal, and there is no query latency metric shown to have risen, contradicting the shared database performance degradation hypothesis.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:48:47.056979Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\query_metrics-f8097a663d83f3ca.json",
+   "raw_hash": "f8097a663d83f3ca077cf225bcfea68f024ca8be4a8b789f38ae09eaa9fab1fb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows payments database connection pool usage remained within normal bounds and did not spike at the time of the inventory CPU event, so it does not support or contradict the hypothesis that inventory resource exhaustion caused downstream database performance issues.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments depends on bank and is called by orders, but there is no code or config change in payments between the last known good state and 20:10:00 that could have introduced a new bank API integration or connection pool change.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:48:50.358879Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['20', '10', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only payments release in the last 72 hours is d-327 at 2026-10-11 15:08:00, which is a settings loader refactor with no bank API or connection pool changes.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:48:50.912206Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\list_deploys-ca46d14ea133a754.json",
+   "raw_hash": "ca46d14ea133a75412699a758a900caabb70ee6f1b758b676f14cb5edb567bf0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The list of deploys for the payments service only shows a settings loader refactor and contains no information about the bank dependency's availability or performance.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit diff for 9aaa2bdf72 only modifies app/settings.py with a tidy settings loader and does not add new dependency calls or bank API integration changes.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "9aaa2bdf72"
+   },
+   "called_at": "2026-12-05T08:48:52.219590Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\get_commit_diff-8700f09c1e6bd9a0.json",
+   "raw_hash": "8700f09c1e6bd9a078ea95f3d83e45c75a17ce5a3830369d0897eff7c7fad1ed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff only shows a settings loader refactor in payments with no indication of changes to bank dependency configuration or code, so it does not support or contradict a dependency availability issue.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is d-457 at 2026-10-11 19:08:00, which is a dependency bump and is after 20:10:00, so it cannot explain the inventory CPU spike at 20:10:55.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:48:50.912206Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\list_deploys-ca46d14ea133a754.json",
+   "raw_hash": "ca46d14ea133a75412699a758a900caabb70ee6f1b758b676f14cb5edb567bf0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['457', '19', '55']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is d-457 at 2026-10-11 19:08:00, which is a dependency bump and is after 20:10:00, so it cannot explain the orders latency rise and error_rate spike at 20:14:20.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:48:50.912206Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\list_deploys-ca46d14ea133a754.json",
+   "raw_hash": "ca46d14ea133a75412699a758a900caabb70ee6f1b758b676f14cb5edb567bf0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['457', '19', '14']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "At 20:11:05 payments latency_p95 spiked to 1.72 (normal 0.162), but at 20:10:00 payments dependency_up was 1.00 with no sustained departure from normal (c19).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:48:56.905975Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['1.00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "At 20:10:55 inventory cpu spiked to 0.811 (normal 0.335), which is the earliest anomaly and precedes the payments latency spike at 20:11:05.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:48:56.905975Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory CPU spiking at 20:10:55, which is the earliest anomaly and aligns with the resource_exhaustion hypothesis in the inventory service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for payments matching 'bank API timeout connection error retry' were found in the search.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": "bank API timeout connection error retry"
+   },
+   "called_at": "2026-12-05T08:48:58.627251Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\search_logs-56b1d499aade12db.json",
+   "raw_hash": "56b1d499aade12dbf749ccf23d57eca8ad6a35b151392e75090c93f0c08bfdee",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for bank API timeout, connection error, and retry patterns in the payments service returned zero matched lines, which directly contradicts the hypothesis that the bank dependency became unavailable or slow.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only 6 WARN+ lines for payments in the broader search were at 20:12:45 and 20:14:25, outside the 20:10:00-20:11:10 window, and described worker heartbeat delay and config reload skip, not bank API issues.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T08:48:59.111830Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\search_logs-c31f9e07006a45d1.json",
+   "raw_hash": "c31f9e07006a45d13f36c7db88619eaa3e0e820ee6db80a67195df41455363e1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['11']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for payments were found at all.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T08:48:59.496436Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\search_logs-3564d860c86e7080.json",
+   "raw_hash": "3564d860c86e70801a7ebda89cf9248f4183061f02d2f7bdcf571a9940a1a7b4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The search returned zero error lines for the payments service, which does not confirm or deny whether the bank dependency was unavailable or slow.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments depends on bank and is called by orders, not by gateway directly, so a payments dependency issue would not directly cause gateway errors without orders being affected first.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:49:04.531364Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows that payments depends on a bank, but it provides no information about whether the bank was unavailable or slow during the incident.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders and inventory both depend on postgres, so a payments bank dependency issue would not explain the inventory CPU spike or the shared database path to orders and payments.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:49:05.426313Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\query_metrics-b35111837bd07790.json",
+   "raw_hash": "b35111837bd077908fc4c2dbd09d84062d7a6b07bcfa4229f71e46ca52bec4b6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows CPU usage in the inventory service, which is not on the call path to the payments service and does not provide information about the bank dependency or payments latency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "inventory memory shows normal 223, now 224, max 233, min 212 with no sustained departure from normal, contradicting a sustained resource exhaustion in memory.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:49:06.217986Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\query_metrics-f3b194d8b24d3997.json",
+   "raw_hash": "f3b194d8b24d3997bdb8cfbff5f554c335b980b74a0e34b191635ec65a24c4f8",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows inventory memory usage was stable and normal around the time of the CPU spike, so it neither supports nor contradicts a resource exhaustion hypothesis in inventory.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e21",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "inventory cpu shows normal 0.335, now 0.811, max 0.879, min 0.264, departed from normal (up) at 20:10:55, consistent with a CPU spike on inventory.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:49:05.426313Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r2\\raw\\query_metrics-b35111837bd07790.json",
+   "raw_hash": "b35111837bd077908fc4c2dbd09d84062d7a6b07bcfa4229f71e46ca52bec4b6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory CPU spiking from normal levels to 0.81 cores at 20:14, which is consistent with the hypothesis of resource exhaustion in the inventory service.",
+  "precedes_symptom": true
+ }
+]

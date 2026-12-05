@@ -1,0 +1,189 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed orders memory departed from normal at 18:19:05 (normal 231, now 480) and latency_p95 at 18:21:00 (normal 0.073, now 0.170).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:30:06.591776Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r1\\raw\\scan_anomalies-85524b6abf72d751.json",
+   "raw_hash": "85524b6abf72d751dfaa9057952f28811f9c30412871f85a0e824ed96a7e6313",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics confirmed orders memory is now 480MB with max 480 and min 227, departed at 18:19:05.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:30:06.950087Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r1\\raw\\query_metrics-588e72beac09c19d.json",
+   "raw_hash": "588e72beac09c19dc58730fa20a57d6f1cfc4ec6265c4a1f4520769a0ac443a9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs found 5x WARN memory pressure: heap at 422MB, pause 854ms from 18:22:05 to 18:23:50.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:30:08.358233Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r1\\raw\\search_logs-5083aa54e8634ea9.json",
+   "raw_hash": "5083aa54e8634ea971d44af98171b896801421f4ec0f8d1b03c06a659ecebe91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "list_deploys showed one orders release d-ea8 at 2026-10-14 15:15:00 (commit c972058552) which was a dependency bump.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:30:07.603646Z",
+   "data_start": "2026-10-13T18:23:51Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r1\\raw\\list_deploys-bb582e86dbbbc359.json",
+   "raw_hash": "bb582e86dbbbc359036453f8f4c6238ee41dc0f6f4cafd0c250e557cfe9ce053",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments memory is normal at 217MB (normal 207, now 217), ruling out payments as the source of memory pressure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:30:09.464630Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r1\\raw\\query_metrics-6f60fb6497ecb7ac.json",
+   "raw_hash": "6f60fb6497ecb7ac545485fefbb0ca3014549f13b6ca14f2285172d9685ae59e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory memory is normal at 168MB (normal 175, now 168), ruling out inventory as the source of memory pressure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:30:09.738795Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r1\\raw\\query_metrics-3f6a719946e5e0e0.json",
+   "raw_hash": "3f6a719946e5e0e0b854ba3be59f348eb309cf38fd7cf207ff222a7b1617a9da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "notifications memory is normal at 192MB (normal 193, now 192), ruling out notifications as the source of memory pressure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:30:10.020197Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r1\\raw\\query_metrics-5eaef67c6837ee0f.json",
+   "raw_hash": "5eaef67c6837ee0fba5b5da36327251fdd86a346f88c7bf326f50c8d397673e1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

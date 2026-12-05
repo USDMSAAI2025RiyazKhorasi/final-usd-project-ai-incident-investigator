@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "A config change at 19:27:13 rolled the bank_token_ref back to vault://bank/token/v6, which is expired, causing the bank API to return 401 Unauthorized and payments to fail.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders error_rate started at 19:27:10, slightly before payments, but no specific payment-related errors were found in orders logs, making it less likely to be the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "Gateway error_rate started at 19:27:05, the earliest anomaly, but it depends on nothing external and is called by users directly, with no clear error pattern linking it to the payments failure.",
+  "created_by": "single"
+ }
+]

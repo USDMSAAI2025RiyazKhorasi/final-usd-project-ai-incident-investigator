@@ -1,0 +1,42 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 errors in the logs directly support a credential failure rather than a generic dependency unavailability, so h1 is contradicted and h4 is strengthened."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e5",
+  "resolved_by_critic": "The absence of a sustained latency departure is expected because a credential failure produces immediate 4xx rejections rather than slow downstream processing, so the 5xx surge is driven by error rate, not latency."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e6",
+  "resolved_by_critic": "The dependency_up metric remained at 1.00 because the bank endpoint was reachable; the failure was an authentication rejection (401), not a network or availability outage, so the metric does not contradict a credential failure."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e7",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e8",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e13",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e14",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e17",
+  "resolved_by_critic": null
+ }
+]

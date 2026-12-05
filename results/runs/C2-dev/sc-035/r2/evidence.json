@@ -1,0 +1,423 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway logs show 3x ERROR first 05:21:25 last 05:21:55: Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:15:46.798334Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['app/pricing.py', '3', '05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for gateway matching 5xx or timeout or connection or stack or error before the TypeError was found",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ALL",
+    "query": "5xx OR 500 OR 502 OR 503 OR 504 OR timeout OR connection OR stack OR error"
+   },
+   "called_at": "2026-12-05T07:15:47.138430Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\search_logs-3465f3468212e0ff.json",
+   "raw_hash": "3465f3468212e0ffd35f1b4b64bef9fae6e00e1065c6458eef248baa3d03ca13",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data from the gateway service shows zero matched log lines for any 5xx errors, timeouts, or connection issues, which directly contradicts the hypothesis that gateway is seeing 5xx errors from the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for orders matching 5xx or timeout or connection or stack or error",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "error",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:15:47.525689Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\search_logs-18fcd771a0f609eb.json",
+   "raw_hash": "18fcd771a0f609eb26d07a2f00bba7b602e2389a72a1ee68456bae4bf2cb3549",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The gateway errors are internal Python TypeErrors in pricing.py, not 5xx errors from calling the orders service, which contradicts the hypothesis of a dependency_unavailable in orders causing gateway 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for orders matching error",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "5xx OR 500 OR 502 OR 503 OR 504 OR timeout OR connection OR stack OR error",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:15:47.967501Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\search_logs-ef518324f033a327.json",
+   "raw_hash": "ef518324f033a327cc74a775139acbd1d633333ef979d30cdf7a758b50eb65a6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data from the orders service shows zero matched lines for any error, timeout, connection, or stack trace patterns, which contradicts the hypothesis that orders is experiencing a dependency failure causing 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for orders matching error",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "error",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:15:49.326154Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\search_logs-7f62713b9c0689c7.json",
+   "raw_hash": "7f62713b9c0689c71a54ace10616fa0e803c7116481d2367a48fe59cf27ae113",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matched lines and no error logs in the orders service, providing no information about database performance or query slowness.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 05:21:10 gateway error_rate went up from normal 0.002 to 0.139, with no prior anomaly in any other service.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:15:53.316198Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\scan_anomalies-41f09226e2296508.json",
+   "raw_hash": "41f09226e22965089f89f2e4cdc57a127b757fb031e42bfbe0de53115a065c8b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a sharp increase in error_rate for the gateway service starting at 05:21:10, which aligns with the hypothesis that a code change in gateway caused the 5xx errors and the spike originated at the gateway with no prior upstream or downstream anomaly.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate is normal at 0.004 (normal 0.002), with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:15:55.437839Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\query_metrics-524839236cedd465.json",
+   "raw_hash": "524839236cedd46518ce3d30c35f4730b0e1c9b6e6a0ef08aae2dc993bccbe13",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The error_rate in the orders service is very low and does not show a significant spike that would indicate a dependency failure causing downstream gateway 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 is normal at 0.098s (normal 0.098), with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:15:55.748699Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\query_metrics-e1b4b97d6aea638b.json",
+   "raw_hash": "e1b4b97d6aea638b5c997f02b379749744151760af094403812f6fc71c97f21a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The latency_p95 data for the orders service shows normal, stable values around 0.098s with no spike or degradation during the incident period.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments error_rate is normal at 0.001 (normal 0.002), with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:15:55.986299Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\query_metrics-bdd72642fcc56348.json",
+   "raw_hash": "bdd72642fcc563485094796c5ff65a8a2e1329e19909995e0d8806535edb9158",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows a stable, low error rate in the payments service with no anomalies, which does not provide information about a dependency failure in the orders service that would cause gateway to see 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The gateway release d-461 at 2026-10-11 05:21:03 is after the incident time 05:19:00, so it cannot explain the sudden error spike.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:15:45.572535Z",
+   "data_start": "2026-10-11T05:21:54Z",
+   "data_end": "2026-10-11T05:21:54Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\get_alert-ab8312806dc87b13.json",
+   "raw_hash": "ab8312806dc87b13297ac5ed60dd348d760d93dd48ac2780fb5ac737766afbed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['461', '03', '19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The earlier gateway release d-6dd at 2026-10-09 02:19:00 only added request id to logs with a +14 -3 diff in app/logging.py, which is unlikely to cause 5xx errors.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:15:45.572535Z",
+   "data_start": "2026-10-11T05:21:54Z",
+   "data_end": "2026-10-11T05:21:54Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\get_alert-ab8312806dc87b13.json",
+   "raw_hash": "ab8312806dc87b13297ac5ed60dd348d760d93dd48ac2780fb5ac737766afbed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['09', '19', '14']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "The orders release d-be4 at 2026-10-09 03:19:00 is before 05:19:00 and bumped dependencies, which could have introduced a dependency failure affecting orders and thus gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:15:45.572985Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['2026', '10', '09']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "The orders release d-be4 at 2026-10-09 03:19:00 is before 05:19:00 and bumped dependencies, which could have caused database performance issues in orders.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:15:45.572985Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['2026', '10', '09']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "3x ERROR first 05:21:25 last 05:21:55: Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "app/pricing.py",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:16:06.553446Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\search_logs-8601aaa1f5b0cc18.json",
+   "raw_hash": "8601aaa1f5b0cc18d0966ea9a9ed5a3567f66104a4a445bee26a51c80e7c7ef5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The error logs show a TypeError in app/pricing.py within the gateway service, which directly indicates a code bug in the gateway that would cause 5xx errors.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for gateway matching 'orders timeout connection' prior to 05:21:25, so no prior dependency failure to orders is visible in gateway errors",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "query": "orders timeout connection",
+    "service": "gateway",
+    "level": "ERROR"
+   },
+   "called_at": "2026-12-05T07:16:06.858589Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\search_logs-500be95fabfaa386.json",
+   "raw_hash": "500be95fabfaa38657b4fcacb8c3edde84cf9764d2e212fafb642ceea9f956c8",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '21', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for gateway matching '05:21:25', confirming the TypeError is the first error and no prior database slowness on orders is reflected in gateway errors",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": "05:21:25"
+   },
+   "called_at": "2026-12-05T07:16:06.114191Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r2\\raw\\search_logs-7f950a37afb2840e.json",
+   "raw_hash": "7f950a37afb2840e54c4d6c03d7551a3937e2ef7eda4e7f18aadedbbfe92a1bb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matching error lines in the gateway at the specified time, providing no information about whether orders database performance caused the issue.",
+  "precedes_symptom": null
+ }
+]

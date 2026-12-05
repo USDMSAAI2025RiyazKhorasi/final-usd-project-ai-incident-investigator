@@ -1,0 +1,376 @@
+{
+  "investigation_id": "C2-sc-063-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "dependency_unavailable",
+    "description": "payments could not reach the bank, causing 5xx errors and a spike in its error rate starting at 09:06:05.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "payments could not reach the bank, causing 5xx errors and a spike in its error rate starting at 09:06:05.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders began failing because it could not reach payments after 09:06:10, propagating the error rate increase observed in orders.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "dependency_unavailable",
+      "description": "gateway error rate rose at 09:06:30 because it could not reach orders after orders started failing due to payments being unavailable.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.15,
+    "self_consistency": 1.0,
+    "evidence_margin": -2.0,
+    "combined": 0.14767813572253075
+  },
+  "gate_result": "needs_review",
+  "evidence_ids": [
+    "e4",
+    "e6",
+    "e9",
+    "e18",
+    "e20"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e6",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e9",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e18",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": null,
+  "summary": "Hypothesis h1 is directly contradicted by evidence e6 showing payments dependency_up remained 1.00, and by e9 and e18 which point to a config_change in the bank token reference rather than a generic dependency unavailability. We need confirmation on whether the v6 token is valid to determine if the root cause is a config_change or a credential_failure.",
+  "timeline": [
+    {
+      "t": 0.005,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.006,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.014,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.073,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.359,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 1.928,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.29,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.611,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.843,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 4.069,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 4.444,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e3"
+    },
+    {
+      "t": 4.725,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 4.965,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 5.334,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.729,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.109,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.528,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 8.766,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 9.081,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 9.082,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e7"
+    },
+    {
+      "t": 9.35,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e8"
+    },
+    {
+      "t": 10.761,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 11.301,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 11.686,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 13.117,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 14.115,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 14.116,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 14.332,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 15.256,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 15.529,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 16.89,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 17.532,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 18.582,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 18.583,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e13"
+    },
+    {
+      "t": 19.026,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e14"
+    },
+    {
+      "t": 19.431,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 19.74,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 20.023,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 20.752,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e15"
+    },
+    {
+      "t": 20.754,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e16"
+    },
+    {
+      "t": 20.754,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e17"
+    },
+    {
+      "t": 21.656,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 22.01,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 22.303,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 24.198,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e18"
+    },
+    {
+      "t": 24.199,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e19"
+    },
+    {
+      "t": 26.637,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e20"
+    },
+    {
+      "t": 26.638,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e21"
+    },
+    {
+      "t": 26.638,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e22"
+    },
+    {
+      "t": 27.241,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 28.986,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

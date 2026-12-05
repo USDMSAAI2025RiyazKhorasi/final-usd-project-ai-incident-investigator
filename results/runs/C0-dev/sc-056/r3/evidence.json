@@ -1,0 +1,132 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 08:53:00, orders db_pool_in_use departed from normal (4.39 to 20.00), the earliest anomaly.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:31:45.364842Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r3\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use is now 20.00 with max 20.00, confirming the pool is fully saturated.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:31:46.267350Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r3\\raw\\query_metrics-f2daec57996ddea1.json",
+   "raw_hash": "f2daec57996ddea119a26ff572dbc4ad98643084219456c24f0c515bddcadd2c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_query_p95 is normal (0.020), ruling out slow database queries as the cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:31:46.586525Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r3\\raw\\query_metrics-f1837097ba9d7772.json",
+   "raw_hash": "f1837097ba9d77724087ed634e7d92f02195f37ff39f645ce6e9b81285fc542f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show ERROR 'could not acquire connection: pool timeout after 30000ms (size=20)' at 08:53:45.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": "connection"
+   },
+   "called_at": "2026-12-05T07:31:47.679200Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r3\\raw\\search_logs-821ad620457f3646.json",
+   "raw_hash": "821ad620457f36460a1dad972b862291a500c8d7baee9d370d8a0b2b5bdd8b40",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The HighLatency alert on orders fired at 08:53:57 UTC with p95 latency above 1s for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:31:45.045260Z",
+   "data_start": "2026-10-17T08:53:57Z",
+   "data_end": "2026-10-17T08:53:57Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r3\\raw\\get_alert-03f270886978cc22.json",
+   "raw_hash": "03f270886978cc2271bb15e7f26846b536775e1f9967fe73ccde95be6f441a03",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

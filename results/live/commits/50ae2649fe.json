@@ -1,0 +1,1 @@
+{"sha": "50ae2649fe", "service": "gateway", "author": "ci-bot", "message": "feat: apply discount codes at checkout", "files": [{"path": "app/handlers/checkout.py", "additions": 1, "deletions": 1, "diff": "+    code = request.json['discount_code']"}]}

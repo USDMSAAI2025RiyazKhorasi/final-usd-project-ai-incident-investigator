@@ -1,0 +1,27 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The 'expired token' wording in the log is a generic message from the bank gateway and does not rule out a credential mismatch caused by the recent token rotation to v6."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "This is a duplicate of e2 and carries the same explanation; it does not independently contradict the dependency_unavailable classification because a token can be rejected without the dependency being fully down."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": "The dependency_up metric remaining at 1.00 is consistent with a credential or connection-level rejection rather than a full network outage, so it does not disprove a downstream dependency issue."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The commit diff shows a token downgrade that could cause a credential failure, which is a specific mechanism of dependency_unavailable and does not force us to reclassify the root cause away from the dependency."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e16",
+  "resolved_by_critic": "The 'expired token' wording in the log is consistent with a dependency being unreachable due to authentication failure, which still falls under dependency_unavailable rather than a pure code or config error; however, the exact token version change in the same window means the evidence is ambiguous a"
+ }
+]

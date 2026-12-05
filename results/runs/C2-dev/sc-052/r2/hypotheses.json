@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service is experiencing a memory leak or a sudden memory spike that started at 04:19:45 UTC, causing it to exceed 85% of its limit and increasing its own latency before propagating slowness to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' database queries against postgres became slow starting at 04:19:45 UTC, causing increased memory pressure and latency that then affected gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A code change in a recent release introduced a memory-intensive or query-inefficient path in orders, triggering the memory and latency anomalies at 04:19:45 UTC.",
+  "created_by": "supervisor"
+ }
+]

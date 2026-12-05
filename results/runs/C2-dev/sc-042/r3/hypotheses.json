@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders is experiencing resource exhaustion (likely database connection or CPU pressure from postgres) that is causing its downstream calls to payments, inventory, and notifications to slow and fail, which in turn causes gateway to return 5xx errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' postgres database queries became slow or saturated, leading to the observed latency and error rate spikes in orders and the downstream services it calls.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders cannot reach one of its dependencies (postgres, or a downstream service like payments/inventory/notifications) due to a network or availability issue, causing cascading timeouts and 5xx errors up to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "payments experienced a latency and CPU spike at 06:15:15 before orders, suggesting a code or config change in payments (or its bank dependency) is the root cause, with orders and gateway anomalies being downstream effects.",
+  "created_by": "metrics"
+ }
+]

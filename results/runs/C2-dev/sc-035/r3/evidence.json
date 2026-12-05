@@ -1,0 +1,520 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows gateway calls orders and depends on nothing external, but search_logs for gateway returned no ERROR or WARN lines in the window 05:19:00..05:22:24 (c5, c6).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:16:12.870526Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '19', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls payments, inventory, and notifications, but search_logs for orders returned no ERROR or WARN lines in the window 05:19:00..05:22:24 (c7, c8).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:16:12.870526Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '19', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres, but search_logs for orders returned no ERROR or WARN lines in the window 05:19:00..05:22:24 (c7, c8).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:16:12.870526Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '19', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 05:21:10, gateway error_rate went up from normal 0.002 to 0.139, which aligns with the claimed start time of the code_change in gateway.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:16:15.663995Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\scan_anomalies-41f09226e2296508.json",
+   "raw_hash": "41f09226e22965089f89f2e4cdc57a127b757fb031e42bfbe0de53115a065c8b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a sharp increase in the error_rate for the gateway service starting exactly at 05:21:10, which aligns with the hypothesis that a code change in a recent release introduced a bug causing 5xx errors at that time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate max was 0.004 with no sustained departure from normal, so orders did not become unreachable or slow due to a dependency failure before gateway's error spike.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:16:17.566658Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\query_metrics-524839236cedd465.json",
+   "raw_hash": "524839236cedd46518ce3d30c35f4730b0e1c9b6e6a0ef08aae2dc993bccbe13",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The error_rate in the orders service remains very low and within normal bounds throughout the observed time window, which does not indicate a dependency failure causing orders to become unreachable or slow.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 max was 0.115 with no sustained departure from normal, so orders' postgres queries did not degrade before gateway's error spike.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:16:17.834540Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\query_metrics-e1b4b97d6aea638b.json",
+   "raw_hash": "e1b4b97d6aea638b5c997f02b379749744151760af094403812f6fc71c97f21a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: [' postgres queries did not degrade before gateway']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The gateway release d-461 was deployed at 2026-10-11 05:21:03, which is after the incident start time of 05:21:10, so it cannot explain 5xx errors starting at 05:21:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:20.699298Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The deploy at 05:21:03 in the gateway service occurred just 7 seconds before the reported 5xx errors at 05:21:10, making a code change the most plausible root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The earlier gateway release d-6dd was deployed at 2026-10-09 02:19:00, well before the incident, and its diff only added request id to logs with no change to request handling or error responses.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:20.699298Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The deploy at 05:21:03 in the gateway service occurred just 7 seconds before the reported 5xx errors at 05:21:10, directly linking a code change to the incident.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release d-be4 was deployed at 2026-10-09 03:19:00, which is well before the incident, and it was a dependency bump with no indication of breaking changes to payments, inventory, or notifications.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:22.403406Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-33ca5cb9db42a39f.json",
+   "raw_hash": "33ca5cb9db42a39f16b8c0fa746ea64c884527603cbb131397e901943739e9c4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows a routine dependency bump in the orders service itself and contains no information about the availability or performance of its dependencies (payments, inventory, or notifications).",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The diff for gateway commit 42ef3403d1 only added discount code application in checkout.py with no error handling or query changes that would cause 5xx errors at 05:21:10.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:16:21.101371Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5', '05', '21']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway release d-461 was deployed at 2026-10-11 05:21:03, which is 7 seconds before the incident start time of 05:21:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:25.993904Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The deploy at 05:21:03 is just 7 seconds before the reported 5xx errors at 05:21:10 and is the only recent code change in the gateway service, making it consistent with a code_change root cause.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The diff for d-461 in app/handlers/checkout.py shows a code change adding discount_code handling that could introduce a bug causing 5xx errors.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:16:26.371131Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['461', '5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway calls orders and is called by users directly, so a bug in gateway can directly cause 5xx errors to users without being a symptom of another service.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:16:26.863589Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway release d-461 was deployed at 2026-10-11 05:21:03 with commit 42ef3403d1, and the error spike occurred at 05:21:10, confirming a 7-second offset.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:30.519015Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-f44dbcaa840df0e8.json",
+   "raw_hash": "f44dbcaa840df0e8410af599b017b80b47f9053b29f26e3cda208cc4a8ebf1ef",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The deploy at 05:21:03 in the gateway service occurred just 7 seconds before the reported 5xx errors at 05:21:10, making a code change the likely root cause.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The diff for commit 42ef3403d1 in app/handlers/checkout.py added the line 'code = request.json['discount_code']', which can raise a KeyError and cause 5xx errors if the field is absent.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:16:30.863238Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph shows gateway calls orders, not the reverse, and orders is the only dependency of gateway, so an orders dependency failure would not directly cause gateway 5xx errors unless orders itself is slow, which is not supported by the graph.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:16:31.355550Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Release d-461 for gateway occurred at 2026-10-11 05:21:03 (commit 42ef3403d1 by s.okafor), which is 7 seconds before the incident start at 05:21:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": null,
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:33.876174Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-2ce74f7626e0caac.json",
+   "raw_hash": "2ce74f7626e0caac1df0a448513a1e1ce82642e4f0f196be6e06f9c8acaa3353",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a code change in the gateway service at 05:21:03, which is just 7 seconds before the hypothesized start time of 05:21:10 for the 5xx errors.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e18",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The diff for app/handlers/checkout.py in commit 42ef3403d1 shows the line 'code = request.json['discount_code']', which can raise a KeyError if the key is missing, producing a 5xx error.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:16:34.200613Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "Release d-461 is a gateway release, not an orders release, and no orders release is listed at 05:21:10, so orders dependency failure is not supported by the deploy history.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": null,
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:33.876174Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-2ce74f7626e0caac.json",
+   "raw_hash": "2ce74f7626e0caac1df0a448513a1e1ce82642e4f0f196be6e06f9c8acaa3353",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy history shows no changes to the orders service's dependencies (payments, inventory, or notifications) that would explain a dependency failure, and the only orders deploy is a routine dependency bump with no error indicators.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No orders database performance release is listed at 05:21:10, and the only orders release is d-be4 at 03:19:00, so database performance in orders is not supported by the deploy history.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": null,
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:16:33.876174Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-035\\r3\\raw\\list_deploys-2ce74f7626e0caac.json",
+   "raw_hash": "2ce74f7626e0caac1df0a448513a1e1ce82642e4f0f196be6e06f9c8acaa3353",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows routine dependency bumps and log changes across services with no database performance metrics or orders service query degradation.",
+  "precedes_symptom": null
+ }
+]

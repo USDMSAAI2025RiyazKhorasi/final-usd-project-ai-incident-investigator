@@ -1,0 +1,543 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The orders service graph shows it calls payments, inventory, and notifications, and the only orders log around the incident is a 500 error at 13:32:50 and a 13:32:40-13:33:20 error pattern showing 'payments: upstream timeout (5s)' from orders, which indicates orders is calling payments and timing out, not that a code change in orders caused the initial latency increase.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:47:31.905918Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['payments: upstream timeout (5s)', '500', '13']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No WARN log lines for orders matching '13:30:55' were found, and the earliest error in orders is at 13:32:50, which is after the requested 13:30:55 window, with no database timeout patterns observed in the orders logs searched.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": "13:30:55"
+   },
+   "called_at": "2026-12-05T08:47:32.177339Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\search_logs-beb780b84650950b.json",
+   "raw_hash": "beb780b84650950bbf3ea5c942525bfb7ef4ec58a1c325491ed6e4cf6a92b2bb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['32', '50']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only resource-related log found in orders is a single 500 error at 13:32:50 for POST /orders taking 688ms, and no CPU, memory, or connection exhaustion warnings or errors were found in the orders logs searched.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "orders",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:47:32.407844Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\search_logs-a680b8d256afc8d3.json",
+   "raw_hash": "a680b8d256afc8d347f3368e984cacc08db1b2c2f438ca24f8782ad6409e2f4e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The single error log shows a 500 response with 688ms latency in the orders service but provides no information about whether this was due to resource exhaustion (CPU, memory, or connections) versus other causes.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "At 13:31:05 orders latency_p95 went up to 1.65 (normal 0.071), and at 13:32:35 orders error_rate went up to 0.111 (normal 0.001), with no earlier error_rate departure.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:47:35.042000Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\scan_anomalies-a26df7f6af3718b9.json",
+   "raw_hash": "a26df7f6af3718b9fcf103b2dea1f5b6848a78ba598bfacd9187267cd777fd72",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows orders latency_p95 spiking at 13:31:05, followed by payments and gateway latency spikes at 13:30:55 and 13:30:20 respectively, consistent with orders database slowness propagating downstream to payments and gateway.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "orders latency_p95 departed from normal (up) at 13:31:05 with max 1.66 and min 0.061.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:47:35.301876Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\query_metrics-c2102e640ec030b0.json",
+   "raw_hash": "c2102e640ec030b02f112cb645d28615eddec3a555f15707074686b94255bfeb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service latency_p95 metric shows a sharp increase from its normal value of ~0.071s to ~1.65s starting at 13:33, which is consistent with slow database queries causing the service's own latency to spike.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders cpu departed from normal (up) at 13:31:15 with max 0.243 and min 0.164, but c10 shows no sustained CPU departure and c11 shows latency already up at 13:31:05 before CPU rose.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:47:35.569782Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\query_metrics-553a6c68bffe1958.json",
+   "raw_hash": "553a6c68bffe195829f962c65e41812136d1542140b50200f010687cf1ec9e1c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The CPU usage for the orders service only increased from 0.196 to 0.243, which is a minor fluctuation and does not indicate resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders error_rate departed from normal (up) at 13:32:35 with max 0.112 and min 0.000, which is after latency already spiked at 13:31:05, so a code change causing immediate slow operation is less likely than a database performance issue.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T08:47:35.808988Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\query_metrics-254d139bfd9a9f7b.json",
+   "raw_hash": "254d139bfd9a9f7b4d145aa3c6326abdc9641a95328624396621b8f824850468",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data shows orders error_rate spiking at 13:33, which is consistent with a code change causing downstream issues, but it does not directly indicate whether the root cause is a code_change in orders versus another cause like a dependency failure or database performance issue.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls payments, inventory, and notifications, but the incident timeline shows orders experiencing upstream timeout from payments from 13:32:40 to 13:33:20, which is inconsistent with orders being the root cause of a code_change-induced slowdown.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:47:38.256047Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '32', '40']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The only orders release before 13:30:00 is d-614 at 2026-10-11 11:29:00, which is a settings loader refactor in app/settings.py.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:47:38.994062Z",
+   "data_start": "2026-10-10T13:33:24Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\list_deploys-1d44c55703e32921.json",
+   "raw_hash": "1d44c55703e329219453410635e4921b404aae6c615fd70fad4fb24f075a10e7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '30']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The diff only shows a 22-line change in app/settings.py with no details of a slow or blocking operation, making it unlikely to directly introduce a slow or blocking operation that increased latency.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "97ab835e77"
+   },
+   "called_at": "2026-12-05T08:47:39.272807Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\get_commit_diff-ea7340a985628e8e.json",
+   "raw_hash": "ea7340a985628e8efbeecd9324801c2fae38a532cc49e227f5a5d9ccd1954dc1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit only refactored the settings loader in the orders service and does not indicate any code change that would introduce a slow or blocking operation.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres, but the incident shows orders timing out due to upstream payments from 13:32:40 to 13:33:20, suggesting the problem is not orders' own database queries.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:47:38.256047Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '32', '40']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres, but the incident shows orders timing out due to upstream payments from 13:32:40 to 13:33:20, suggesting the problem is not orders' own resource exhaustion.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:47:38.256047Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '32', '40']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The service graph shows orders calls payments, and the incident shows orders experiencing upstream timeout (5s) from 13:32:40 to 13:33:20, consistent with a dependency_unavailable in orders caused by payments or its bank dependency becoming unavailable or slow.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:47:38.256047Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5', '13', '32']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for orders matching 'slow query OR connection pool OR timeout OR postgres OR database' were found.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": "slow query OR connection pool OR timeout OR postgres OR database"
+   },
+   "called_at": "2026-12-05T08:47:42.537442Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\search_logs-6d4103a1995f127e.json",
+   "raw_hash": "6d4103a1995f127eb57d0cc4fdfd9562499f04a3973d1da150f1ab2e047d479d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matched log lines, so the raw data provides no information to support or contradict the hypothesis of slow database queries in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only WARN in orders was a cache miss ratio above 20% at 13:29:30, and the first errors were payments upstream timeouts at 13:32:40, with no database slow-query or connection pool warnings around 13:31:05.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:47:43.255465Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\search_logs-49a62951f68f7917.json",
+   "raw_hash": "49a62951f68f791766997199dd1213cc5ac2671948f5eccafcb1b79534f4b43d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The logs show orders experiencing upstream timeouts to payments and a 500 error, but do not contain any direct evidence of slow database queries in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "At 13:31:05 orders latency_p95 went up to 1.65 (normal 0.071), but c23 shows orders db_query_p95 never departed from normal (max 0.018 vs normal 0.014).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:47:45.938259Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\scan_anomalies-a26df7f6af3718b9.json",
+   "raw_hash": "a26df7f6af3718b9fcf103b2dea1f5b6848a78ba598bfacd9187267cd777fd72",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.018', '0.014']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The earliest latency departure on the call path to gateway was at 13:30:55 in payments and gateway, before orders latency rose at 13:31:05, so orders was not the initial source of the latency spike.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:47:45.938259Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\scan_anomalies-a26df7f6af3718b9.json",
+   "raw_hash": "a26df7f6af3718b9fcf103b2dea1f5b6848a78ba598bfacd9187267cd777fd72",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data shows latency and error increases in orders, payments, and gateway, but does not indicate whether the orders latency spike was caused by a code change or by another factor such as downstream dependency issues.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No orders resource metric (cpu, memory, db_pool_in_use) departed before 13:31:05 in the anomaly scan, and c23 shows db_query_p95 was normal, making resource exhaustion unlikely as the initial cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:47:45.938259Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\scan_anomalies-a26df7f6af3718b9.json",
+   "raw_hash": "a26df7f6af3718b9fcf103b2dea1f5b6848a78ba598bfacd9187267cd777fd72",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The data shows resource exhaustion (high CPU) in notifications and payments, not in orders, and the latency in orders started after the latency in gateway and payments, which contradicts the hypothesis that orders resource exhaustion was the root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The anomaly scan shows orders error_rate only rose at 13:32:35, well after payments latency rose at 13:30:55 and orders latency at 13:31:05, so orders did not time out from payments at 13:32:40 as h4 claims.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:47:45.938259Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\scan_anomalies-a26df7f6af3718b9.json",
+   "raw_hash": "a26df7f6af3718b9fcf103b2dea1f5b6848a78ba598bfacd9187267cd777fd72",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['40']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for orders matching 'database slow query timeout connection' were found in the 13:31:00 to 13:31:30 window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": "database slow query timeout connection"
+   },
+   "called_at": "2026-12-05T08:47:49.084799Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\search_logs-f61db1d23eedaf81.json",
+   "raw_hash": "f61db1d23eedaf818cc563487fcbe007ad9f3c26ff246e0f008f1accbf112a07",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '31', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e21",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only WARN-level entry in orders during the relevant period was a cache miss ratio warning at 13:29:30, and the database-related errors (upstream timeout from payments) appeared at 13:32:40, outside the 13:31:00-13:31:30 window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:47:49.455762Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-043\\r3\\raw\\search_logs-49a62951f68f7917.json",
+   "raw_hash": "49a62951f68f791766997199dd1213cc5ac2671948f5eccafcb1b79534f4b43d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The logs show a cache miss warning and downstream payment timeouts from the orders service, but they do not contain any direct evidence of slow database queries in the orders service.",
+  "precedes_symptom": null
+ }
+]

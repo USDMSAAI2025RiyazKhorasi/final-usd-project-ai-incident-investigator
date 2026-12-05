@@ -1,0 +1,23 @@
+id: sc-066
+family: expired_credential|payments|concurrent_anomaly
+split: test
+fault: expired_credential
+target: payments
+noise: concurrent_anomaly
+difficulty: hard
+intensity: low
+onset_offset_s: 167
+alert_name: HighErrorRate
+alert_service: payments
+held_out_fault: true
+seed: 2032981807
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: credential_failure
+  expected_evidence:
+  - log:401 Unauthorized
+  correct_fix:
+    action: rollback
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-expired_credential

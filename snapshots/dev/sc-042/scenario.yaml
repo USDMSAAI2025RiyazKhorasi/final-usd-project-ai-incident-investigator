@@ -1,0 +1,24 @@
+id: sc-042
+family: cascading_failure|payments|downstream_alert
+split: dev
+fault: cascading_failure
+target: payments
+noise: downstream_alert
+difficulty: hard
+intensity: medium
+onset_offset_s: 130
+alert_name: HighErrorRate
+alert_service: gateway
+held_out_fault: false
+seed: 623234771
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:http_request_duration_seconds
+  - log:upstream timeout
+  correct_fix:
+    action: restart
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-cascading_failure

@@ -1,0 +1,137 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 03:54:15 payments latency_p95 went up to 1.97 (normal 0.162), and at 03:54:35 payments cpu went up to 0.990 (normal 0.295).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:23:47.789165Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r1\\raw\\scan_anomalies-6bc681ebba12fdad.json",
+   "raw_hash": "6bc681ebba12fdadc2468fd29801708a10bb5df860188cdef8c4c7c45ef6a17f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs show 4x WARN 'worker heartbeat delayed 785ms (CPU starved)' from 03:55:20 to 03:56:35.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T07:23:56.733414Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r1\\raw\\search_logs-a47d882d627657d4.json",
+   "raw_hash": "a47d882d627657d4aad51aafdf191e1e8acf1da39d21eba34a83ee9c9a58f8ae",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 went up to 2.02 at 03:54:55, but this is downstream of payments and not the root cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:23:49.269842Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r1\\raw\\query_metrics-f0fe2ff3a84fa037.json",
+   "raw_hash": "f0fe2ff3a84fa037517fb8975dca2b6d2d7dba65ce24ff3b5d00fe57269496c6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders logs show 4x ERROR 'upstream timeout calling payments after 5000ms' from 03:56:00, confirming payments is the upstream failure.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:23:58.204518Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r1\\raw\\search_logs-326bd4a7fd450340.json",
+   "raw_hash": "326bd4a7fd45034066b8e7f3eb03b3057e92376cf880462a7a918d4d27c29ea2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory showed slow postgres responses of 596ms starting at 03:53:50, but this is off the call path and started before the incident.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T07:23:58.755809Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r1\\raw\\search_logs-52c136dd94ed9052.json",
+   "raw_hash": "52c136dd94ed90529f595100827f6f8ab3541d7326ee2cb6968624658f5038b5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

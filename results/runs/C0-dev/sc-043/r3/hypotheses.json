@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments request handlers stalled waiting for CPU, causing p95 latency to spike above 1s starting at 13:30:55 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders experienced upstream timeouts to payments at 13:32:40, but this is a downstream symptom of the payments issue.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "resource_exhaustion",
+  "description": "gateway latency_p95 also departed at 13:30:55, but it calls orders which was not yet slow, making it likely a correlated symptom rather than the root cause.",
+  "created_by": "single"
+ }
+]

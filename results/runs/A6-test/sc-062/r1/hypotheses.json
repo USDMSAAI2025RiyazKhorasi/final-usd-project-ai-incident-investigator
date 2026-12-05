@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank API that payments depends on became unreachable or started rejecting requests, causing a sudden spike in 5xx errors at 02:26:45.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders began failing at 02:27:05 because it calls payments, which is now erroring out, so the root cause is the payments dependency failure rather than an independent orders issue.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate rose at 02:27:10 as a downstream symptom of orders failing, not as an independent root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The bank API credentials were rotated in a release at 02:26:38 to vault://bank/token/v6, but the bank rejected requests with 401 Unauthorized starting at 02:26:45, causing a spike in payments error_rate and downstream failures in orders and gateway.",
+  "created_by": "investigator"
+ }
+]

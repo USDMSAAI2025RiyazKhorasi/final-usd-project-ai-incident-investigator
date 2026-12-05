@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway release at 02:50:55 introduced a code change that caused a TypeError in app/pricing.py, leading to 5xx errors starting at 02:51:05.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "A configuration change in the gateway release could have caused the pricing.py TypeError, though the commit diff points to a code change.",
+  "created_by": "single"
+ }
+]

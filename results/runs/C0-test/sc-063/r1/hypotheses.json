@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service's bank API credentials were rolled back to an expired token (v6) in a release at 09:05:58 UTC, causing 401 Unauthorized errors from the bank gateway starting at 09:06:10 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be affected by a temporary bank outage, but the logs show a specific expired token error rather than a general unavailability.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway had a recent fix for empty cart handling, but the error timeline and logs point to payments as the origin.",
+  "created_by": "single"
+ }
+]

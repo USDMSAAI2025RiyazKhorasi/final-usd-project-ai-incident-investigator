@@ -1,0 +1,158 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed gateway error_rate went up at 02:51:05 to 0.153 (normal 0.002).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:18:19.160841Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r1\\raw\\scan_anomalies-6ce43edf703b9d70.json",
+   "raw_hash": "6ce43edf703b9d70d1e3da514f494ec2b9d57448d624a6d4a52b74d6677bcd3e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_service_graph showed gateway calls orders and has no external dependencies, so the error originates in gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:18:19.582854Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for gateway ERROR found 10x 'Traceback ... TypeError: unsupported operand type(s)' in app/pricing.py line 41 starting at 02:51:15.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:18:21.822516Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r1\\raw\\search_logs-ec854f9297afc8e9.json",
+   "raw_hash": "ec854f9297afc8e9c23f617d78bf08d0809092ffadaa5e503bcec3aa89610764",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "list_deploys showed gateway release d-6c8 at 2026-10-12 02:50:55 (commit 7dba2b2dd9) by r.iyer, just before the error spike.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:18:22.367851Z",
+   "data_start": "2026-10-09T02:52:27Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r1\\raw\\list_deploys-56405fab2dca3c73.json",
+   "raw_hash": "56405fab2dca3c73e078fe357d360008faf27cc97f63878e9a018ea11e3c0f21",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_commit_diff for 7dba2b2dd9 showed a change in app/handlers/checkout.py adding 'code = request.json['discount_code']', which likely caused the TypeError in pricing.py.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "7dba2b2dd9"
+   },
+   "called_at": "2026-12-05T07:18:22.770363Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r1\\raw\\get_commit_diff-92246a1addc0e7af.json",
+   "raw_hash": "92246a1addc0e7afbc58f66fa0666982a9802e34adb31be700dce81d2148ed1d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "query_metrics for gateway error_rate showed 0.153, but request_rate and latency_p95 were near normal, indicating the issue is not resource exhaustion or downstream slowness.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:18:20.317302Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r1\\raw\\query_metrics-8f77ecd4aa4b145f.json",
+   "raw_hash": "8f77ecd4aa4b145f6ba07dd634e4666e2879343523a61c2a1595fa2057b5f747",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

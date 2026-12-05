@@ -1,0 +1,363 @@
+{
+  "investigation_id": "C2-sc-033-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h4",
+    "service": "payments",
+    "cause_type": "config_change",
+    "description": "The payments service had a config change at 15:46:11 reducing bank_timeout_ms from 2000 to 50 ms, which likely caused the bank API to time out and trigger the 15:46:20 5xx spike.",
+    "created_by": "changes"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h4",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "The payments service had a config change at 15:46:11 reducing bank_timeout_ms from 2000 to 50 ms, which likely caused the bank API to time out and trigger the 15:46:20 5xx spike.",
+      "created_by": "changes"
+    },
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "payments is failing because the bank API it depends on is unreachable or timing out, causing its 5xx rate to spike first at 15:46:20.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders error rate rose at 15:46:25 because it calls payments and is now receiving errors/timeouts from the failing payments service.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": 1.0,
+    "evidence_margin": -1.0,
+    "combined": 0.4489507128443575
+  },
+  "gate_result": "needs_review",
+  "evidence_ids": [
+    "e16",
+    "e22"
+  ],
+  "open_contradictions": [],
+  "proposed_action": null,
+  "summary": "The config change reducing bank_timeout_ms to 50 ms is the only supported root cause that explains the first anomaly on the call path at 15:46:20, while h1 is undermined by the verified diff showing an internal timeout reduction rather than an external bank API outage. h2 and h3 are downstream effects and cannot be root causes.",
+  "timeline": [
+    {
+      "t": 0.013,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.014,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.038,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 3.754,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 6.186,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.882,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 13.239,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 17.468,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 18.302,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 19.738,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 21.131,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 22.176,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 22.837,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 24.25,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 24.919,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 27.083,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e3"
+    },
+    {
+      "t": 27.371,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 28.872,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 30.156,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 31.708,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 33.136,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 33.67,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 35.434,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e6"
+    },
+    {
+      "t": 35.797,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e7"
+    },
+    {
+      "t": 36.224,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e8"
+    },
+    {
+      "t": 37.763,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 38.206,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 38.709,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 41.875,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 41.876,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 41.876,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 41.876,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 41.877,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e13"
+    },
+    {
+      "t": 41.877,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e14"
+    },
+    {
+      "t": 43.436,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 44.068,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 44.404,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 44.89,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 46.116,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e15"
+    },
+    {
+      "t": 46.332,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e16"
+    },
+    {
+      "t": 46.333,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e17"
+    },
+    {
+      "t": 46.334,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e18"
+    },
+    {
+      "t": 46.334,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e19"
+    },
+    {
+      "t": 47.023,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 47.403,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 49.365,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e20"
+    },
+    {
+      "t": 49.691,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e21"
+    },
+    {
+      "t": 50.39,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 50.684,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 52.275,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e22"
+    },
+    {
+      "t": 52.275,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e23"
+    },
+    {
+      "t": 53.061,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

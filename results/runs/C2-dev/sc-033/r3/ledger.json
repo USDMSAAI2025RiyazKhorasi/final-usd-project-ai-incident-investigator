@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The config change in e10 is not a contradiction to h1 but the mechanism that created the dependency_unavailable: the bank_timeout_ms was reduced to 50ms, causing the bank to time out and appear unavailable, so the root cause remains dependency_unavailable in payments."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e14",
+  "resolved_by_critic": "e14 describes the same config change as a config_change category, but because the effect is to make the bank dependency time out and return 5xx errors, the direct root-cause category is dependency_unavailable in payments, with the config change being the trigger."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e21",
+  "resolved_by_critic": "e21 supports h3 being a downstream symptom, not a root cause, because gateway errors started 20 seconds after orders, which is consistent with failure propagation and does not challenge h1."
+ }
+]

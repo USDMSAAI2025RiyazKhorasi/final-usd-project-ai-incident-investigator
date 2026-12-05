@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The absence of explicit CPU or OOM log keywords does not rule out resource pressure, because the payments WARN logs (e4) explicitly show a request queue depth approaching its limit and a major GC pause, which are valid indicators of resource exhaustion even if the specific keywords were not logged."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The lack of timeout or connection-error keywords in orders logs is consistent with h1 because the cascade from payments to orders and then gateway is driven by latency and queue pressure rather than hard dependency failures, so orders would not necessarily log those specific keywords."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e18",
+  "resolved_by_critic": "e18 is a verified contradiction against h2, not h1, and it actually supports h1 by confirming the payments latency rise at 23:01:20 preceded the orders anomaly at 23:01:25, which is consistent with a root cause in payments."
+ }
+]

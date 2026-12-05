@@ -1,0 +1,24 @@
+id: sc-072
+family: disk_full|notifications|concurrent_anomaly
+split: test
+fault: disk_full
+target: notifications
+noise: concurrent_anomaly
+difficulty: hard
+intensity: medium
+onset_offset_s: 137
+alert_name: ServiceUnhealthy
+alert_service: notifications
+held_out_fault: true
+seed: 1768108002
+ground_truth:
+  root_cause_service: notifications
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - log:No space left on device
+  - metric:disk_free_bytes
+  correct_fix:
+    action: restart
+    target: notifications
+  relevant_runbooks:
+  - runbook:notifications-disk_full

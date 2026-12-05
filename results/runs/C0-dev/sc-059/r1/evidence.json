@@ -1,0 +1,132 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed inventory latency_p95 and db_query_p95 went up at 05:01:25, before orders at 05:01:35 and gateway at 05:02:00.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:32:58.553539Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r1\\raw\\scan_anomalies-d59bf2669ff09e78.json",
+   "raw_hash": "d59bf2669ff09e78fff8668225297a207be1ed8dd6ff2b861d5295e5a315e67b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_service_graph confirmed orders calls inventory, making inventory upstream of the alerting service.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:32:59.183491Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for inventory db_query_p95 showed normal 0.023, now 1.82, departed at 05:01:25.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:33:00.414275Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r1\\raw\\query_metrics-979b8659ac4de6ca.json",
+   "raw_hash": "979b8659ac4de6ca33e9439790ca1ec638863cb35785334dec85269f065debb9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for inventory with query 'slow' found 17x WARN 'slow query detected (543 ms): UPDATE stock SET reserved = reserved + $1' from 05:01:50 to 05:03:40.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "slow",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T07:33:03.356003Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r1\\raw\\search_logs-5dc9629953b45735.json",
+   "raw_hash": "5dc9629953b4573504ffa04153288d40a00ac75134e564d0b5d34c208399613b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "list_deploys showed only a dependency bump commit at 04:00:00, which is unlikely to cause the database performance issue.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:33:01.040984Z",
+   "data_start": "2026-10-15T05:03:41Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-059\\r1\\raw\\list_deploys-050bce15213eeb2f.json",
+   "raw_hash": "050bce15213eeb2f10a99c323b1fc2654389959e403f6c5d1d89f57a9447b265",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

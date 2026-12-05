@@ -1,0 +1,231 @@
+{
+  "investigation_id": "C0-sc-056-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "code_change",
+    "description": "The recent orders release (commit 9431a6beac) modified app/handlers/cart.py and likely introduced a bug that holds database connections too long, exhausting the pool of 20 and causing p95 latency to spike.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The recent orders release (commit 9431a6beac) modified app/handlers/cart.py and likely introduced a bug that holds database connections too long, exhausting the pool of 20 and causing p95 latency to spike.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "The orders service directly exhausted its database connection pool (db_pool_in_use reached 20, the max size), leading to pool timeout errors and high latency.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "config_change",
+      "description": "A configuration change in the orders release (e.g., increased pool size or timeout settings) could have caused the pool to fill and time out.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": null,
+    "evidence_margin": 9.0,
+    "combined": 0.831213758703253
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-0a311b26",
+    "idempotency_key": "4b710983fa736821",
+    "action": "rollback",
+    "target": "orders",
+    "params": {
+      "to_deploy": "d-0e1"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9"
+    ],
+    "preconditions": {
+      "deploy_id": "d-f30",
+      "previous_deploy_id": "d-0e1",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": true
+    },
+    "proposed_at": "2026-12-05T07:31:44.432616Z",
+    "expires_at": "2026-12-05T07:46:44.432616Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The orders service experienced a spike in p95 latency starting at 08:53:57 UTC. The earliest anomaly was db_pool_in_use rising to 20 at 08:53:00, and logs confirm pool timeout errors because the connection pool was exhausted. A recent code change in orders (commit 9431a6beac modifying app/handlers/cart.py) is the most likely origin of the bug causing connections to be held too long. Inventory and other services show no similar anomalies, confirming orders as the root cause.",
+  "timeline": [
+    {
+      "t": 0.535,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.912,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.251,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.663,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.276,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.646,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.014,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.692,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 5.573,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.166,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.67,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.355,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 7.92,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 12.965,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 15.415,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    }
+  ],
+  "outcome": null
+}

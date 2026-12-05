@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The payments service could not reach the bank dependency, causing its 5xx error rate to spike at 16:29:25.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders began failing because it could not reach the payments service after payments started erroring at 16:29:25.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate rose at 16:29:30 as a downstream effect of orders failing due to the payments dependency outage.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service began failing at 16:29:25 because its credentials for the bank external API were rejected (expired token), causing a 401 Unauthorized error and a subsequent spike in 5xx errors.",
+  "created_by": "logs"
+ }
+]

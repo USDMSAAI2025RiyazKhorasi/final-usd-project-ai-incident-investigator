@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders exhausted its database connection pool, causing its own latency and error rate to spike and subsequently propagating to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' postgres queries slowed down, which filled the db_pool and led to the observed latency and error rate increases.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "a recent code or release change in orders introduced a query or connection leak that caused the db_pool to exhaust.",
+  "created_by": "supervisor"
+ }
+]

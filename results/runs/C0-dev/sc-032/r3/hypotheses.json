@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "A config change reduced the bank outbound timeout from 2000ms to 50ms, causing bank call timeouts and 500 errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The commit that changed the timeout could be considered a code change, but the diff shows only a config file edit, so config_change is more accurate.",
+  "created_by": "single"
+ }
+]

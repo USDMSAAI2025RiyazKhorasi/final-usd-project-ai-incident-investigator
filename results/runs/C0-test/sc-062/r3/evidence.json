@@ -1,0 +1,131 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighErrorRate on payments fired at 02:27:21 UTC with payments 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:57:22.009999Z",
+   "data_start": "2026-10-19T02:27:21Z",
+   "data_end": "2026-10-19T02:27:21Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-062\\r3\\raw\\get_alert-3b831e6a3818e182.json",
+   "raw_hash": "3b831e6a3818e182a66ec883d88f6efadfd534da96286ddbba63e24325f11de9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments error_rate went up at 02:26:45 (normal 0.002, now 0.278), preceding orders at 02:27:05 and gateway at 02:27:10.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:57:22.451739Z",
+   "data_start": "2026-10-19T02:24:00Z",
+   "data_end": "2026-10-19T02:27:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-062\\r3\\raw\\scan_anomalies-48e7ba10c7589dc2.json",
+   "raw_hash": "48e7ba10c7589dc243c18857e777f7c1d27f85400a2e321c0b050d2f8d84e2f7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments release d-1ef at 2026-10-19 02:26:38 by r.iyer with commit 4ebcd101f3 'ops: rotate bank API credentials' was the most recent deploy before the error spike.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:57:25.496608Z",
+   "data_start": "2026-10-16T02:27:51Z",
+   "data_end": "2026-10-19T02:27:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-062\\r3\\raw\\list_deploys-7240677a3ef8aa9e.json",
+   "raw_hash": "7240677a3ef8aa9eabb9ae38ab6a53c5c3cb2eb15b3ee3307d192134d558d5dd",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit diff shows bank_token_ref changed from vault://bank/token/v7 to vault://bank/token/v6 in config/secrets.ref.yaml.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "4ebcd101f3"
+   },
+   "called_at": "2026-12-05T08:57:26.062064Z",
+   "data_start": "2026-10-19T02:24:00Z",
+   "data_end": "2026-10-19T02:27:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-062\\r3\\raw\\get_commit_diff-7ef9a59f00b6b1cf.json",
+   "raw_hash": "7ef9a59f00b6b1cfd8a2d927a82e35af0a287bfbadbd3bc686d82d8ad6ce1689",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs show 8x ERROR from 02:26:45 to 02:27:50: 'upstream bank responded 401 Unauthorized; credential rejected'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "ERROR",
+    "query": "credential"
+   },
+   "called_at": "2026-12-05T08:57:26.674706Z",
+   "data_start": "2026-10-19T02:24:00Z",
+   "data_end": "2026-10-19T02:27:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-062\\r3\\raw\\search_logs-03dfbfa5fd4fb02d.json",
+   "raw_hash": "03dfbfa5fd4fb02d48d2689dc7a1634cc258f3d2a0bec021228325208c28a00a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

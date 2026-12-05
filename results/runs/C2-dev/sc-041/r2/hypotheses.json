@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments CPU spiked at 23:02:05 and latency_p95 rose at 23:01:20, suggesting a resource exhaustion issue in payments that cascaded to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders latency_p95 and error_rate both rose after payments, and orders depends on postgres, so a slow database query in orders or a downstream dependency could be the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders calls payments, inventory, and notifications; if one of these dependencies became unreachable or slow, orders would show errors and latency before gateway.",
+  "created_by": "supervisor"
+ }
+]

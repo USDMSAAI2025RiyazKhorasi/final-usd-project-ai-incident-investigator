@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments started failing because its dependency on the bank became unavailable or unresponsive around 16:29:25.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "database_performance",
+  "description": "payments' own database or state store became slow or locked, causing the 5xx surge at 16:29:25.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments exhausted a local resource (memory, CPU, or connections) around 16:29:25, triggering the error spike.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "payments error_rate spiked to 0.302 at 16:29:25 with no corresponding dependency_up failure, no latency increase, and no resource or database performance signal, suggesting a code or configuration change in payments itself caused the 5xx surge.",
+  "created_by": "metrics"
+ }
+]

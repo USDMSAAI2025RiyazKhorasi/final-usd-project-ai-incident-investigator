@@ -1,0 +1,239 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighErrorRate fired on gateway at 02:51:57 UTC: gateway 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:18:41.185523Z",
+   "data_start": "2026-10-12T02:51:57Z",
+   "data_end": "2026-10-12T02:51:57Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\get_alert-b1163b813291f1f0.json",
+   "raw_hash": "b1163b813291f1f0286d017c3234a19e0cab3dddf28936f0fa68f756f1b5079a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway error_rate went up at 02:51:05 (normal 0.002, now 0.153).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:18:41.472666Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\scan_anomalies-6ce43edf703b9d70.json",
+   "raw_hash": "6ce43edf703b9d70d1e3da514f494ec2b9d57448d624a6d4a52b74d6677bcd3e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway release d-6c8 at 2026-10-12 02:50:55 by r.iyer with commit 7dba2b2dd9 feat: apply discount codes at checkout.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:18:44.772396Z",
+   "data_start": "2026-10-09T02:52:27Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\list_deploys-56405fab2dca3c73.json",
+   "raw_hash": "56405fab2dca3c73e078fe357d360008faf27cc97f63878e9a018ea11e3c0f21",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit diff shows app/handlers/checkout.py now does code = request.json['discount_code'].",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "7dba2b2dd9"
+   },
+   "called_at": "2026-12-05T07:18:45.234684Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\get_commit_diff-92246a1addc0e7af.json",
+   "raw_hash": "92246a1addc0e7afbc58f66fa0666982a9802e34adb31be700dce81d2148ed1d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "10x ERROR in gateway from 02:51:15 to 02:52:25: Traceback in app/pricing.py line 41, in total TypeError: unsupported operand type(s).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR"
+   },
+   "called_at": "2026-12-05T07:18:50.298258Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\search_logs-ec854f9297afc8e9.json",
+   "raw_hash": "ec854f9297afc8e9c23f617d78bf08d0809092ffadaa5e503bcec3aa89610764",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "10 matching lines in 1 pattern for gateway ERROR matching 'pricing.py': Traceback in app/pricing.py line 41, in total TypeError: unsupported operand type(s).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": "pricing.py"
+   },
+   "called_at": "2026-12-05T07:18:51.725655Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\search_logs-0ee286e766998cf7.json",
+   "raw_hash": "0ee286e766998cf74b05a363c0e941f5814f6b6e841897874c7b47cd54d2cdce",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate is normal (0.000 now, max 0.006).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:18:42.463550Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\query_metrics-fe618a4468b19493.json",
+   "raw_hash": "fe618a4468b194936a3001025e1328297f51285793f67f73949a39ad347075bf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 is normal (0.113 now, max 0.117).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:18:42.821275Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\query_metrics-3267458149dc63b7.json",
+   "raw_hash": "3267458149dc63b723b4df0c677e7cbfb8cfe84a149de21679205568f9b633fb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "notifications error_rate is normal (0.003 now, max 0.005).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:18:54.253084Z",
+   "data_start": "2026-10-12T02:48:00Z",
+   "data_end": "2026-10-12T02:52:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-038\\r3\\raw\\query_metrics-95ee794a79c34490.json",
+   "raw_hash": "95ee794a79c344907cd35fce66a02268ee74b0e49955b5acdc17adb5bccf374c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's PostgreSQL queries slowed starting at 12:19:10, causing its latency to spike and subsequently driving orders and gateway latency and error rates.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders began failing with high error rates at 12:20:45 because it could not reach the now-degraded inventory and/or notifications services.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "Orders may be experiencing resource exhaustion (e.g., connection pool or memory pressure) as a secondary effect of the inventory database slowdown.",
+  "created_by": "supervisor"
+ }
+]

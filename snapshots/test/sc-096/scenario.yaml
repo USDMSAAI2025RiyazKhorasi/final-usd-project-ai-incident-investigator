@@ -1,0 +1,23 @@
+id: sc-096
+family: cpu_saturation|payments|background_errors
+split: test
+fault: cpu_saturation
+target: payments
+noise: background_errors
+difficulty: medium
+intensity: medium
+onset_offset_s: 64
+alert_name: HighLatency
+alert_service: payments
+held_out_fault: false
+seed: 106018092
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:process_cpu_seconds_total
+  correct_fix:
+    action: restart
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-cpu_saturation

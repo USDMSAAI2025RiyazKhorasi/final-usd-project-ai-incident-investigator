@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications failed because its Redis dependency became unavailable, causing the 5xx spike and the observed dependency_up drop to 0.000.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error_rate rose at the same time as notifications dependency_up dropped, suggesting orders may also be failing because it calls the now-down notifications service, but the root cause is the notifications/Redis failure.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error_rate increased at 00:57:55 because it calls orders, which in turn calls the failing notifications service, so gateway is a downstream symptom of the same root cause.",
+  "created_by": "supervisor"
+ }
+]

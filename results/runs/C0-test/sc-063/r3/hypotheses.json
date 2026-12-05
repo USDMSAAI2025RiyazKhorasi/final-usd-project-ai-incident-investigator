@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "A recent deploy rotated the bank API token to an expired version (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could be failing because payments is down, but the error spike started in payments first and orders is downstream.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose after payments failed, but it is only a symptom of the payments issue.",
+  "created_by": "single"
+ }
+]

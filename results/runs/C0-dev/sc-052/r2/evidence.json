@@ -1,0 +1,211 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed orders memory went up at 04:19:45 (normal 227, now 502) and orders latency_p95 went up at 04:19:50 (normal 0.081, now 0.179), before gateway latency at 04:22:55.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:28:39.408798Z",
+   "data_start": "2026-10-16T04:17:00Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\scan_anomalies-01cb298e43f460cf.json",
+   "raw_hash": "01cb298e43f460cfcce8c051dafd95ab1cdc17e2223507d266d2cf3475a9d5b9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "list_deploys showed orders release d-48f at 2026-10-14 03:17:00 (commit c270d104d7, by m.chen) is the most recent orders deploy, about 1 hour before the memory spike.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:28:40.055004Z",
+   "data_start": "2026-10-13T04:23:05Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\list_deploys-c707587bc558b0a5.json",
+   "raw_hash": "c707587bc558b0a57d3276233d68bee8baf355eb7c996028a9ba261c7ab63d3a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_commit_diff for c270d104d7 showed only app/logging.py was changed (+14 -3) with the message 'feat: add request id to logs'.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "c270d104d7"
+   },
+   "called_at": "2026-12-05T07:28:40.425149Z",
+   "data_start": "2026-10-16T04:17:00Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\get_commit_diff-cc1e215bc6bc1c70.json",
+   "raw_hash": "cc1e215bc6bc1c70310729b31d797ad4caba44acee88a6aba4d4a977e34616e7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for orders memory showed normal 227, now 502, max 502, min 221, departed at 04:19:45.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:28:40.763063Z",
+   "data_start": "2026-10-16T04:17:00Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\query_metrics-071768694d826dcd.json",
+   "raw_hash": "071768694d826dcd72d192675f25a4aebaf6a1c5efff70045f20df35dfd2c2f6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_service_graph showed orders depends on postgres and is called by gateway, with no external dependencies that could explain the isolated memory spike.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:28:41.140370Z",
+   "data_start": "2026-10-16T04:17:00Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders db_pool_in_use showed normal 5.64, now 5.99, max 7.17, min 3.50 with no sustained departure, ruling out database connection exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:28:41.508370Z",
+   "data_start": "2026-10-16T04:17:00Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\query_metrics-3d5a971a19080b9c.json",
+   "raw_hash": "3d5a971a19080b9c320ab86dd72f4286479f2d668f7819424014cb8e96040219",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders cpu showed normal 0.341, now 0.396, max 0.410, min 0.267 with no sustained departure, ruling out CPU exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:28:41.869776Z",
+   "data_start": "2026-10-16T04:17:00Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\query_metrics-5cad272377668b26.json",
+   "raw_hash": "5cad272377668b262ccd6fe0318ae1e7ff100ff4132a760b106b66705adc4b4b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_alert showed HighMemory fired on orders at 04:22:35 UTC with orders memory above 85% of limit, and data before 04:17:00 is unavailable.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "error",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:28:47.513351Z",
+   "data_start": "2026-10-16T04:17:00Z",
+   "data_end": "2026-10-16T04:23:05Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-052\\r2\\raw\\search_logs-2adc9589d8666dc6.json",
+   "raw_hash": "2adc9589d8666dc65442d6b903093614b26103b4b9733a33877686842464e454",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

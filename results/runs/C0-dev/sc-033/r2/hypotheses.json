@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The payments service had its bank_timeout_ms config reduced from 2000 to 50 in a release at 15:46:11, causing all bank calls to time out and return 5xx errors starting at 15:46:20.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders could be considered a secondary cause because its error rate rose at 15:46:25 due to calling the failing payments service, but it is not the root cause as it only fails because of payments.",
+  "created_by": "single"
+ }
+]

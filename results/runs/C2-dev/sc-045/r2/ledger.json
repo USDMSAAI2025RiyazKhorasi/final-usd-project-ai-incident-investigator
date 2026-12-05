@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The absence of bank API errors in the payments logs is consistent with an internal code or configuration issue that did not involve the bank API, and the only observed warnings were delayed worker heartbeats due to CPU starvation rather than bank-related retries or connection pool exhaustion."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e14",
+  "resolved_by_critic": "The payments dependency_up metric remaining at 1.00 confirms the bank dependency was not marked unavailable, which directly contradicts a dependency_unavailable root cause and instead supports an internal problem within payments."
+ }
+]

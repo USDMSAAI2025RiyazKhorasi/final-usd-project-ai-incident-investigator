@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e12",
+  "resolved_by_critic": "The db_query_p95 metric at 16:27:15 does not show a sustained departure, but the overall payments latency_p95 spike to 7.33 is the earliest anomaly in the timeline, so the database may have experienced a transient connection pool or lock issue not fully captured by the sampled p95 metric."
+ }
+]

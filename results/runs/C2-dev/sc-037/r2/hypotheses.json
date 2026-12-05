@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' postgres queries slowed down starting before 19:18:45, causing downstream timeouts that propagate to gateway and produce its 5xx surge.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "Orders exhausted a resource (DB connections or memory) after 19:17:00, leading to request queuing and timeout errors that gateway reports as 5xx.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could not reach one of its dependencies (postgres, payments, inventory, or notifications) after 19:17:00, causing cascading errors that appear in gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway's pricing module (app/pricing.py line 41) is throwing TypeError tracebacks starting at 19:19:05, which is the actual root cause of the observed errors, not orders service issues.",
+  "created_by": "logs"
+ }
+]

@@ -1,0 +1,133 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 10:43:35 payments latency_p95 departed from normal (0.123 to 1.92), the earliest payment-specific anomaly.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:24:30.342684Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r1\\raw\\scan_anomalies-efe619acd57c6156.json",
+   "raw_hash": "efe619acd57c6156b4e7c54e004c8155634ba5b55aac33d297a344a1c0c73871",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 10:44:00 payments cpu departed from normal (0.191 to 0.934), max 0.934.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:24:31.176502Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r1\\raw\\query_metrics-2623a872aebc1d42.json",
+   "raw_hash": "2623a872aebc1d424c9eff8022267dd3f92a4e2c0277617b81354d31bcc43760",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs show 4x WARN 'worker heartbeat delayed 735ms (CPU starved)' from 10:44:35 to 10:45:50.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:24:34.673590Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r1\\raw\\search_logs-1a485a1249a8a915.json",
+   "raw_hash": "1a485a1249a8a9153e7d585b3e0904cbf83267a649a91d0f6e18c83505a6e3d3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders logs show 'gave up on payments after upstream timeout', confirming orders is a downstream symptom, not the root cause.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:24:35.138503Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r1\\raw\\search_logs-f55e3a3934934adc.json",
+   "raw_hash": "f55e3a3934934adc5b89fff5bfb33515171848af90fb6d18e5d390c256622728",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighLatency on payments fired at 10:45:34 UTC for payments p95 latency above 1s for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:24:29.447568Z",
+   "data_start": "2026-10-14T10:45:34Z",
+   "data_end": "2026-10-14T10:45:34Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r1\\raw\\get_alert-960c192fa01e1ba8.json",
+   "raw_hash": "960c192fa01e1ba81beacfd00a2d62af2e71e939793f630e473cf45b0e6ea0c5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

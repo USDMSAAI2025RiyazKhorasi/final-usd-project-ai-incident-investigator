@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders experienced a memory leak starting at 18:19:05 UTC, causing heap to climb to 480MB and triggering memory pressure warnings with 854ms GC pauses.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The Oct 14 dependency bump (commit c972058552) could have introduced a memory leak, though it is well before the anomaly and only changed requirements.txt.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "A slow or failing downstream call to payments, inventory, or notifications could cause orders to buffer responses and grow memory, but all downstream services show normal error rates and latency.",
+  "created_by": "single"
+ }
+]

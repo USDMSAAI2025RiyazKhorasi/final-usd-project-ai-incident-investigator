@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The latest gateway release (d-6c8) introduced a code change in checkout.py that added discount_code handling, causing a TypeError in pricing.py and resulting in 5xx errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "orders could be failing due to a code change, but its error_rate is normal and it is not the source of the gateway 5xx errors.",
+  "created_by": "single"
+ }
+]

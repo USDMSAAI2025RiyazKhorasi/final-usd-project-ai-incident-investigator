@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service's bank API credentials were rotated to an invalid token version (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The orders service was deployed with a fix for empty cart that could have caused downstream errors, but the error pattern and timing point to payments credentials.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "The gateway was deployed with a fix for empty cart, but its error_rate increase is a downstream symptom of payments failures, not the root cause.",
+  "created_by": "single"
+ }
+]

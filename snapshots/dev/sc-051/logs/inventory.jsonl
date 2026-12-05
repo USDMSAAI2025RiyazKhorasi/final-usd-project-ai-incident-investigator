@@ -1,0 +1,185 @@
+{"ts": "2026-10-15T21:33:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 32ms", "trace_id": "a86bb1cff3f6034e"}
+{"ts": "2026-10-15T21:33:00.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e52951df76030ef5"}
+{"ts": "2026-10-15T21:33:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 55ms", "trace_id": "b6b5b0e7400637b7"}
+{"ts": "2026-10-15T21:33:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 55ms", "trace_id": "f9e4fb004d368f4a"}
+{"ts": "2026-10-15T21:33:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 44ms", "trace_id": "86ade3e6cb52bc5e"}
+{"ts": "2026-10-15T21:33:15.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "d2ca14a0793b4978"}
+{"ts": "2026-10-15T21:33:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 42ms", "trace_id": "1bebd20a2664a9bd"}
+{"ts": "2026-10-15T21:33:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 54ms", "trace_id": "591954938cb5200a"}
+{"ts": "2026-10-15T21:33:25.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "4f0da8c8a514daa2"}
+{"ts": "2026-10-15T21:33:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 35ms", "trace_id": "db2e90f5c319ff0a"}
+{"ts": "2026-10-15T21:33:30.150Z", "service": "inventory", "level": "WARN", "message": "connection reset by peer while reading response (recovered)", "trace_id": "9ce692e41d6b7b91"}
+{"ts": "2026-10-15T21:33:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 26ms", "trace_id": "d695886599dbc11a"}
+{"ts": "2026-10-15T21:33:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 30ms", "trace_id": "33ca95655b900f10"}
+{"ts": "2026-10-15T21:33:40.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "1d5c967c3a6445d2"}
+{"ts": "2026-10-15T21:33:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 30ms", "trace_id": "70fdc1f852f91458"}
+{"ts": "2026-10-15T21:33:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 34ms", "trace_id": "44d3c44586726aec"}
+{"ts": "2026-10-15T21:33:50.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "615046e7f7bae677"}
+{"ts": "2026-10-15T21:33:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 42ms", "trace_id": "8bf9f76059cc4588"}
+{"ts": "2026-10-15T21:34:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 33ms", "trace_id": "705c85549f8141d0"}
+{"ts": "2026-10-15T21:34:00.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "1db7404aa08c2da4"}
+{"ts": "2026-10-15T21:34:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 26ms", "trace_id": "445137e7753fa681"}
+{"ts": "2026-10-15T21:34:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 28ms", "trace_id": "af32e94c36dcdc40"}
+{"ts": "2026-10-15T21:34:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 36ms", "trace_id": "cc7e5b3721f99419"}
+{"ts": "2026-10-15T21:34:15.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "c88169f526fe4eab"}
+{"ts": "2026-10-15T21:34:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 34ms", "trace_id": "5f8940693e65772f"}
+{"ts": "2026-10-15T21:34:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 63ms", "trace_id": "26a1a4a09f5b0e6c"}
+{"ts": "2026-10-15T21:34:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 29ms", "trace_id": "fe517ccf467979fe"}
+{"ts": "2026-10-15T21:34:30.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "e5a7fd0701f40dea"}
+{"ts": "2026-10-15T21:34:35.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 55ms", "trace_id": "ae60cc252bec3778"}
+{"ts": "2026-10-15T21:34:35.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "393de83b31601e7b"}
+{"ts": "2026-10-15T21:34:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 33ms", "trace_id": "bd7ceb205b6406e4"}
+{"ts": "2026-10-15T21:34:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 62ms", "trace_id": "0cb9d0bff1796d11"}
+{"ts": "2026-10-15T21:34:45.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "76457b60b5dbe2bf"}
+{"ts": "2026-10-15T21:34:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "abaf6984d80306a2"}
+{"ts": "2026-10-15T21:34:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 41ms", "trace_id": "2ecd6eb51c0a8277"}
+{"ts": "2026-10-15T21:35:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 34ms", "trace_id": "b05d7f78eaa47446"}
+{"ts": "2026-10-15T21:35:00.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e90f800e23937619"}
+{"ts": "2026-10-15T21:35:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 32ms", "trace_id": "c6b94ca3a58d5345"}
+{"ts": "2026-10-15T21:35:05.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "10c8eed01b6f315a"}
+{"ts": "2026-10-15T21:35:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 58ms", "trace_id": "bc05f55a42c2414b"}
+{"ts": "2026-10-15T21:35:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 40ms", "trace_id": "ec5e702cc5914614"}
+{"ts": "2026-10-15T21:35:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 39ms", "trace_id": "21afc84beba63e5a"}
+{"ts": "2026-10-15T21:35:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 32ms", "trace_id": "f6cb3ffc0ab2bcbd"}
+{"ts": "2026-10-15T21:35:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 39ms", "trace_id": "5e1db65e5f840397"}
+{"ts": "2026-10-15T21:35:30.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "370469f775303612"}
+{"ts": "2026-10-15T21:35:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 35ms", "trace_id": "c4aa29c86ac297e6"}
+{"ts": "2026-10-15T21:35:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 42ms", "trace_id": "911c8629f20482f5"}
+{"ts": "2026-10-15T21:35:40.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "2c1ab11f8799fc29"}
+{"ts": "2026-10-15T21:35:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 30ms", "trace_id": "f6df4aada6a8459d"}
+{"ts": "2026-10-15T21:35:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 28ms", "trace_id": "bb4d4793da399565"}
+{"ts": "2026-10-15T21:35:50.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "b2352c5a923e284f"}
+{"ts": "2026-10-15T21:35:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 25ms", "trace_id": "e612f9ff4f0bb392"}
+{"ts": "2026-10-15T21:35:55.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "da34e4d5467b95c7"}
+{"ts": "2026-10-15T21:36:00.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 55ms", "trace_id": "70bde6c0558ea465"}
+{"ts": "2026-10-15T21:36:00.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "ef84d13d4abcbae2"}
+{"ts": "2026-10-15T21:36:05.000Z", "service": "inventory", "level": "ERROR", "message": "POST /stock 500 41ms", "trace_id": "f32a4c45a8b9313c"}
+{"ts": "2026-10-15T21:36:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 46ms", "trace_id": "f5038cf10a94962d"}
+{"ts": "2026-10-15T21:36:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 62ms", "trace_id": "e9d3d867bdfafbe0"}
+{"ts": "2026-10-15T21:36:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 50ms", "trace_id": "9c277780284f0089"}
+{"ts": "2026-10-15T21:36:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 46ms", "trace_id": "67277c09b97ba888"}
+{"ts": "2026-10-15T21:36:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 32ms", "trace_id": "70b2b74fe118164f"}
+{"ts": "2026-10-15T21:36:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 63ms", "trace_id": "754ab0b538c2fe79"}
+{"ts": "2026-10-15T21:36:35.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "badfdce2ca4c2d6f"}
+{"ts": "2026-10-15T21:36:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 42ms", "trace_id": "13892c9fb55841f7"}
+{"ts": "2026-10-15T21:36:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 38ms", "trace_id": "15c3b98a1ebe3b37"}
+{"ts": "2026-10-15T21:36:45.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "fc9b9939cd8191bc"}
+{"ts": "2026-10-15T21:36:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 48ms", "trace_id": "24196f324961ba06"}
+{"ts": "2026-10-15T21:36:50.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "e38e59d9c5f877c4"}
+{"ts": "2026-10-15T21:36:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 37ms", "trace_id": "30355b04ab983c2d"}
+{"ts": "2026-10-15T21:36:55.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "e0f2cc4240032a90"}
+{"ts": "2026-10-15T21:37:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 38ms", "trace_id": "5913142070dacf5f"}
+{"ts": "2026-10-15T21:37:00.150Z", "service": "inventory", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "14808f5f2b9f45fc"}
+{"ts": "2026-10-15T21:37:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 38ms", "trace_id": "a259afea99ff262c"}
+{"ts": "2026-10-15T21:37:05.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "78218b0c8bf808ad"}
+{"ts": "2026-10-15T21:37:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 31ms", "trace_id": "c6145df033abeefa"}
+{"ts": "2026-10-15T21:37:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 40ms", "trace_id": "83b7b52902698123"}
+{"ts": "2026-10-15T21:37:15.150Z", "service": "inventory", "level": "WARN", "message": "GC pause 598ms", "trace_id": "8919d27f8f917ea4"}
+{"ts": "2026-10-15T21:37:15.300Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "809ab99d6a640757"}
+{"ts": "2026-10-15T21:37:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 44ms", "trace_id": "3eca6edb134132a0"}
+{"ts": "2026-10-15T21:37:20.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "59ab2afbbe02e1ce"}
+{"ts": "2026-10-15T21:37:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 33ms", "trace_id": "06e5fc522bde3682"}
+{"ts": "2026-10-15T21:37:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "a38db98e45d14c20"}
+{"ts": "2026-10-15T21:37:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 49ms", "trace_id": "a7a51145acbbe384"}
+{"ts": "2026-10-15T21:37:35.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "a13fd91682c942e4"}
+{"ts": "2026-10-15T21:37:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 37ms", "trace_id": "19f053032d1f8564"}
+{"ts": "2026-10-15T21:37:40.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "f9d46aaeb1c3ef46"}
+{"ts": "2026-10-15T21:37:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 44ms", "trace_id": "8869aef6236dfedc"}
+{"ts": "2026-10-15T21:37:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 50ms", "trace_id": "e4a38bba4f182956"}
+{"ts": "2026-10-15T21:37:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 29ms", "trace_id": "00832ec331d81252"}
+{"ts": "2026-10-15T21:37:55.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "ecfcd41a087e22a0"}
+{"ts": "2026-10-15T21:38:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 34ms", "trace_id": "f5870740b1d6e840"}
+{"ts": "2026-10-15T21:38:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 68ms", "trace_id": "36d007819405bbd1"}
+{"ts": "2026-10-15T21:38:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 39ms", "trace_id": "5c8502bea35cd702"}
+{"ts": "2026-10-15T21:38:10.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "fddeaaf0e84a3b4b"}
+{"ts": "2026-10-15T21:38:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 58ms", "trace_id": "3262c41173a023f1"}
+{"ts": "2026-10-15T21:38:15.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "b6536310fcd52f9d"}
+{"ts": "2026-10-15T21:38:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 43ms", "trace_id": "69237bd48d75d8ac"}
+{"ts": "2026-10-15T21:38:20.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "bef0017bb8f865c4"}
+{"ts": "2026-10-15T21:38:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 59ms", "trace_id": "3b22cadcdea27173"}
+{"ts": "2026-10-15T21:38:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 66ms", "trace_id": "16fd2aa0e1cd156f"}
+{"ts": "2026-10-15T21:38:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 36ms", "trace_id": "7cdc1c42f707dc31"}
+{"ts": "2026-10-15T21:38:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 26ms", "trace_id": "00fe0b729ba236b5"}
+{"ts": "2026-10-15T21:38:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 23ms", "trace_id": "aca29465cf4df7fd"}
+{"ts": "2026-10-15T21:38:45.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "f1434d60da2d951a"}
+{"ts": "2026-10-15T21:38:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 34ms", "trace_id": "c5a0a4f8eb36b19e"}
+{"ts": "2026-10-15T21:38:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 46ms", "trace_id": "80d9547ed138b3b3"}
+{"ts": "2026-10-15T21:39:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 36ms", "trace_id": "5f734fa3ac3f9f8a"}
+{"ts": "2026-10-15T21:39:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 56ms", "trace_id": "5353576e407be964"}
+{"ts": "2026-10-15T21:39:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 24ms", "trace_id": "527e958e6c9b8b87"}
+{"ts": "2026-10-15T21:39:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 43ms", "trace_id": "9244e66f76c30feb"}
+{"ts": "2026-10-15T21:39:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 60ms", "trace_id": "65321944c8754cf6"}
+{"ts": "2026-10-15T21:39:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 60ms", "trace_id": "0226f8b96991febd"}
+{"ts": "2026-10-15T21:39:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 55ms", "trace_id": "d69ef77b1e92ef61"}
+{"ts": "2026-10-15T21:39:30.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "fd0524b6050f3e39"}
+{"ts": "2026-10-15T21:39:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 45ms", "trace_id": "e3a559010cd913fc"}
+{"ts": "2026-10-15T21:39:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 54ms", "trace_id": "7382a33ea526f9bd"}
+{"ts": "2026-10-15T21:39:40.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "12d76e7c811c39fc"}
+{"ts": "2026-10-15T21:39:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 25ms", "trace_id": "b20bf78e89276532"}
+{"ts": "2026-10-15T21:39:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 27ms", "trace_id": "be18164bb229fd10"}
+{"ts": "2026-10-15T21:39:50.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "fa8e069f9b9a0309"}
+{"ts": "2026-10-15T21:39:55.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 50ms", "trace_id": "bfe312f3385f845a"}
+{"ts": "2026-10-15T21:39:55.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "ba4d13bb7dac37eb"}
+{"ts": "2026-10-15T21:40:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 42ms", "trace_id": "21e215baba8713b5"}
+{"ts": "2026-10-15T21:40:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 26ms", "trace_id": "18f2c59fa73d2399"}
+{"ts": "2026-10-15T21:40:05.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "b58669ffc6ffdd0b"}
+{"ts": "2026-10-15T21:40:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 39ms", "trace_id": "7109306c35dad903"}
+{"ts": "2026-10-15T21:40:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 52ms", "trace_id": "73d69eb89861cc86"}
+{"ts": "2026-10-15T21:40:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 32ms", "trace_id": "b4e6fe915a01be8d"}
+{"ts": "2026-10-15T21:40:20.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "daf42e4f68af734b"}
+{"ts": "2026-10-15T21:40:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 53ms", "trace_id": "6667f1cb11155eed"}
+{"ts": "2026-10-15T21:40:25.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "3c68e36bf75eafd5"}
+{"ts": "2026-10-15T21:40:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 32ms", "trace_id": "727c1e5793cc05f9"}
+{"ts": "2026-10-15T21:40:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 39ms", "trace_id": "a6247866c2821edf"}
+{"ts": "2026-10-15T21:40:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 63ms", "trace_id": "369982dda2a60f39"}
+{"ts": "2026-10-15T21:40:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 53ms", "trace_id": "5f46d12a5ca6fed3"}
+{"ts": "2026-10-15T21:40:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 28ms", "trace_id": "2498dd9bb2979e97"}
+{"ts": "2026-10-15T21:40:50.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "8ad9e0a7dd44ba23"}
+{"ts": "2026-10-15T21:40:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 28ms", "trace_id": "6c3c7c25952c3fd5"}
+{"ts": "2026-10-15T21:40:55.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "c02f5b3de983f686"}
+{"ts": "2026-10-15T21:41:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 31ms", "trace_id": "e48be338674fa6f6"}
+{"ts": "2026-10-15T21:41:00.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "d4f1fc39d03e8b1f"}
+{"ts": "2026-10-15T21:41:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 42ms", "trace_id": "28c2ad3f561e8330"}
+{"ts": "2026-10-15T21:41:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 35ms", "trace_id": "e13615b731e6c743"}
+{"ts": "2026-10-15T21:41:10.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "c4dc8c6653f2f4d4"}
+{"ts": "2026-10-15T21:41:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 51ms", "trace_id": "90cd09d910954a31"}
+{"ts": "2026-10-15T21:41:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 54ms", "trace_id": "5b957acea1a8520c"}
+{"ts": "2026-10-15T21:41:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 45ms", "trace_id": "b1c4a6c20aae4298"}
+{"ts": "2026-10-15T21:41:30.000Z", "service": "inventory", "level": "ERROR", "message": "POST /reserve 500 40ms", "trace_id": "14ffe31125958554"}
+{"ts": "2026-10-15T21:41:30.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "004d06a67dd636df"}
+{"ts": "2026-10-15T21:41:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 24ms", "trace_id": "7e1e98a16be28be6"}
+{"ts": "2026-10-15T21:41:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 57ms", "trace_id": "7dc370f460cd91e0"}
+{"ts": "2026-10-15T21:41:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 26ms", "trace_id": "7bd296ebc6a0a610"}
+{"ts": "2026-10-15T21:41:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 44ms", "trace_id": "dcd474a752d798d2"}
+{"ts": "2026-10-15T21:41:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 29ms", "trace_id": "6ff7aa970d9394dc"}
+{"ts": "2026-10-15T21:42:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "f063246a6ee85bc6"}
+{"ts": "2026-10-15T21:42:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 54ms", "trace_id": "f8df8d1f61868b77"}
+{"ts": "2026-10-15T21:42:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 55ms", "trace_id": "8e040a51ad6da930"}
+{"ts": "2026-10-15T21:42:10.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "4db3d0bc88ea5fa6"}
+{"ts": "2026-10-15T21:42:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 32ms", "trace_id": "2b623fbf0b8e4231"}
+{"ts": "2026-10-15T21:42:15.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "f82f70a77f9e210c"}
+{"ts": "2026-10-15T21:42:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 43ms", "trace_id": "a08b2165ef4db9a6"}
+{"ts": "2026-10-15T21:42:20.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "eb29c0f9dbde46a9"}
+{"ts": "2026-10-15T21:42:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 42ms", "trace_id": "bbcbb36f8a739f49"}
+{"ts": "2026-10-15T21:42:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 30ms", "trace_id": "5bac01ba63ca61f9"}
+{"ts": "2026-10-15T21:42:30.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "51d070864c232426"}
+{"ts": "2026-10-15T21:42:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 38ms", "trace_id": "3d2fc3677d5a4356"}
+{"ts": "2026-10-15T21:42:35.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "40159d8b26453313"}
+{"ts": "2026-10-15T21:42:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 35ms", "trace_id": "24d56a69390134fc"}
+{"ts": "2026-10-15T21:42:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 52ms", "trace_id": "b9a5bca087b60870"}
+{"ts": "2026-10-15T21:42:45.150Z", "service": "inventory", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "aa1e866a994c68dd"}
+{"ts": "2026-10-15T21:42:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 24ms", "trace_id": "6d1518a282a8f2d2"}
+{"ts": "2026-10-15T21:42:50.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "44a7f4362c2f9bdd"}
+{"ts": "2026-10-15T21:42:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 36ms", "trace_id": "118466e1cc43c988"}
+{"ts": "2026-10-15T21:42:55.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "12b70cc57de1d6b6"}
+{"ts": "2026-10-15T21:43:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 43ms", "trace_id": "fb9bc6371e462810"}
+{"ts": "2026-10-15T21:43:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 42ms", "trace_id": "e5c3b2600d21bd74"}
+{"ts": "2026-10-15T21:43:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 48ms", "trace_id": "c06d623b09c50775"}
+{"ts": "2026-10-15T21:43:10.150Z", "service": "inventory", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e4b56f41d556c8b9"}
+{"ts": "2026-10-15T21:43:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 30ms", "trace_id": "8bbf42b4d60d4639"}
+{"ts": "2026-10-15T21:43:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 46ms", "trace_id": "aec0a8d1a30f1992"}
+{"ts": "2026-10-15T21:43:20.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "45d41e2b0a664f6b"}
+{"ts": "2026-10-15T21:43:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 42ms", "trace_id": "8e76e68596480885"}
+{"ts": "2026-10-15T21:43:25.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "878598ad6ebfad23"}
+{"ts": "2026-10-15T21:43:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 45ms", "trace_id": "e41d4c04625e3dfa"}
+{"ts": "2026-10-15T21:43:30.150Z", "service": "inventory", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "99bb6c30d80f838f"}

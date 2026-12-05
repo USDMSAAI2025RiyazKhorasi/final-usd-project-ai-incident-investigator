@@ -1,0 +1,24 @@
+id: sc-075
+family: bad_config_deploy|payments|unrelated_deploy
+split: test
+fault: bad_config_deploy
+target: payments
+noise: unrelated_deploy
+difficulty: medium
+intensity: high
+onset_offset_s: 86
+alert_name: HighErrorRate
+alert_service: payments
+held_out_fault: false
+seed: 1963436983
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: config_change
+  expected_evidence:
+  - deploy:d-784
+  - log:timeout after
+  correct_fix:
+    action: rollback
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-bad_config_deploy

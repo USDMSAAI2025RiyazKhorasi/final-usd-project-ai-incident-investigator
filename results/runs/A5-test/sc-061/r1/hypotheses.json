@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank API that payments depends on became unreachable or started rejecting requests, causing the 5xx surge in payments.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls payments, which is failing, and the error rate is propagating upstream.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate is elevated because it calls orders, which in turn is failing due to the payments dependency issue.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The bank API token used by payments expired, causing 14 consecutive 401 Unauthorized errors from 19:27:20 to 19:28:30 UTC, which then propagated as errors to orders and subsequently to gateway",
+  "created_by": "logs"
+ }
+]

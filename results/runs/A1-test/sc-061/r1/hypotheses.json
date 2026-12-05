@@ -1,0 +1,37 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency is unreachable or timing out, causing payments to return 5xx and triggering the alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls the failing payments service, making it a downstream symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate rose because it calls orders, which in turn calls the failing payments service, so it is also a downstream symptom.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service's bank API token expired, causing 401 Unauthorized errors between 19:27:20 and 19:28:30 UTC, which then caused downstream errors in orders and gateway.",
+  "created_by": "logs"
+ },
+ {
+  "id": "h5",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "An earlier code or config change in gateway at 19:27:05 caused its error_rate to rise first, which then propagated to orders and payments as downstream symptoms.",
+  "created_by": "metrics"
+ }
+]

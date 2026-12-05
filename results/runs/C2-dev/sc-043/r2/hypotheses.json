@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced a CPU spike and latency increase starting at 13:30:55, suggesting the service itself ran out of CPU or hit a resource limit before the alert fired at 13:32:54.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders latency and error rate rose at 13:31:05 and 13:32:35, likely because it could not reach payments (or another downstream dependency), making orders a symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway latency and error rate increased at 13:30:55 and 13:32:25, which is consistent with it being affected by downstream slowness from orders rather than being the initial root cause.",
+  "created_by": "supervisor"
+ }
+]

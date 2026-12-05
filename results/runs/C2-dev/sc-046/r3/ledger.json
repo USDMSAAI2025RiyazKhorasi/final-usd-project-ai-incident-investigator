@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The contradiction e2 actually supports h1 by confirming that orders' first error at 10:44:25 occurred after inventory's 10:43:30 error spike, which is exactly the expected downstream propagation pattern and does not overturn the inventory root cause."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The contradiction e4 is against h3, not h1; for h1 it is irrelevant because h1 posits inventory as the root cause, and the later 'gave up on payments after upstream timeout' at 10:45:35 is consistent with payments being a downstream victim of the initial inventory failure."
+ }
+]

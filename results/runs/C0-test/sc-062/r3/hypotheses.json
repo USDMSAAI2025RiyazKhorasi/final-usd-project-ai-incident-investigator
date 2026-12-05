@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service failed because a recent deploy rotated bank API credentials to an invalid vault path (v6), causing the bank to return 401 Unauthorized.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The code change in the deploy introduced a bug in credential handling that caused 5xx errors.",
+  "created_by": "single"
+ }
+]

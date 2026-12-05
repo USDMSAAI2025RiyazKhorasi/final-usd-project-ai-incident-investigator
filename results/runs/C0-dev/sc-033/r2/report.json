@@ -1,0 +1,190 @@
+{
+  "investigation_id": "C0-sc-033-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "config_change",
+    "description": "The payments service had its bank_timeout_ms config reduced from 2000 to 50 in a release at 15:46:11, causing all bank calls to time out and return 5xx errors starting at 15:46:20.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "The payments service had its bank_timeout_ms config reduced from 2000 to 50 in a release at 15:46:11, causing all bank calls to time out and return 5xx errors starting at 15:46:20.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "Orders could be considered a secondary cause because its error rate rose at 15:46:25 due to calling the failing payments service, but it is not the root cause as it only fails because of payments.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.99,
+    "self_consistency": null,
+    "evidence_margin": 7.0,
+    "combined": 0.867627741630948
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-4b0afcb1",
+    "idempotency_key": "71d7cc097081b65e",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-7a4"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ],
+    "preconditions": {
+      "deploy_id": "d-a60",
+      "previous_deploy_id": "d-7a4",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:07:07.240509Z",
+    "expires_at": "2026-12-05T07:22:07.240509Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The root cause is a config_change in the payments service: a release at 15:46:11 reduced bank_timeout_ms from 2000 to 50, causing all bank calls to time out and return 5xx errors starting at 15:46:20. The orders and gateway error spikes are downstream symptoms. No code change or resource exhaustion is involved.",
+  "timeline": [
+    {
+      "t": 0.722,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.973,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.261,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.74,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.052,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.425,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.716,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.06,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 3.405,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.82,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 6.438,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    }
+  ],
+  "outcome": null
+}

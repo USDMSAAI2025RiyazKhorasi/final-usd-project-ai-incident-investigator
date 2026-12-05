@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is experiencing high latency and CPU because its external bank dependency is failing or slow, which then propagates to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders is failing and slowing because it is waiting on payments, inventory, and notifications, with payments being the first to degrade.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway is showing high error rate and latency as a downstream symptom of orders failing due to the payments dependency issue.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced a latency and CPU spike at 09:23:15 and 09:23:40 respectively, but the bank dependency_up metric shows no outage; the high CPU and latency may indicate the service itself is exhausting resources (e.g., retries or connection pool pressure) rather than the bank being unavailable.",
+  "created_by": "metrics"
+ }
+]

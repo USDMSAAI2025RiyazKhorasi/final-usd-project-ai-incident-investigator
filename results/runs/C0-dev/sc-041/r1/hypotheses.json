@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "The payments service experienced CPU saturation and request queue depth pressure starting at 23:01:20 UTC, causing high latency and downstream timeouts that propagated to gateway.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders showed high error_rate and latency after payments slowed, but this is a symptom of the payments issue, not the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "Gateway had a recent dependency bump deploy at 22:00:00, but the anomaly started in payments at 23:01:20, before any gateway-specific impact.",
+  "created_by": "single"
+ }
+]

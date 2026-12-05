@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "inventory's database query latency (db_query_p95) spiked to 1.81s at 22:43:20 while all other resources remained normal, causing orders latency to rise shortly after.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "orders p95 latency rose to 1.30s at 22:43:25, but its own db_query_p95 and error_rate stayed normal, indicating it is a symptom of inventory's slowness rather than a root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "inventory could theoretically be out of memory or CPU, but cpu (0.170), memory (218 MB), and db_pool_in_use (2.86) all remained within normal ranges, contradicting this hypothesis.",
+  "created_by": "single"
+ }
+]

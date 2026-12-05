@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The p95 query latency metric for orders shows no sustained departure from normal, so a database_performance root cause in orders is not supported by the current metrics and must be ruled out or explained by a different metric or a transient issue not captured."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e5",
+  "resolved_by_critic": "The db_pool_in_use metric for orders also shows no sustained departure from normal, so a resource_exhaustion root cause in orders is not supported by the current metrics and must be ruled out or explained by a different resource or a transient issue not captured."
+ }
+]

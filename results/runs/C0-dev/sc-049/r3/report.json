@@ -1,0 +1,80 @@
+{
+  "investigation_id": "C0-sc-049-r3",
+  "stage": "preliminary",
+  "root_cause": null,
+  "top_hypotheses": [],
+  "confidence": {
+    "verbal": null,
+    "self_consistency": null,
+    "evidence_margin": null,
+    "combined": 0.38052982460172985
+  },
+  "gate_result": "needs_review",
+  "evidence_ids": [],
+  "open_contradictions": [],
+  "proposed_action": null,
+  "summary": "No root cause could be established.",
+  "timeline": [
+    {
+      "t": 0.786,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 1.12,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.446,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.835,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.404,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.9,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.281,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.608,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.39,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.291,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    }
+  ],
+  "outcome": null
+}

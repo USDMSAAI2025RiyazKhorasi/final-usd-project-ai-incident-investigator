@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency of payments became unavailable or slow, causing payments p95 latency to spike and propagate to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory CPU spiked at 20:10:55, and if inventory is on the same database cluster as orders/payments, this could have degraded database performance for payments and orders.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders may be experiencing a database performance issue on its postgres dependency, causing its own latency rise and the later error_rate spike at 20:14:20.",
+  "created_by": "supervisor"
+ }
+]

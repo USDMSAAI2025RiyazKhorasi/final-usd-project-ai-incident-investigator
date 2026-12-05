@@ -1,0 +1,161 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit 5926cae651 by s.okafor on gateway changed app/handlers/checkout.py to add code = request.json['discount_code'] at 2026-10-11 12:13:14.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "5926cae651"
+   },
+   "called_at": "2026-12-05T07:17:16.738041Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r1\\raw\\get_commit_diff-27837f279035b910.json",
+   "raw_hash": "27837f279035b9100e661a12df88186514d86166d9d2a52db9f1c3ef8cd6e01b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The most recent gateway release d-895 was deployed at 2026-10-11 12:13:14, just before the error rate departure at 12:13:25.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:17:16.160543Z",
+   "data_start": "2026-10-08T12:14:46Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r1\\raw\\list_deploys-b2eafcc7d4385623.json",
+   "raw_hash": "b2eafcc7d4385623e68f2a15e4fd903210b5f99ae9c19b815483e31c2c7e4e03",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Gateway ERROR logs show 9x Traceback in app/pricing.py line 41 TypeError: unsupported operand type(s) from 12:13:25 to 12:14:45.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:17:17.732939Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r1\\raw\\search_logs-b8eb8d99781d3276.json",
+   "raw_hash": "b8eb8d99781d327658ca0e3019914f516fcf72911aea4472220a7ed45a0bb4d3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed gateway error_rate departed from normal (0.002 to 0.153) at 12:13:25.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:17:12.287993Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r1\\raw\\scan_anomalies-bb99f7454f57673a.json",
+   "raw_hash": "bb99f7454f57673ad829d541119ed7272f7d721772afb1f23fb985963338d74b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate remained normal (0.002 to 0.003) with no sustained departure, contradicting an orders-originated issue.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:17:13.215057Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r1\\raw\\query_metrics-223b29c7a3398dee.json",
+   "raw_hash": "223b29c7a3398dee41446cc8d62d9f20172adf28c700a0ee0b50f25bc7b70929",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments dependency_up is 1.00 with no departure, contradicting a payments dependency failure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:17:15.209717Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r1\\raw\\query_metrics-16e40a3ccf7e7b39.json",
+   "raw_hash": "16e40a3ccf7e7b394465ffa345a8e636e7ebff25de9acbf93601cb3f53a35109",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

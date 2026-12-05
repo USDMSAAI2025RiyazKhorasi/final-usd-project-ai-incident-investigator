@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments began failing at 02:26:45 because the bank dependency became unreachable or unresponsive.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose at 02:27:05 as a downstream effect of payments failing, since orders calls payments.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose at 02:27:10 as a downstream effect of orders failing, since gateway calls orders.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments began failing at 02:26:45 because the bank API started returning 401 Unauthorized due to rejected or expired credentials, causing orders to error and gateway to error downstream.",
+  "created_by": "logs"
+ }
+]

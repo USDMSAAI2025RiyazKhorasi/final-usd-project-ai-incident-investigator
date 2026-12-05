@@ -1,0 +1,1 @@
+{"sha": "b7f1d6eed0", "service": "orders", "author": "ci-bot", "message": "config: tune outbound timeouts", "files": [{"path": "config/settings.yaml", "additions": 1, "deletions": 1, "diff": "-  timeout_ms: 2000\n+  timeout_ms: 50"}]}

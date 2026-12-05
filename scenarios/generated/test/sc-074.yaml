@@ -1,0 +1,24 @@
+id: sc-074
+family: bad_config_deploy|payments|concurrent_anomaly
+split: test
+fault: bad_config_deploy
+target: payments
+noise: concurrent_anomaly
+difficulty: hard
+intensity: high
+onset_offset_s: 81
+alert_name: HighErrorRate
+alert_service: payments
+held_out_fault: false
+seed: 96169419
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: config_change
+  expected_evidence:
+  - deploy:d-b50
+  - log:timeout after
+  correct_fix:
+    action: rollback
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-bad_config_deploy

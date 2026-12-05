@@ -1,0 +1,295 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders memory went up at 21:35:05 (normal 173, now 502) and latency_p95 went up at 21:37:45 (normal 0.086, now 0.182).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:27:16.490229Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\scan_anomalies-13ced55da967843d.json",
+   "raw_hash": "13ced55da967843d4b2f9abf7d84dc4751e36e056cafbf2119a40250c132baab",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders release d-b18 at 2026-10-13 16:33:00 (commit 186c8fd14b) is the only recent deploy for orders in the last 72 hours.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:27:16.885917Z",
+   "data_start": "2026-10-12T21:39:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\list_deploys-ccb23fb77a83cb6d.json",
+   "raw_hash": "ccb23fb77a83cb6d14a216a2477a70bf10501c2f010c8cb1c89330f701123c08",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit 186c8fd14b only changes app/logging.py (+14 -3 lines), adding request id to logs.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "186c8fd14b"
+   },
+   "called_at": "2026-12-05T07:27:17.223440Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\get_commit_diff-0d3baf1b551eb542.json",
+   "raw_hash": "0d3baf1b551eb542ce1fabdbd89c2346e37c6fc9d927be49f0ad2a0d6c2228bd",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_pool_in_use is normal (3.05 now 2.65, max 3.87), ruling out database connection exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:27:18.340376Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-bade3e94ec8fda00.json",
+   "raw_hash": "bade3e94ec8fda00029aeb78f278e140d31a8b5bad711b6dae7b54912481f3e3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders request_rate is normal (39.39 now 40.40, max 48.76), ruling out traffic surge as cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "request_rate"
+   },
+   "called_at": "2026-12-05T07:27:18.713759Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-6b8df24d6d3b02ea.json",
+   "raw_hash": "6b8df24d6d3b02eac8590945f8bf05b25e64dee68838648a9eabe63c302dbf3e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate is normal (0.014 now 0.012, max 0.017), ruling out error-induced memory growth.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:27:19.042187Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-400627573e71576f.json",
+   "raw_hash": "400627573e71576f6132bc0ae5d0fbc777134702e786a9e4a749fd66d9e6e345",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 is normal (0.019 now 0.018, max 0.024), ruling out slow database queries.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:27:21.599788Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-57c822618536ac0e.json",
+   "raw_hash": "57c822618536ac0e69cdaa180a7786217e39a32262ce3af5c1faab182558b4e2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders dependency_up is normal (1.00), meaning postgres is up and reachable.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:27:23.546843Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-5e73bb626441e2be.json",
+   "raw_hash": "5e73bb626441e2bebc90927ed4fe00572f8e8ff9c48a8c8439f8906d99460464",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "notifications dependency_up is normal (1.00), meaning redis is up and reachable.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:27:24.200910Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-7bdd852e4c14e39c.json",
+   "raw_hash": "7bdd852e4c14e39c005a1b78c7a5d425ea39f58aaa2742b3175c3137ea8c3168",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments dependency_up is normal (1.00), meaning bank is up and reachable.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:27:23.916098Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-defbaa6d83feccf4.json",
+   "raw_hash": "defbaa6d83feccf4e67417139bcac00d00a5a5bd1f66b28bea5cce0a18f3448c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "gateway error_rate is normal (0.004), indicating the alert is not a symptom of gateway failure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:27:27.155649Z",
+   "data_start": "2026-10-15T21:33:00Z",
+   "data_end": "2026-10-15T21:39:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-051\\r1\\raw\\query_metrics-102e3d75f6e730ea.json",
+   "raw_hash": "102e3d75f6e730ea3eb0da53fb12d4b71b1e72079e133c0a7676e92f9b0f3b88",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

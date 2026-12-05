@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The payments service experienced a sudden latency spike at 16:27:15 UTC after depending on the bank external API, with no recent code or config changes and no log errors, indicating the bank dependency became unavailable or unresponsive.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders latency spiked at 16:27:30 and its error rate rose at 16:27:55, but its db_query_p95 remained normal, making this less likely than payments.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "Gateway error rate rose at 16:28:15, but this is a downstream symptom of the earlier payments and orders issues, not the root cause.",
+  "created_by": "single"
+ }
+]

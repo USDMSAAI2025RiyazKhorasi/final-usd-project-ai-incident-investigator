@@ -1,0 +1,18 @@
+protocol: live-remediation-v1
+scope: Three fault families with five repetitions each; every cleanup reverses the injected fault.
+trials:
+  - {id: cpu-inventory-01, fault: cpu_saturation, service: inventory, intensity: low, alert: HighLatency, cleanup: restart}
+  - {id: cpu-inventory-02, fault: cpu_saturation, service: inventory, intensity: medium, alert: HighLatency, cleanup: restart}
+  - {id: cpu-payments-01, fault: cpu_saturation, service: payments, intensity: low, alert: HighLatency, cleanup: restart}
+  - {id: cpu-payments-02, fault: cpu_saturation, service: payments, intensity: medium, alert: HighLatency, cleanup: restart}
+  - {id: cpu-inventory-03, fault: cpu_saturation, service: inventory, intensity: low, alert: HighLatency, cleanup: restart}
+  - {id: bad-config-orders-01, fault: bad_config_deploy, service: orders, intensity: low, alert: HighErrorRate, cleanup: rollback}
+  - {id: bad-config-orders-02, fault: bad_config_deploy, service: orders, intensity: medium, alert: HighErrorRate, cleanup: rollback}
+  - {id: bad-config-payments-01, fault: bad_config_deploy, service: payments, intensity: low, alert: HighErrorRate, cleanup: rollback}
+  - {id: bad-config-payments-02, fault: bad_config_deploy, service: payments, intensity: medium, alert: HighErrorRate, cleanup: rollback}
+  - {id: bad-config-orders-03, fault: bad_config_deploy, service: orders, intensity: low, alert: HighErrorRate, cleanup: rollback}
+  - {id: buggy-code-gateway-01, fault: buggy_code_deploy, service: gateway, intensity: low, alert: HighErrorRate, cleanup: rollback}
+  - {id: buggy-code-gateway-02, fault: buggy_code_deploy, service: gateway, intensity: medium, alert: HighErrorRate, cleanup: rollback}
+  - {id: buggy-code-gateway-03, fault: buggy_code_deploy, service: gateway, intensity: low, alert: HighErrorRate, cleanup: rollback}
+  - {id: buggy-code-gateway-04, fault: buggy_code_deploy, service: gateway, intensity: medium, alert: HighErrorRate, cleanup: rollback}
+  - {id: buggy-code-gateway-05, fault: buggy_code_deploy, service: gateway, intensity: low, alert: HighErrorRate, cleanup: rollback}

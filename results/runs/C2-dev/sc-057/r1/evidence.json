@@ -1,0 +1,525 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "get_service_graph showed orders depends on postgres and calls payments, inventory, and notifications, but no orders logs were found matching connection pool, db_pool, pool, timeout, latency, or error terms at any level between 16:01:00 and 16:04:00.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:41:17.872746Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['16', '01', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs with level WARN and query 'connection pool OR db_pool OR pool OR timeout OR latency OR error' returned zero log lines for orders.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": "connection pool OR db_pool OR pool OR timeout OR latency OR error"
+   },
+   "called_at": "2026-12-05T08:41:18.853743Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\search_logs-39d85c4a1b55b906.json",
+   "raw_hash": "39d85c4a1b55b9061f60b9940cae8478dd3c4570fa45f706c7030b18a74dd46c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data shows zero matching log lines for the orders service at WARN level for any connection pool, pool, timeout, latency, or error terms, which directly contradicts the hypothesis that the orders service exhausted its database connection pool.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs with level ALL and query 'db_pool_in_use OR pool OR postgres OR query OR slow' returned zero log lines for orders.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "db_pool_in_use OR pool OR postgres OR query OR slow",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:41:19.719926Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\search_logs-26880aa33a87356b.json",
+   "raw_hash": "26880aa33a87356bd34d8f1c78e02050ddf9402a7b0fa4fbea7e013717e37f7c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for database pool, postgres, query, and slow related terms in the orders service returned zero matched lines, which contradicts the claim that the orders service exhausted its database connection pool.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs with level ALL and query '16:01' returned zero log lines for orders, indicating no log entries were found in the requested time window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "16:01",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:41:20.611134Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\search_logs-f028f58f953703ec.json",
+   "raw_hash": "f028f58f953703ecd7783ae507d0ad206115f384f4b6d57410fdf9f5f4f36983",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The search returned zero matched lines for the orders service at 16:01, so it provides no data to confirm or deny whether a database connection pool exhaustion occurred at that time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "get_service_graph showed orders depends on postgres, but no slow query or lock logs were found in orders between 16:01:00 and 16:04:00 to support a database_performance root cause.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:41:17.872746Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['16', '01', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "get_service_graph showed orders depends on postgres, but no code change or query pattern logs were found in orders between 16:01:00 and 16:04:00 to support a code_change root cause.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:41:17.872746Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['16', '01', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 16:01:35 orders db_pool_in_use went up to 20.00 (normal 4.88), and at 16:03:40 orders error_rate went up to 0.051 (normal 0.002) and latency_p95 went up to 2.48 (normal 0.092), with gateway following at 16:03:45.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:41:23.684304Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\scan_anomalies-380686a781943d46.json",
+   "raw_hash": "380686a781943d468bf7b02d353886d19b71b654611a081dda988c16a1b07d80",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows the orders service's db_pool_in_use metric spiked from 4.88 to 20.00 at 16:01:35, followed by increased error_rate and latency_p95 in orders, which then propagated to gateway, matching the described root cause and propagation pattern.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use maxed at 20.00 with min 3.09, confirming the pool was fully saturated at 16:01:35.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:41:24.089217Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\query_metrics-1d5e61b9c2bde964.json",
+   "raw_hash": "1d5e61b9c2bde964cf1db83311236f9dba092807408672bfb648c258fecb44b4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The metric shows the orders service's database connection pool in use rose from normal levels to the maximum of 20.00 around 16:01:35, directly supporting the resource_exhaustion hypothesis.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 was normal at 0.011 (now 0.012, max 0.014), so there is no evidence of a slow query or lock causing the pool fill.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:41:24.605072Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\query_metrics-4ed62a6baae32aab.json",
+   "raw_hash": "4ed62a6baae32aabb6a9cb0f9a13930628db97a18c09aa99e2534a4f15667bfe",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The p95 database query latency in orders remained consistently low (around 0.01s) throughout the incident window, which contradicts the hypothesis that a slow database query or lock caused the orders service latency to rise.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders cpu was normal at 0.286 (now 0.298, max 0.336), ruling out CPU saturation and pointing to a connection pool leak or exhaustion rather than resource exhaustion from compute.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:41:25.064817Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\query_metrics-f8749873118e38dd.json",
+   "raw_hash": "f8749873118e38dd5ecb5a05420402cf95a9fd30bf5574259b3b3d9f45bab848",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The CPU metric for the orders service shows normal, low utilization around 0.2-0.3 cores, which does not indicate resource exhaustion of a database connection pool or any owned resource.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only recent orders release d-69f at 2026-10-15 07:57:00 only changed app/logging.py to add request id to logs and did not touch database connection pool configuration or queries.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:41:16.377122Z",
+   "data_start": "2026-10-17T16:03:28Z",
+   "data_end": "2026-10-17T16:03:28Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_alert-144f09435fddf4fa.json",
+   "raw_hash": "144f09435fddf4facb075cafe8bb289b3defe541c57e5363ce0b042c5d4011f1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['69', '15', '07']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only recent orders release d-69f at 2026-10-15 07:57:00 only changed app/logging.py to add request id to logs and did not introduce any slow query or lock in orders' postgres.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:41:16.378283Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['69', '2026', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only recent orders release d-69f at 2026-10-15 07:57:00 only changed app/logging.py to add request id to logs and did not introduce any new query or transaction pattern that could saturate the postgres connection pool.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:41:16.393106Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\scan_anomalies-380686a781943d46.json",
+   "raw_hash": "380686a781943d468bf7b02d353886d19b71b654611a081dda988c16a1b07d80",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['69', '07']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The search for 'db_pool_in_use OR pool' in orders logs at level ALL returned no matching log lines, showing the pool saturation was not logged as a text event at 16:01:35.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "query": "db_pool_in_use OR pool",
+    "level": "ALL"
+   },
+   "called_at": "2026-12-05T08:41:35.657614Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\search_logs-09e3a566ae6a00c9.json",
+   "raw_hash": "09e3a566ae6a00c9984ec25a6b4cb760e760d8743ab5bfb6f63d2935ac7af5a8",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['16', '01', '35']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The search for 'pool' at level WARN in orders found 3x ERROR lines first seen at 16:03:40 and last at 16:03:55 stating 'db pool timeout: all 20 connections busy, waited 30s', which is after the claimed 16:01:35 saturation time and is a symptom rather than the initial event.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "pool",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:41:38.985046Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\search_logs-11842db5a68d74f7.json",
+   "raw_hash": "11842db5a68d74f73a33bb632cdb5a138584b2c6e7a17d692cd90c931908af66",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['01', '35']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit diff for d-69f shows only a logging change in app/logging.py adding request id to logs with +14 -3 lines, which does not introduce a connection leak or increase pool demand.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "69ebb728cb"
+   },
+   "called_at": "2026-12-05T08:41:42.206285Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_commit_diff-706b9deb855d3a46.json",
+   "raw_hash": "706b9deb855d3a4691ff3bac829a0ca5e7b00ce4130d834a81943a6a6f73af32",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit only adds request ID logging to the orders service and contains no information about resource exhaustion or database connection pool limits.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The commit diff for d-69f shows only a logging change in app/logging.py adding request id to logs with +14 -3 lines, which does not explain a slow database query or lock in orders' postgres.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "69ebb728cb"
+   },
+   "called_at": "2026-12-05T08:41:42.206285Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_commit_diff-706b9deb855d3a46.json",
+   "raw_hash": "706b9deb855d3a4691ff3bac829a0ca5e7b00ce4130d834a81943a6a6f73af32",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit only adds request ID logging to the orders service and contains no information about database performance, slow queries, or connection pool issues.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The commit diff for d-69f shows only a logging change in app/logging.py adding request id to logs with +14 -3 lines, which is not a code change that could saturate the postgres connection pool or increase latency.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "69ebb728cb"
+   },
+   "called_at": "2026-12-05T08:41:42.206285Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\get_commit_diff-706b9deb855d3a46.json",
+   "raw_hash": "706b9deb855d3a4691ff3bac829a0ca5e7b00ce4130d834a81943a6a6f73af32",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit only added request ID logging to a file and does not contain any query or transaction pattern changes that would saturate a connection pool.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for orders at level ALL with query '16:01:35' returned 'No ALL+ log lines for orders matching 16:01:35'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "query": "16:01:35",
+    "level": "ALL"
+   },
+   "called_at": "2026-12-05T08:41:47.847720Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\search_logs-89e8a460bc8e4357.json",
+   "raw_hash": "89e8a460bc8e4357194b2f88dee66eb4ae5c0efd5d52d6e1df45606c7204eb0c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['No ALL+ log lines for orders matching 16:01:35']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for orders at level ALL with query 'connection pool' returned 'No ALL+ log lines for orders matching connection pool'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "connection pool",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:41:48.359994Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-057\\r1\\raw\\search_logs-679f225d996aa7df.json",
+   "raw_hash": "679f225d996aa7df23ba5a25c319c084c98fdb2ab2a7f7222a6ee30783b72f02",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['No ALL+ log lines for orders matching connection pool']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

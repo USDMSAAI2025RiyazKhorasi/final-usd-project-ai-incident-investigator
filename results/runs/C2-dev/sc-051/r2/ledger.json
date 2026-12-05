@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The database performance hypothesis is contradicted by e10 showing no sustained departure in db_query_p95, so slow queries did not cause the memory and latency rise; this does not affect h1 because h1 attributes the issue to internal resource exhaustion rather than database backpressure."
+ }
+]

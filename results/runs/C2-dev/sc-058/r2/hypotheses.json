@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's postgres queries slowed at 22:43:20, causing its latency to spike and propagate to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' own postgres queries may have also slowed, contributing to its latency rise at 22:43:25.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory may have exhausted a resource (CPU or DB connections) at 22:43:20, leading to the observed query and latency degradation.",
+  "created_by": "supervisor"
+ }
+]

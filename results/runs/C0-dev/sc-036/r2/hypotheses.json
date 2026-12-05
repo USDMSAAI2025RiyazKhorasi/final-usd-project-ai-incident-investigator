@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway release d-895 at 12:13:14 introduced discount code handling in checkout.py, which triggered a TypeError in app/pricing.py line 41 causing 5xx errors and a spike in error_rate to 0.153 starting at 12:13:25.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders could be passing malformed data to gateway after its own empty-cart fix, but orders error_rate remained normal at 0.003 with no sustained departure.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "A configuration change in the gateway release could have broken pricing, but the commit diff shows only a code change in checkout.py with no config modifications.",
+  "created_by": "single"
+ }
+]

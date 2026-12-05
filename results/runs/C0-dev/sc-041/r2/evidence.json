@@ -1,0 +1,163 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed at 23:01:20, the earliest anomaly before orders at 23:01:25 and gateway at 23:01:30.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:20:51.674354Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r2\\raw\\scan_anomalies-419e894d96765c4c.json",
+   "raw_hash": "419e894d96765c4c0a98b5f822e5e5d5a1259d174b6df2e18074dcd67f8f860a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics confirmed payments latency_p95 was 4.64s at 23:01:20, up from normal 0.133s.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:20:52.128310Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r2\\raw\\query_metrics-0622014e2c1144d8.json",
+   "raw_hash": "0622014e2c1144d82ed84dea2cb1b7f7b05b52b1deabf13ff7450d88622d9084",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs showed 10x ERROR 'gave up on payments after upstream timeout' starting at 23:02:25, confirming payments slowness caused downstream failures.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:20:59.124163Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r2\\raw\\search_logs-cc8f411644f9380e.json",
+   "raw_hash": "cc8f411644f9380e17e7c8ea03ff8a754fc7e247ffc9d84e3deef1e66bd16b8e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs showed 12x WARN 'request queue depth 171 exceeds limit 200' from 23:01:45 to 23:04:35, indicating resource pressure.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:20:52.843724Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r2\\raw\\search_logs-3a22a53efca02764.json",
+   "raw_hash": "3a22a53efca02764ec7c3fa9f9fb426e08a4b8412bd292aa3f34ca6e7aaf1d3c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics showed payments cpu rose to 0.831 at 23:02:05 from normal 0.223, supporting resource exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:20:54.419064Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r2\\raw\\query_metrics-b14b9c1bed20e7a1.json",
+   "raw_hash": "b14b9c1bed20e7a1e2459d7ed14526036f420dd9f347e1e465e3d8de355deb97",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "list_deploys showed payments release d-92c at 20:00:00, well before the 23:01:20 incident, and the commit diff was a minor cart fix unlikely to cause this.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:20:56.444105Z",
+   "data_start": "2026-10-09T23:04:46Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r2\\raw\\list_deploys-18010c048089a079.json",
+   "raw_hash": "18010c048089a079270fa1917cbd712167ca9ca4f30ec8c2e97c92c247324418",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

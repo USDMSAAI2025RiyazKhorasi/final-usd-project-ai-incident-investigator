@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway release d-c50 (commit 0ec0342a77) added discount code handling in checkout.py which passes a string to pricing.py line 41, causing a TypeError and 5xx errors starting at 19:18:45.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be slow or unavailable causing gateway errors, but orders metrics show no anomaly and no sustained departure from normal.",
+  "created_by": "single"
+ }
+]

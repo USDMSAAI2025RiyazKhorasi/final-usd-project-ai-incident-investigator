@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool (db_pool_in_use reached max 20 at 01:55:55), causing p95 latency to spike to 2.47s and error_rate to rise to 0.050 at 01:58:35.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The recent settings loader refactor in commit a369894282 at 19:53:00 may have introduced a connection leak or misconfiguration that led to pool exhaustion.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "The settings loader refactor may have altered database connection pool parameters, reducing the effective pool size or increasing hold time.",
+  "created_by": "single"
+ }
+]

@@ -1,0 +1,106 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The list_deploys call showed a payments release d-3b0 at 2026-10-10 01:14:05 with message 'config: tune outbound timeouts for bank', which is 45 seconds before the alert at 01:14:50.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:03:48.484031Z",
+   "data_start": "2026-10-07T01:15:20Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-031\\r1\\raw\\list_deploys-d00f7767aa6da250.json",
+   "raw_hash": "d00f7767aa6da2509e2c56445d8c3e49257931d1d177ae9600c11cff66483def",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The get_commit_diff call for commit 0c623877a8 showed config/settings.yaml changed bank_timeout_ms from 2000 to 50 ms.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "0c623877a8"
+   },
+   "called_at": "2026-12-05T07:03:49.011090Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-031\\r1\\raw\\get_commit_diff-5f632df9a77baa96.json",
+   "raw_hash": "5f632df9a77baa96215df6c161368b22b614bcff26983ae42cf4979c09ded167",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The search_logs call for payments with query 'timeout' and level 'ERROR' found 6x ERROR first 01:14:15 last 01:15:15 with pattern 'timeout after 50ms calling bank', matching the new timeout value exactly.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "query": "timeout",
+    "level": "ERROR"
+   },
+   "called_at": "2026-12-05T07:03:49.758104Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-031\\r1\\raw\\search_logs-d259e4bd96b558af.json",
+   "raw_hash": "d259e4bd96b558afd9e9927ecb68876faba5e5292ceb9e7cb1f298ba642587d2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The scan_anomalies call showed payments error_rate departed from normal (up) at 01:14:15, the earliest anomaly, before gateway at 01:14:20 and orders at 01:14:30.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:03:44.265608Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-031\\r1\\raw\\scan_anomalies-6a92a84f8eb655e7.json",
+   "raw_hash": "6a92a84f8eb655e7ab5f84a7464f97d4d80486b85a525929e0eb1a4c41ebe909",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

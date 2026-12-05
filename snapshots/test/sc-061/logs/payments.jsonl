@@ -1,0 +1,149 @@
+{"ts": "2026-10-18T19:25:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 133ms", "trace_id": "5e8cb4f988f28de0"}
+{"ts": "2026-10-18T19:25:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 65ms", "trace_id": "27855f7e4acbe5f3"}
+{"ts": "2026-10-18T19:25:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 123ms", "trace_id": "5f544e4d2adf1d19"}
+{"ts": "2026-10-18T19:25:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 185ms", "trace_id": "d5629849954a52ec"}
+{"ts": "2026-10-18T19:25:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 140ms", "trace_id": "307d2a08676ed66f"}
+{"ts": "2026-10-18T19:25:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 118ms", "trace_id": "80e571703dbc24f4"}
+{"ts": "2026-10-18T19:25:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 174ms", "trace_id": "f8b246688f319050"}
+{"ts": "2026-10-18T19:25:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 69ms", "trace_id": "6ee1e27333e688d4"}
+{"ts": "2026-10-18T19:25:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 75ms", "trace_id": "2e5de5cfbb4eeaf5"}
+{"ts": "2026-10-18T19:25:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 64ms", "trace_id": "9ca7a87cf5c0313e"}
+{"ts": "2026-10-18T19:25:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 75ms", "trace_id": "eeddba9741b0c007"}
+{"ts": "2026-10-18T19:25:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 106ms", "trace_id": "b228fab726529fd4"}
+{"ts": "2026-10-18T19:26:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 145ms", "trace_id": "adb119dd7affa0eb"}
+{"ts": "2026-10-18T19:26:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 161ms", "trace_id": "fc9f1df8bfae94e6"}
+{"ts": "2026-10-18T19:26:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 81ms", "trace_id": "6ac1aadd785a9501"}
+{"ts": "2026-10-18T19:26:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 153ms", "trace_id": "610f858f409409ae"}
+{"ts": "2026-10-18T19:26:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 153ms", "trace_id": "22b3294a9c36d64b"}
+{"ts": "2026-10-18T19:26:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 106ms", "trace_id": "a5f4e9da6735f8cb"}
+{"ts": "2026-10-18T19:26:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 84ms", "trace_id": "ea89700b6fbda214"}
+{"ts": "2026-10-18T19:26:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 81ms", "trace_id": "7726babddf8b05e9"}
+{"ts": "2026-10-18T19:26:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 104ms", "trace_id": "2c438db403d2e6fc"}
+{"ts": "2026-10-18T19:26:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 134ms", "trace_id": "bb83f442d930007a"}
+{"ts": "2026-10-18T19:26:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 120ms", "trace_id": "540b5dc5afa64910"}
+{"ts": "2026-10-18T19:26:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 98ms", "trace_id": "5dbcde96f4e1e478"}
+{"ts": "2026-10-18T19:27:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 95ms", "trace_id": "14c4c25b3caf7c71"}
+{"ts": "2026-10-18T19:27:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 89ms", "trace_id": "980175874a0911f7"}
+{"ts": "2026-10-18T19:27:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 116ms", "trace_id": "df16775ff4d7e3fd"}
+{"ts": "2026-10-18T19:27:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 127ms", "trace_id": "adf5c05afd2b76a2"}
+{"ts": "2026-10-18T19:27:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 119ms", "trace_id": "1ff8b06d973ab743"}
+{"ts": "2026-10-18T19:27:20.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "27dbf0b36c44411c"}
+{"ts": "2026-10-18T19:27:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 121ms", "trace_id": "f10827434ac7b36d"}
+{"ts": "2026-10-18T19:27:25.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "4cba60800f2bf7c3"}
+{"ts": "2026-10-18T19:27:30.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 67ms", "trace_id": "0c50aa086cd56404"}
+{"ts": "2026-10-18T19:27:30.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "d3bd5603c41a554d"}
+{"ts": "2026-10-18T19:27:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 75ms", "trace_id": "bc7eb7fdc1c29895"}
+{"ts": "2026-10-18T19:27:35.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "d07428e256c217de"}
+{"ts": "2026-10-18T19:27:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 111ms", "trace_id": "6abce6005ab01e7a"}
+{"ts": "2026-10-18T19:27:40.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "e0d4ade8e26f3715"}
+{"ts": "2026-10-18T19:27:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 75ms", "trace_id": "baf79c5435d795c7"}
+{"ts": "2026-10-18T19:27:45.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "f0f00f55f82cc37f"}
+{"ts": "2026-10-18T19:27:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 136ms", "trace_id": "f369f60da41a03ff"}
+{"ts": "2026-10-18T19:27:50.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "b7e7328a8d574968"}
+{"ts": "2026-10-18T19:27:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 136ms", "trace_id": "de518a07456abe84"}
+{"ts": "2026-10-18T19:27:55.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "5ff1f19e1e1d3feb"}
+{"ts": "2026-10-18T19:28:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 121ms", "trace_id": "0e41ad3590331610"}
+{"ts": "2026-10-18T19:28:00.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "44dc6a91161bf743"}
+{"ts": "2026-10-18T19:28:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 128ms", "trace_id": "981156c96e307f3b"}
+{"ts": "2026-10-18T19:28:05.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "01c974175975f3c4"}
+{"ts": "2026-10-18T19:28:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 131ms", "trace_id": "65c04f58f1ebe73b"}
+{"ts": "2026-10-18T19:28:10.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "8aac17d3a677b1d4"}
+{"ts": "2026-10-18T19:28:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 71ms", "trace_id": "c72a487b0c937a07"}
+{"ts": "2026-10-18T19:28:15.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "a4e22ef790a7cf33"}
+{"ts": "2026-10-18T19:28:20.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 80ms", "trace_id": "c42e24fb4fecdaeb"}
+{"ts": "2026-10-18T19:28:20.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "ce9fb5b10dc1f42b"}
+{"ts": "2026-10-18T19:28:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 131ms", "trace_id": "967810068d0d1319"}
+{"ts": "2026-10-18T19:28:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 89ms", "trace_id": "1c0025a42fc2fb3a"}
+{"ts": "2026-10-18T19:28:30.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "e1b6e58025ac7cdb"}
+{"ts": "2026-10-18T19:28:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 77ms", "trace_id": "c9eaee015e220f42"}
+{"ts": "2026-10-18T19:28:35.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "42d212b2a28e5925"}
+{"ts": "2026-10-18T19:28:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 106ms", "trace_id": "c8077770156192dd"}
+{"ts": "2026-10-18T19:28:40.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "4e8a22f033c6a0f4"}
+{"ts": "2026-10-18T19:28:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 84ms", "trace_id": "c3111ae61f9f6762"}
+{"ts": "2026-10-18T19:28:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 137ms", "trace_id": "3feea79495246c97"}
+{"ts": "2026-10-18T19:28:50.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "3c40c9463a07e793"}
+{"ts": "2026-10-18T19:28:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 148ms", "trace_id": "3840c2783fd62a0b"}
+{"ts": "2026-10-18T19:28:55.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "1604d8a7533050ed"}
+{"ts": "2026-10-18T19:29:00.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 120ms", "trace_id": "f10463e4b00eb90c"}
+{"ts": "2026-10-18T19:29:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 121ms", "trace_id": "1f6fc7b3daa379eb"}
+{"ts": "2026-10-18T19:29:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 103ms", "trace_id": "4bf5b132bd34fb5f"}
+{"ts": "2026-10-18T19:29:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 139ms", "trace_id": "839fbc056e5f70cd"}
+{"ts": "2026-10-18T19:29:15.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "52f77855110c96a7"}
+{"ts": "2026-10-18T19:29:20.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 85ms", "trace_id": "13da47564ca3668a"}
+{"ts": "2026-10-18T19:29:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 102ms", "trace_id": "419ab4646701aa51"}
+{"ts": "2026-10-18T19:29:30.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 88ms", "trace_id": "0b417cac047551ec"}
+{"ts": "2026-10-18T19:29:30.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "813e9e03761676b0"}
+{"ts": "2026-10-18T19:29:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 137ms", "trace_id": "1d4ffab754d3391e"}
+{"ts": "2026-10-18T19:29:35.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "8b5f1480979d5e65"}
+{"ts": "2026-10-18T19:29:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 149ms", "trace_id": "26f9b41aae1730f6"}
+{"ts": "2026-10-18T19:29:40.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "43876607654e5152"}
+{"ts": "2026-10-18T19:29:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 76ms", "trace_id": "5072bd54ad208819"}
+{"ts": "2026-10-18T19:29:45.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "609473d24c4716b9"}
+{"ts": "2026-10-18T19:29:50.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 125ms", "trace_id": "4cdc5b210eef456d"}
+{"ts": "2026-10-18T19:29:50.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "9cd22f2e23a2d7aa"}
+{"ts": "2026-10-18T19:29:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 87ms", "trace_id": "53271d193d97d0af"}
+{"ts": "2026-10-18T19:29:55.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "a88f1559f83ba03d"}
+{"ts": "2026-10-18T19:30:00.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 114ms", "trace_id": "7f032092bedde07b"}
+{"ts": "2026-10-18T19:30:00.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "79c701291f6e1b22"}
+{"ts": "2026-10-18T19:30:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 156ms", "trace_id": "8c351bb9ae133bae"}
+{"ts": "2026-10-18T19:30:05.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "25baf93f9247e14e"}
+{"ts": "2026-10-18T19:30:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 81ms", "trace_id": "018dfbbfae397820"}
+{"ts": "2026-10-18T19:30:10.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "2a6680a027278255"}
+{"ts": "2026-10-18T19:30:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 113ms", "trace_id": "7c36d1f01b413a88"}
+{"ts": "2026-10-18T19:30:15.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "1384ee4d060fe61b"}
+{"ts": "2026-10-18T19:30:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 163ms", "trace_id": "cf52ca033a84fb8e"}
+{"ts": "2026-10-18T19:30:20.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "36453b8d59abd9e9"}
+{"ts": "2026-10-18T19:30:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 56ms", "trace_id": "bdcdb9e4fb5ed650"}
+{"ts": "2026-10-18T19:30:25.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "9aa41fe027390d9b"}
+{"ts": "2026-10-18T19:30:30.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 89ms", "trace_id": "bd27b79dc456e3ab"}
+{"ts": "2026-10-18T19:30:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 112ms", "trace_id": "b06787e98366caf5"}
+{"ts": "2026-10-18T19:30:35.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "340526edb370988e"}
+{"ts": "2026-10-18T19:30:40.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 115ms", "trace_id": "a10a8ef45d2c5a88"}
+{"ts": "2026-10-18T19:30:40.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "104192c6e5b2063e"}
+{"ts": "2026-10-18T19:30:45.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 152ms", "trace_id": "0d2f76be5e4cc5d4"}
+{"ts": "2026-10-18T19:30:50.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 74ms", "trace_id": "ad2a6f18f51ac3a2"}
+{"ts": "2026-10-18T19:30:55.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 136ms", "trace_id": "9e09faf5cfaaf2eb"}
+{"ts": "2026-10-18T19:31:00.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 94ms", "trace_id": "7419216b11354fa7"}
+{"ts": "2026-10-18T19:31:00.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "545583867a2e6cf5"}
+{"ts": "2026-10-18T19:31:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 141ms", "trace_id": "e6ecf73b6d88626f"}
+{"ts": "2026-10-18T19:31:05.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "37241b8c89d9805b"}
+{"ts": "2026-10-18T19:31:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 121ms", "trace_id": "05b115fe7b34c730"}
+{"ts": "2026-10-18T19:31:10.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "91779a87acd586ee"}
+{"ts": "2026-10-18T19:31:15.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 157ms", "trace_id": "d68d04af95c1c98a"}
+{"ts": "2026-10-18T19:31:15.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "2eb7ee50d578769c"}
+{"ts": "2026-10-18T19:31:20.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 169ms", "trace_id": "f2840eb4dce1fbd0"}
+{"ts": "2026-10-18T19:31:20.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "4fef942e28f54699"}
+{"ts": "2026-10-18T19:31:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 68ms", "trace_id": "70b07d548940aac5"}
+{"ts": "2026-10-18T19:31:30.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 77ms", "trace_id": "33cbd83c51894d14"}
+{"ts": "2026-10-18T19:31:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 82ms", "trace_id": "03b01c1cff692b70"}
+{"ts": "2026-10-18T19:31:35.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "7e0aacda9b097b1c"}
+{"ts": "2026-10-18T19:31:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 134ms", "trace_id": "45ac3c9f0c5f29c2"}
+{"ts": "2026-10-18T19:31:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 108ms", "trace_id": "0b05e5ba0b997f53"}
+{"ts": "2026-10-18T19:31:45.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "35efe73cb5767a70"}
+{"ts": "2026-10-18T19:31:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 75ms", "trace_id": "d468c7a1469dd16f"}
+{"ts": "2026-10-18T19:31:50.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "b6c6a4624881a253"}
+{"ts": "2026-10-18T19:31:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 124ms", "trace_id": "2112032297093c00"}
+{"ts": "2026-10-18T19:31:55.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "3093579b439718fe"}
+{"ts": "2026-10-18T19:32:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 136ms", "trace_id": "fead4b318910584d"}
+{"ts": "2026-10-18T19:32:00.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "37854abcdf70174a"}
+{"ts": "2026-10-18T19:32:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 105ms", "trace_id": "3edcc2a115d66f60"}
+{"ts": "2026-10-18T19:32:05.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "2dc5f9de059ad5d3"}
+{"ts": "2026-10-18T19:32:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 68ms", "trace_id": "7050714922f9ece8"}
+{"ts": "2026-10-18T19:32:10.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "566c20a303063d11"}
+{"ts": "2026-10-18T19:32:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 70ms", "trace_id": "6bfee88377566bb0"}
+{"ts": "2026-10-18T19:32:15.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "762d94837b62625d"}
+{"ts": "2026-10-18T19:32:20.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 120ms", "trace_id": "9ee281e1538191bf"}
+{"ts": "2026-10-18T19:32:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 110ms", "trace_id": "047ba1be780e7fcb"}
+{"ts": "2026-10-18T19:32:25.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "133a9f46761701f8"}
+{"ts": "2026-10-18T19:32:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 146ms", "trace_id": "16a6d21533a3774a"}
+{"ts": "2026-10-18T19:32:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 109ms", "trace_id": "3e1f72373cf12e47"}
+{"ts": "2026-10-18T19:32:35.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "8d294197a8780212"}
+{"ts": "2026-10-18T19:32:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 78ms", "trace_id": "61b4e75358ffab95"}
+{"ts": "2026-10-18T19:32:45.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 117ms", "trace_id": "30cbea1153f65460"}
+{"ts": "2026-10-18T19:32:45.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "bbb1439c2c339d90"}
+{"ts": "2026-10-18T19:32:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 134ms", "trace_id": "1157e16c2f3a8cb3"}
+{"ts": "2026-10-18T19:32:50.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "76cbc5b073be02b8"}
+{"ts": "2026-10-18T19:32:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 106ms", "trace_id": "410d8370e41490ff"}
+{"ts": "2026-10-18T19:32:55.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "2709242b71fc12ba"}
+{"ts": "2026-10-18T19:33:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 105ms", "trace_id": "b9be8df98dadc24b"}
+{"ts": "2026-10-18T19:33:00.150Z", "service": "payments", "level": "ERROR", "message": "bank API returned 401 Unauthorized: token expired", "trace_id": "ab338b76c92be641"}

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's PostgreSQL queries slowed down at 05:01:25, which then caused orders to slow down and eventually error as it waited on inventory.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory ran out of a resource (e.g., database connections or memory) at 05:01:25, leading to slow query response and elevated latency.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders began timing out and erroring at 05:02:45 because inventory became unresponsive or slow, and the error rate then propagated to gateway.",
+  "created_by": "supervisor"
+ }
+]

@@ -1,0 +1,24 @@
+id: sc-081
+family: buggy_code_deploy|inventory|downstream_alert
+split: test
+fault: buggy_code_deploy
+target: inventory
+noise: downstream_alert
+difficulty: hard
+intensity: low
+onset_offset_s: 174
+alert_name: HighErrorRate
+alert_service: orders
+held_out_fault: false
+seed: 1135810379
+ground_truth:
+  root_cause_service: inventory
+  root_cause_type: code_change
+  expected_evidence:
+  - deploy:d-2f9
+  - log:Traceback
+  correct_fix:
+    action: rollback
+    target: inventory
+  relevant_runbooks:
+  - runbook:inventory-buggy_code_deploy

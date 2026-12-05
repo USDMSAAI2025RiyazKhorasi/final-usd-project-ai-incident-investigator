@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unreachable or slow, causing payments p95 latency to spike and CPU to rise as retries or backoff logic consumed resources.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "Payments experienced a resource exhaustion (memory or connections) triggered by the bank dependency failure, leading to high latency and elevated CPU.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is slow and erroring because it is blocked waiting on the now-degraded payments service, making it a downstream symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The payments service experienced a latency and CPU spike starting at 03:54:15 without any dependency_up or dependency_latency degradation, suggesting an internal code or configuration issue rather than an external bank dependency failure.",
+  "created_by": "metrics"
+ }
+]

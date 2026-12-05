@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders exhausted its database connection pool, causing its own latency and error rate to spike and subsequently propagating to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' database queries slowed down, which filled the connection pool and led to the observed latency and error rate increases.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could not reach a dependent service (payments, inventory, or notifications), causing it to hold database connections and time out.",
+  "created_by": "supervisor"
+ }
+]

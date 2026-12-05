@@ -1,0 +1,24 @@
+id: sc-004
+family: bad_config_deploy|orders|none
+split: train
+fault: bad_config_deploy
+target: orders
+noise: none
+difficulty: easy
+intensity: high
+onset_offset_s: 144
+alert_name: HighErrorRate
+alert_service: orders
+held_out_fault: false
+seed: 1499872433
+ground_truth:
+  root_cause_service: orders
+  root_cause_type: config_change
+  expected_evidence:
+  - deploy:d-79d
+  - log:timeout after
+  correct_fix:
+    action: rollback
+    target: orders
+  relevant_runbooks:
+  - runbook:orders-bad_config_deploy

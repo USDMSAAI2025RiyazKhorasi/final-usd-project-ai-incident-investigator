@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's database queries became slow starting at 12:19:10, with db_query_p95 spiking to 1.82s and slow query warnings for an UPDATE stock statement appearing at 12:19:20.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders latency spiked at 12:19:30 due to calling the slow inventory service, but this is a downstream symptom rather than the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "inventory",
+  "cause_type": "code_change",
+  "description": "The only recent deploy was a dependency bump on 2026-10-16, but the commit diff shows no functional changes, making this unlikely.",
+  "created_by": "single"
+ }
+]

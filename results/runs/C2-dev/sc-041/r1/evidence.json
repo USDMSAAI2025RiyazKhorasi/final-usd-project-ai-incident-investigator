@@ -1,0 +1,349 @@
+[
+ {
+  "id": "e1",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments latency_p95 departed from normal (up) at 23:01:20 with max 4.66, while payments db_query_p95 and db_pool_in_use have not been returned yet but the latency spike preceded the CPU spike at 23:02:05.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:23:00.213032Z",
+   "data_start": "2026-10-12T23:04:16Z",
+   "data_end": "2026-10-12T23:04:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_alert-b3c2d4ac753d62fb.json",
+   "raw_hash": "b3c2d4ac753d62fbeecad258b796f97fe903c7452113b1f99cffd0b9927706bf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['01', '4.66', '05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 has not been returned in the observed data, but the service graph shows orders calls payments, inventory, and notifications, so orders latency could be a downstream effect of payments rather than an independent root cause.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:23:00.214628Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph only shows the dependency on postgres but does not provide any data about query latency or performance issues in the orders database.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments CPU departed from normal (up) at 23:02:05 with max 0.831, which is after the payments latency_p95 departure at 23:01:20, so the latency increase preceded the CPU spike and cannot be caused by it.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:23:00.229417Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\scan_anomalies-419e894d96765c4c.json",
+   "raw_hash": "419e894d96765c4c0a98b5f822e5e5d5a1259d174b6df2e18074dcd67f8f860a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a direct correlation between a sharp CPU increase to 0.831 in the payments service at 23:02:05 and a prior latency spike in payments at 23:01:20, which aligns with the resource_exhaustion hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments latency_p95 departed from normal at 23:01:20, and payments error_rate shows no sustained departure from normal (max 0.003), suggesting the issue is slowness rather than outright failure, consistent with database_performance.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:23:01.448696Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['23', '01', '20']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments db_pool_in_use shows no sustained departure from normal (max 6.83 vs normal 5.36), which argues against resource exhaustion in the database connection pool and points toward query performance as the bottleneck.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:23:03.813433Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['6.83', '5.36']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments depends on bank (external API), not on a database, so a payments database performance issue is inconsistent with the architecture.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:23:09.965917Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call and dependency relationships and contains no timing, performance, or error data to support or contradict a database performance hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only recent payments release was at 2026-10-10 20:00:00 (d-92c), and the only recent orders release was at 2026-10-10 21:00:00 (d-e36), both well before the 23:01 incident start time.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:23:10.342827Z",
+   "data_start": "2026-10-09T23:04:46Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\list_deploys-172e9a6fbd465d88.json",
+   "raw_hash": "172e9a6fbd465d88ba3457bb330014722712b5e5ac329eb7ecd11eb31ca8f2f9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows routine log and dependency changes across unrelated services and does not contain any information about database performance in the payments service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The payments commit b8d992f144 only modified app/handlers/cart.py with a 9-line addition and 2-line removal, which is too small to cause a database or CPU spike at 23:01.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "b8d992f144"
+   },
+   "called_at": "2026-12-05T08:23:10.885222Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_commit_diff-6b220b32683f2a63.json",
+   "raw_hash": "6b220b32683f2a638b7ace37885a3802a8894aab3f33c959eba3b0e1ef6652e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['23', '01']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The orders commit c1c019994c only modified app/logging.py with a 14-line addition and 3-line removal, which is too small to cause a database or CPU spike at 23:01.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "c1c019994c"
+   },
+   "called_at": "2026-12-05T08:23:11.161672Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_commit_diff-33be0298b1defe9e.json",
+   "raw_hash": "33be0298b1defe9e597423188d26938366b519735bcd19210719adf060a39248",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['23']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres, but the only recent orders release at 2026-10-10 21:00:00 only added request IDs to logs in app/logging.py, which cannot explain a database performance issue at 23:01.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:23:09.965917Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['2026', '10', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The orders release d-e36 at 2026-10-10 21:00:00 is the only recent orders deploy and is well before the 23:01 incident start time.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:23:10.342827Z",
+   "data_start": "2026-10-09T23:04:46Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\list_deploys-172e9a6fbd465d88.json",
+   "raw_hash": "172e9a6fbd465d88ba3457bb330014722712b5e5ac329eb7ecd11eb31ca8f2f9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The list_deploys data shows a code change in orders at 21:00, but the hypothesis is about database_performance, and the deploy data does not provide any information about database query latency or performance.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 23:01:20 payments latency_p95 went up to 4.64 (normal 0.133), and at 23:01:25 orders latency_p95 went up to 4.11 (normal 0.097), which is after payments and consistent with a cascade.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:23:14.648835Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\scan_anomalies-419e894d96765c4c.json",
+   "raw_hash": "419e894d96765c4c0a98b5f822e5e5d5a1259d174b6df2e18074dcd67f8f860a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows payments latency_p95 spiking at 23:01:20 and payments CPU spiking at 23:02:05, with orders and gateway latency and error rate anomalies following shortly after on the call path, consistent with a database performance issue in payments cascading outward.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "At 23:01:25 orders latency_p95 went up to 4.11, but at 23:02:20 orders error_rate went up to 0.252 (normal 0.002), and c16 shows orders db_query_p95 never sustained a departure (max 0.027 vs normal 0.022).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:23:14.648835Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\scan_anomalies-419e894d96765c4c.json",
+   "raw_hash": "419e894d96765c4c0a98b5f822e5e5d5a1259d174b6df2e18074dcd67f8f860a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.027', '0.022']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 normal 0.022 now 0.019 max 0.027 min 0.018 with no sustained departure, so orders did not independently slow due to its own database.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:23:15.403737Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-041\\r1\\raw\\query_metrics-3a70b65ccdbe33f5.json",
+   "raw_hash": "3a70b65ccdbe33f59844544e6df70666888627f68dc757feaaa37886fdcaf758",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service db_query_p95 metric shows elevated latency starting at 23:00:00Z and remaining high through 23:04:45Z, which aligns with the hypothesis that database performance in orders contributed to the error and latency cascade.",
+  "precedes_symptom": null
+ }
+]

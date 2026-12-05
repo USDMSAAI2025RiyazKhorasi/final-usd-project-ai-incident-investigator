@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications lost its redis dependency at 07:50:10, causing a surge in 5xx errors and triggering the alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders is experiencing elevated errors because it calls notifications, which is down, and the same dependency loss may also affect its postgres connection.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose because it calls orders, which is failing due to the notifications/redis outage propagating upstream.",
+  "created_by": "supervisor"
+ }
+]

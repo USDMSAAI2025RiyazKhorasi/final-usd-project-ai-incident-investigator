@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool (20/20 connections in use) due to a code change that likely introduced a connection leak, causing pool timeout errors and high latency.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The recent commit 9431a6beac in orders (app/handlers/cart.py) may have introduced a connection handling bug leading to pool exhaustion.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "The postgres database could be slow or unavailable, but db_query_p95 is normal and inventory (also using postgres) is unaffected.",
+  "created_by": "single"
+ }
+]

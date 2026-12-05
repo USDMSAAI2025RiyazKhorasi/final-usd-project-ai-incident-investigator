@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The credential rotation in d-483 is a verified contradiction to h1 because it provides a concrete alternative mechanism (credential_failure) that could directly cause the bank API to reject requests, so the team must determine whether the errors are due to the new token being invalid or the bank bei"
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e12",
+  "resolved_by_critic": "The single-line config change in commit 5174884d20 confirms the same credential rotation as e10, reinforcing that a credential_failure is a plausible competing root cause that must be ruled out before accepting h1."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e13",
+  "resolved_by_critic": "The 401 Unauthorized errors in e13 directly support the credential_failure hypothesis by showing the bank gateway rejected requests due to an expired token, which aligns with the v7-to-v6 token rotation in e10 and e12."
+ }
+]

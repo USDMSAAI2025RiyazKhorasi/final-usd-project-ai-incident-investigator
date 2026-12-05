@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "e1 directly contradicts h1 by showing the actual error is a credential_failure (401 Unauthorized from expired token), not a dependency_unavailable, so h1 is invalid."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": "e2 directly contradicts h2 by showing no resource exhaustion occurred and the only errors are 401 Unauthorized from the bank gateway, so h2 is invalid."
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e20",
+  "resolved_by_critic": "The diff confirms a config_change (token version downgrade) that directly caused the credential_failure; the root-cause category is credential_failure because the operational effect was an expired token, and the config change is the mechanism, not a separate root cause."
+ }
+]

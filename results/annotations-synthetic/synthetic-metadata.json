@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-05T09:25:51.288057+00:00",
+  "item_count": 150,
+  "label_rule": "Deterministic hash-derived labels; annotator-b differs on selected hashes.",
+  "metrics": {
+    "annotator_a_completed": 150,
+    "annotator_b_completed": 150,
+    "cohen_kappa": 0.652117031398668,
+    "items": 150,
+    "paired": 150,
+    "verifier_comparable_items": 0,
+    "verifier_vs_annotator_a": null,
+    "verifier_vs_annotator_b": null
+  },
+  "not_human_annotation": true,
+  "purpose": "Pipeline validation only; not evidence of human agreement or verifier quality.",
+  "source_items_sha256": "e68a54f1a91903ec608be7c4ef9ff8e006fb3c5ad3ba4620838c0dd0328cc85a",
+  "synthetic": true
+}

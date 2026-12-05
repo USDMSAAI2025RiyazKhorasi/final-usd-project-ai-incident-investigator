@@ -1,0 +1,164 @@
+{"ts": "2026-10-16T11:27:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 39ms", "trace_id": "c77053ec1fcc7ddc"}
+{"ts": "2026-10-16T11:27:00.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "cd201cabfe2422c4"}
+{"ts": "2026-10-16T11:27:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 31ms", "trace_id": "75cdb573da04ffe8"}
+{"ts": "2026-10-16T11:27:05.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "69f70d794d303481"}
+{"ts": "2026-10-16T11:27:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 21ms", "trace_id": "1a2a5758873e34b3"}
+{"ts": "2026-10-16T11:27:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 23ms", "trace_id": "c9b94e751cc48eac"}
+{"ts": "2026-10-16T11:27:15.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "4c5eb8d22fd6b088"}
+{"ts": "2026-10-16T11:27:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 35ms", "trace_id": "0fd49f30618a175b"}
+{"ts": "2026-10-16T11:27:20.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "6cab8edbd9658d3c"}
+{"ts": "2026-10-16T11:27:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 41ms", "trace_id": "fb54ebd56e2ff5d5"}
+{"ts": "2026-10-16T11:27:25.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "0d4df422a4649262"}
+{"ts": "2026-10-16T11:27:30.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 35ms", "trace_id": "c7d80ba90555ee42"}
+{"ts": "2026-10-16T11:27:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 31ms", "trace_id": "df70143e20a3d0c2"}
+{"ts": "2026-10-16T11:27:35.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "2bf2ee42fcfb0a6d"}
+{"ts": "2026-10-16T11:27:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "dfd1052dfc16d5ad"}
+{"ts": "2026-10-16T11:27:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 33ms", "trace_id": "5e4842b12dc17390"}
+{"ts": "2026-10-16T11:27:45.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "d2e73e556bfe53bd"}
+{"ts": "2026-10-16T11:27:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 36ms", "trace_id": "cead4790c507ad23"}
+{"ts": "2026-10-16T11:27:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 18ms", "trace_id": "6286d1a58981cebe"}
+{"ts": "2026-10-16T11:28:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 29ms", "trace_id": "56a416d7c825e9a2"}
+{"ts": "2026-10-16T11:28:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 31ms", "trace_id": "485bce2ff4e0f473"}
+{"ts": "2026-10-16T11:28:05.150Z", "service": "notifications", "level": "WARN", "message": "slow request to /health took 415ms", "trace_id": "cb7081aee416d25a"}
+{"ts": "2026-10-16T11:28:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 21ms", "trace_id": "c8079d2176a0f84d"}
+{"ts": "2026-10-16T11:28:10.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "bbfb8fb8b57d1927"}
+{"ts": "2026-10-16T11:28:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 31ms", "trace_id": "e3bbeb4f1e18352d"}
+{"ts": "2026-10-16T11:28:15.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "a8d717ac7c363480"}
+{"ts": "2026-10-16T11:28:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 21ms", "trace_id": "338b9a95b67aa4dd"}
+{"ts": "2026-10-16T11:28:20.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "a8e482b8e40ae9dd"}
+{"ts": "2026-10-16T11:28:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 20ms", "trace_id": "f1349853599c63d9"}
+{"ts": "2026-10-16T11:28:25.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "6b94a91c4774c6d2"}
+{"ts": "2026-10-16T11:28:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 32ms", "trace_id": "e8c6ab59aa417ca3"}
+{"ts": "2026-10-16T11:28:30.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "62963127fb2744c1"}
+{"ts": "2026-10-16T11:28:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 22ms", "trace_id": "2e26a76367f3f7fb"}
+{"ts": "2026-10-16T11:28:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 18ms", "trace_id": "d917a5b73f19d027"}
+{"ts": "2026-10-16T11:28:40.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e1ec7cc41d63a423"}
+{"ts": "2026-10-16T11:28:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 45ms", "trace_id": "d796d7ef863a18fc"}
+{"ts": "2026-10-16T11:28:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 24ms", "trace_id": "0e05d225099791a7"}
+{"ts": "2026-10-16T11:28:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 33ms", "trace_id": "e27293be8bbd2f6c"}
+{"ts": "2026-10-16T11:29:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 19ms", "trace_id": "c37cda0cd881a633"}
+{"ts": "2026-10-16T11:29:00.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "f797daf79cce4fed"}
+{"ts": "2026-10-16T11:29:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 39ms", "trace_id": "d3b91a2befec54a4"}
+{"ts": "2026-10-16T11:29:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 41ms", "trace_id": "7b3651b594a02b70"}
+{"ts": "2026-10-16T11:29:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 39ms", "trace_id": "6e14583764c670ed"}
+{"ts": "2026-10-16T11:29:15.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "32e9b67fa8caa8c6"}
+{"ts": "2026-10-16T11:29:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 31ms", "trace_id": "724322d8180a3880"}
+{"ts": "2026-10-16T11:29:20.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "ff37bf759bc15385"}
+{"ts": "2026-10-16T11:29:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 24ms", "trace_id": "bf8d30cebd473b40"}
+{"ts": "2026-10-16T11:29:25.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "d73b3973bd5f02aa"}
+{"ts": "2026-10-16T11:29:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 32ms", "trace_id": "0fb066884487f064"}
+{"ts": "2026-10-16T11:29:30.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "4e0d775de3ce9bdc"}
+{"ts": "2026-10-16T11:29:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 34ms", "trace_id": "06287fce15c28143"}
+{"ts": "2026-10-16T11:29:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 32ms", "trace_id": "c36adb012bf51feb"}
+{"ts": "2026-10-16T11:29:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 22ms", "trace_id": "92975e5d0808f14d"}
+{"ts": "2026-10-16T11:29:45.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "3fd348cdc6f06087"}
+{"ts": "2026-10-16T11:29:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 37ms", "trace_id": "052b403bdd727f92"}
+{"ts": "2026-10-16T11:29:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 19ms", "trace_id": "a43519ed9a6c0848"}
+{"ts": "2026-10-16T11:30:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 43ms", "trace_id": "d69f9ff5e9b2249a"}
+{"ts": "2026-10-16T11:30:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 40ms", "trace_id": "31b4093429669ec8"}
+{"ts": "2026-10-16T11:30:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 38ms", "trace_id": "775aba4d103b1895"}
+{"ts": "2026-10-16T11:30:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 20ms", "trace_id": "97c9884f5ba89a9d"}
+{"ts": "2026-10-16T11:30:15.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "7ed7db875996f056"}
+{"ts": "2026-10-16T11:30:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 35ms", "trace_id": "c89ac5e351eabd96"}
+{"ts": "2026-10-16T11:30:20.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "f8ea9af962b32781"}
+{"ts": "2026-10-16T11:30:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 36ms", "trace_id": "937224d48e8df165"}
+{"ts": "2026-10-16T11:30:25.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "11076b5e270a8e67"}
+{"ts": "2026-10-16T11:30:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 25ms", "trace_id": "4a6bd669292a8dac"}
+{"ts": "2026-10-16T11:30:30.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "4a2831d034fa5b04"}
+{"ts": "2026-10-16T11:30:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 32ms", "trace_id": "7281441631e6964d"}
+{"ts": "2026-10-16T11:30:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 30ms", "trace_id": "090ccaf5f00d0c1a"}
+{"ts": "2026-10-16T11:30:40.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "d810f7b3c117d555"}
+{"ts": "2026-10-16T11:30:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 29ms", "trace_id": "c212ede1ae362bbd"}
+{"ts": "2026-10-16T11:30:45.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "da4949245ad1d6af"}
+{"ts": "2026-10-16T11:30:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 37ms", "trace_id": "c124f14cff7be062"}
+{"ts": "2026-10-16T11:30:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 43ms", "trace_id": "4769067e2063aca9"}
+{"ts": "2026-10-16T11:31:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 40ms", "trace_id": "391c56c907a3e558"}
+{"ts": "2026-10-16T11:31:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 23ms", "trace_id": "b80f9452251552a1"}
+{"ts": "2026-10-16T11:31:05.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "a50f24325410d50a"}
+{"ts": "2026-10-16T11:31:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 19ms", "trace_id": "1bf139c4206ec5cc"}
+{"ts": "2026-10-16T11:31:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 22ms", "trace_id": "133ae5df33c0565f"}
+{"ts": "2026-10-16T11:31:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 27ms", "trace_id": "5ae1f0c2d98b635f"}
+{"ts": "2026-10-16T11:31:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 42ms", "trace_id": "0803bd4ab32ef80a"}
+{"ts": "2026-10-16T11:31:25.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "2cfbeb58b2413804"}
+{"ts": "2026-10-16T11:31:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 42ms", "trace_id": "fc66b679af0bd7be"}
+{"ts": "2026-10-16T11:31:30.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "255640418a146915"}
+{"ts": "2026-10-16T11:31:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 38ms", "trace_id": "d3806f1a361abb7d"}
+{"ts": "2026-10-16T11:31:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 39ms", "trace_id": "493deef07bdbc67c"}
+{"ts": "2026-10-16T11:31:40.150Z", "service": "notifications", "level": "WARN", "message": "GC pause 421ms", "trace_id": "fa7682e2b38342a6"}
+{"ts": "2026-10-16T11:31:40.300Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e0c20914f6aa669d"}
+{"ts": "2026-10-16T11:31:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 29ms", "trace_id": "e361225e8fb866a0"}
+{"ts": "2026-10-16T11:31:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 21ms", "trace_id": "b9eb18d6d8a88b84"}
+{"ts": "2026-10-16T11:31:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 34ms", "trace_id": "7c787d8eb84e9ff5"}
+{"ts": "2026-10-16T11:31:55.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "d74c7b5c6e58b449"}
+{"ts": "2026-10-16T11:32:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 35ms", "trace_id": "b46bb48f573995d7"}
+{"ts": "2026-10-16T11:32:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 24ms", "trace_id": "344c3badef048543"}
+{"ts": "2026-10-16T11:32:05.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "b1e1ebbe36c7c8cb"}
+{"ts": "2026-10-16T11:32:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 23ms", "trace_id": "2a38b5c42e92fca4"}
+{"ts": "2026-10-16T11:32:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 44ms", "trace_id": "80a0f97877550349"}
+{"ts": "2026-10-16T11:32:15.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "8aa341c6b4a08970"}
+{"ts": "2026-10-16T11:32:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 19ms", "trace_id": "e2f1283bafe0640e"}
+{"ts": "2026-10-16T11:32:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 22ms", "trace_id": "246824a3be86a949"}
+{"ts": "2026-10-16T11:32:25.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "fdb902c0e6ee2be2"}
+{"ts": "2026-10-16T11:32:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 46ms", "trace_id": "9be7661bb9c42db4"}
+{"ts": "2026-10-16T11:32:30.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "49f9cbf65e550635"}
+{"ts": "2026-10-16T11:32:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 20ms", "trace_id": "285687972f24e6ad"}
+{"ts": "2026-10-16T11:32:35.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "4a4c9a3d6d70603d"}
+{"ts": "2026-10-16T11:32:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 40ms", "trace_id": "09ebdc20506e1153"}
+{"ts": "2026-10-16T11:32:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 36ms", "trace_id": "179225a0d8a911c0"}
+{"ts": "2026-10-16T11:32:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 18ms", "trace_id": "9d6b80348593d5ee"}
+{"ts": "2026-10-16T11:32:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 36ms", "trace_id": "08b4f0ff073a2cb7"}
+{"ts": "2026-10-16T11:33:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 24ms", "trace_id": "4751d6849a8a3c14"}
+{"ts": "2026-10-16T11:33:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 35ms", "trace_id": "c9dabdfbebb181a1"}
+{"ts": "2026-10-16T11:33:05.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "f7599f67142bbfb9"}
+{"ts": "2026-10-16T11:33:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 19ms", "trace_id": "dd949a3c67c4a07d"}
+{"ts": "2026-10-16T11:33:10.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "b5f65be1b2fe9faa"}
+{"ts": "2026-10-16T11:33:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 22ms", "trace_id": "733f89f8febccff1"}
+{"ts": "2026-10-16T11:33:15.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "7dad8a94bbba4c5e"}
+{"ts": "2026-10-16T11:33:20.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 22ms", "trace_id": "d480d41deae9a988"}
+{"ts": "2026-10-16T11:33:25.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 32ms", "trace_id": "9b2798fc5636cef8"}
+{"ts": "2026-10-16T11:33:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 30ms", "trace_id": "3a67a3f68db8767f"}
+{"ts": "2026-10-16T11:33:30.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "3b855408257af49e"}
+{"ts": "2026-10-16T11:33:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 40ms", "trace_id": "6b71cb53bb984a27"}
+{"ts": "2026-10-16T11:33:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 18ms", "trace_id": "f747d768e60caaa2"}
+{"ts": "2026-10-16T11:33:40.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "9bfd80c8d6615afc"}
+{"ts": "2026-10-16T11:33:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 17ms", "trace_id": "dc006c476541c42f"}
+{"ts": "2026-10-16T11:33:45.150Z", "service": "notifications", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "c18d263ae7d910ff"}
+{"ts": "2026-10-16T11:33:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 24ms", "trace_id": "20f5e0806053d74e"}
+{"ts": "2026-10-16T11:33:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 31ms", "trace_id": "c33859927a6c1fa6"}
+{"ts": "2026-10-16T11:34:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 20ms", "trace_id": "71942d2b45447c07"}
+{"ts": "2026-10-16T11:34:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 44ms", "trace_id": "c9079bf516da3b9a"}
+{"ts": "2026-10-16T11:34:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 24ms", "trace_id": "11f7c7c6848000d7"}
+{"ts": "2026-10-16T11:34:10.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "9cff3a96ae2f0b98"}
+{"ts": "2026-10-16T11:34:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 19ms", "trace_id": "12e8f164e5da9e8f"}
+{"ts": "2026-10-16T11:34:15.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "60db9e4972ae0a57"}
+{"ts": "2026-10-16T11:34:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "02f7d38a79acc96f"}
+{"ts": "2026-10-16T11:34:20.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "9210adb7dad6fb6e"}
+{"ts": "2026-10-16T11:34:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 46ms", "trace_id": "6e2007b1ceaffcc3"}
+{"ts": "2026-10-16T11:34:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 27ms", "trace_id": "4345a53ed4ad356a"}
+{"ts": "2026-10-16T11:34:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 41ms", "trace_id": "987a72edee2b7173"}
+{"ts": "2026-10-16T11:34:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 22ms", "trace_id": "d422c4c53785c24a"}
+{"ts": "2026-10-16T11:34:40.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "3ffd84b9410e842e"}
+{"ts": "2026-10-16T11:34:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 17ms", "trace_id": "70da41b7c2687817"}
+{"ts": "2026-10-16T11:34:45.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "38b9ff03d27a6889"}
+{"ts": "2026-10-16T11:34:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 36ms", "trace_id": "cdae63f8f436c8a3"}
+{"ts": "2026-10-16T11:34:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 36ms", "trace_id": "9722a4db3ebc7d91"}
+{"ts": "2026-10-16T11:35:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 24ms", "trace_id": "e19624d635497aba"}
+{"ts": "2026-10-16T11:35:00.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "e5a0577283c2c151"}
+{"ts": "2026-10-16T11:35:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 21ms", "trace_id": "18e79a7129d5666a"}
+{"ts": "2026-10-16T11:35:05.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "f2f0f10a4459a240"}
+{"ts": "2026-10-16T11:35:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 28ms", "trace_id": "d7fb419e253b5d2e"}
+{"ts": "2026-10-16T11:35:10.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "c092ecdc6d17cd76"}
+{"ts": "2026-10-16T11:35:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 30ms", "trace_id": "3ac2c7cf09d5ba89"}
+{"ts": "2026-10-16T11:35:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 34ms", "trace_id": "b6552283e992e976"}
+{"ts": "2026-10-16T11:35:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 22ms", "trace_id": "5854c3a27304ef40"}
+{"ts": "2026-10-16T11:35:25.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "13342bd8636f4879"}
+{"ts": "2026-10-16T11:35:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 16ms", "trace_id": "b64e14d16a3ebd10"}
+{"ts": "2026-10-16T11:35:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 35ms", "trace_id": "a08093c961f082f2"}
+{"ts": "2026-10-16T11:35:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 33ms", "trace_id": "8b4d0c1d05198c9a"}
+{"ts": "2026-10-16T11:35:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 30ms", "trace_id": "fd835976d90cc342"}
+{"ts": "2026-10-16T11:35:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 41ms", "trace_id": "41af95d92f137872"}
+{"ts": "2026-10-16T11:35:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 26ms", "trace_id": "8773da0d4090f477"}
+{"ts": "2026-10-16T11:35:55.150Z", "service": "notifications", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "c4ae7ec991c32c33"}
+{"ts": "2026-10-16T11:36:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 20ms", "trace_id": "552180ecc8d8a029"}
+{"ts": "2026-10-16T11:36:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 37ms", "trace_id": "dc1277c95d614f6f"}
+{"ts": "2026-10-16T11:36:05.150Z", "service": "notifications", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "d67a232bcafb221f"}

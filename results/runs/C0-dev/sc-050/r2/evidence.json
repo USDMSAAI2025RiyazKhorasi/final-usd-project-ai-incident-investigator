@@ -1,0 +1,109 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed notifications dependency_up went down (normal 1.00, now 0.000) at 14:07:30 and error_rate went up (normal 0.002, now 0.451) at 14:07:30.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:26:59.841472Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r2\\raw\\scan_anomalies-1c8c432898fd529d.json",
+   "raw_hash": "1c8c432898fd529dee486f23f6ce2eef523ec1950621ff65927ecdf5992833c7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics confirmed notifications dependency_up departed from normal (down) at 14:07:30 with normal 1.00 and now 0.000.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:27:00.292490Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r2\\raw\\query_metrics-5c40f54a71e091aa.json",
+   "raw_hash": "5c40f54a71e091aa6bad0b5ee018d486e0af0af749df6744acc32fe17565c2af",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs found 13x ERROR first 14:07:30 last 14:08:35: could not connect to redis:6379: Connection refused.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "level": "ALL",
+    "query": "redis"
+   },
+   "called_at": "2026-12-05T07:27:02.374604Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r2\\raw\\search_logs-6e2a24f20f507b53.json",
+   "raw_hash": "6e2a24f20f507b53f5ddd9597553586f27bc7a5911bbcbfbdf1367f76aaaf04f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs repeated the same 13x ERROR pattern for connection refused to redis:6379 from 14:07:30 to 14:08:35.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "connection refused",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-05T07:27:06.314196Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r2\\raw\\search_logs-7cdead374dfd2244.json",
+   "raw_hash": "7cdead374dfd2244497f6d0cd087a2b6c29bef200c75847efc9f5cacd8165962",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

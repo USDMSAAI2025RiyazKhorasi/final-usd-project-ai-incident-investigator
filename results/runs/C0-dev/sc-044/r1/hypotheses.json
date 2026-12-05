@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory's background job compaction ran and consumed CPU above 80%, causing resource exhaustion.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders release d-457 at 19:08 bumped dependencies and could have altered call patterns to inventory and payments.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "Payments depends on bank and its latency_p95 rose at 20:11:05, but dependency_up is normal so this is unlikely.",
+  "created_by": "single"
+ }
+]

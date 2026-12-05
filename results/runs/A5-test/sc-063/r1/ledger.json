@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 Unauthorized errors in the payments logs directly support a credential failure rather than a general dependency unavailability, and the alert threshold of 5xx is met by downstream retries and error propagation even though the original bank response is a 401."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The absence of resource-related exceptions in the logs directly contradicts the resource exhaustion hypothesis, confirming the failure is not due to an internal resource limit."
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The diff showing a token version downgrade from v7 to v6 is consistent with a credential failure where the rotated or downgraded token was invalid or expired, rather than a general API unavailability."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e17",
+  "resolved_by_critic": "The token version downgrade specifically indicates a credential misconfiguration or expiration, which is the exact mechanism of a credential failure, and therefore contradicts the broader dependency_unavailable claim in h1."
+ }
+]

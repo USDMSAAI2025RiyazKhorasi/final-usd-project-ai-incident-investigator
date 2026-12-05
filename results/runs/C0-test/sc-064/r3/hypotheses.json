@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service deployed a commit that rotated bank API credentials to an expired token (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway starting at 16:29:25 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The same deploy changed a configuration value (bank_token_ref), which is a config change that broke the service by pointing to an invalid secret.",
+  "created_by": "single"
+ }
+]

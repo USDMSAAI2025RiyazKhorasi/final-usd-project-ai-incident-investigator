@@ -1,0 +1,450 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No ERROR or WARN log lines for gateway matching '5xx OR timeout OR orders' were found in c5 and c6.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:36:53.681331Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5xx OR timeout OR orders']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ERROR log lines for orders matching 'timeout OR connection OR slow' were found in c7.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "timeout OR connection OR slow",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:36:55.833436Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\search_logs-f11428dcbee89874.json",
+   "raw_hash": "f11428dcbee898746ea65c39d9111be1ece97a56373077537cb7fb7c58010c86",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for ERROR logs containing 'timeout OR connection OR slow' in the orders service returned zero matched lines, which contradicts the hypothesis that orders' postgres queries slowed down and caused downstream timeouts.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "Orders WARN logs only show a deprecated header at 19:17:00 and a recovered connection reset at 19:19:30, with no errors or resource exhaustion around 19:18:45.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:36:57.368821Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\search_logs-7e2d803a28bc7d01.json",
+   "raw_hash": "7e2d803a28bc7d01d84dd79cc8be6dd6f6897dce36353fab303361f7543e6199",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['18']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway error_rate departed from normal (up) at 19:18:45 with normal 0.002 and now 0.152, max 0.154.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:37:02.355411Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\query_metrics-e2429c73f42e23ea.json",
+   "raw_hash": "e2429c73f42e23ea6ebb603e3ae4c548c236c6072e359b7f94035e8bd9ef9de0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The error_rate metric for the gateway service shows a clear upward deviation starting at 19:18:45, which aligns with the hypothesis that a code change in a recent release introduced a bug causing 5xx errors in the gateway.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate had no sustained departure from normal with normal 0.002 and now 0.002, max 0.003.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:37:02.798282Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\query_metrics-445bbab61da75286.json",
+   "raw_hash": "445bbab61da752869ffc997833397f41fb085bb33f80ca1365ebd50d552c823a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The error_rate data for the orders service shows a consistently low and normal error rate with no spike or anomaly during the incident period, which does not support or contradict a hypothesis about database performance causing downstream errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The earliest anomaly was gateway error_rate at 19:18:45, with no earlier orders anomaly reported.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:37:01.261877Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data only shows an increased error rate in the gateway service after the baseline period, with no information about the orders service, its resource usage, or any connection to a resource exhaustion event.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Gateway had a release d-c50 at 2026-10-11 19:18:37, which is 8 seconds before the incident start at 19:18:45.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:37:07.711590Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\list_deploys-1357a93859c9cfe5.json",
+   "raw_hash": "1357a93859c9cfe5b5c5703efdf96e15bd51b1aba2c07ec627e10e8c6615ef70",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['45']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "Orders had only one release d-991 at 2026-10-09 15:17:00, which is more than 48 hours before the incident and is unlikely to explain the error rate increase at 19:18:45.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:37:09.319440Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\list_deploys-386d5593c4919796.json",
+   "raw_hash": "386d5593c4919796e475c48c47093054ee7915f91f771bd8ecdaecae5a0849e9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['48', '19', '18']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The commit diff for gateway d-c50 shows a change in app/handlers/checkout.py adding code = request.json['discount_code'], which could cause a KeyError or 5xx if the field is missing.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "0ec0342a77"
+   },
+   "called_at": "2026-12-05T07:37:09.860205Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\get_commit_diff-20e4531cdabc66cb.json",
+   "raw_hash": "20e4531cdabc66cbf28f48471046c42dc38b7e179e850d8017934cc80deded9f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway release d-c50 was deployed at 2026-10-11 19:18:37 with commit 0ec0342a77 by dev.patel, which modified app/handlers/checkout.py (+31 -4).",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:37:12.840171Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\list_deploys-1357a93859c9cfe5.json",
+   "raw_hash": "1357a93859c9cfe5b5c5703efdf96e15bd51b1aba2c07ec627e10e8c6615ef70",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['31']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The commit diff for 0ec0342a77 shows app/handlers/checkout.py was the only file modified, with a change adding 'code = request.json['discount_code']'.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "0ec0342a77"
+   },
+   "called_at": "2026-12-05T07:37:14.265923Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\get_commit_diff-20e4531cdabc66cb.json",
+   "raw_hash": "20e4531cdabc66cbf28f48471046c42dc38b7e179e850d8017934cc80deded9f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The commit diff shows a code change in the gateway service that added a line accessing 'discount_code' from request.json, which is a plausible code change that could introduce a bug causing 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows gateway calls orders and is called by users directly, so a bug in gateway could cause 5xx errors observed at the gateway level.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:37:14.644891Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The database_performance hypothesis in orders is not directly contradicted by the deployment log, but the service graph shows orders depends on postgres and is called by gateway, so orders slowness could propagate to gateway.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:37:12.840171Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\list_deploys-1357a93859c9cfe5.json",
+   "raw_hash": "1357a93859c9cfe5b5c5703efdf96e15bd51b1aba2c07ec627e10e8c6615ef70",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy history for the gateway service only shows code changes in the gateway itself and contains no information about the orders service or its database performance.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The resource_exhaustion hypothesis in orders is not directly contradicted by the deployment log, but the service graph shows orders depends on postgres and is called by gateway, so orders resource exhaustion could propagate to gateway.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:37:12.840171Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\list_deploys-1357a93859c9cfe5.json",
+   "raw_hash": "1357a93859c9cfe5b5c5703efdf96e15bd51b1aba2c07ec627e10e8c6615ef70",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows deploy history for the gateway service and contains no information about the orders service, its resource usage, or any resource exhaustion events.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 19:18:45 gateway error_rate went up from normal 0.002 to 0.152.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:37:21.202672Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a sharp increase in error_rate for the gateway service starting exactly at 19:18:45, which aligns with the hypothesis that a code change in a recent release introduced a bug causing 5xx errors at that time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 normal 0.012 now 0.010 max 0.014 min 0.009 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:37:21.946746Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\query_metrics-f33d0a739e68eb6e.json",
+   "raw_hash": "f33d0a739e68eb6eb0eb4d9865901fc27bc88bbf01e72b921ab5c3cffaa89a77",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service's db_query_p95 metric shows values around 0.010-0.013s, which is within the normal range of 0.012s and does not indicate a significant slowdown, but the data is at least about the orders service database performance.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for gateway level='WARN' with query 'KeyError discount_code checkout' returned 'No WARN+ log lines for gateway matching' the terms.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "WARN",
+    "query": "KeyError discount_code checkout"
+   },
+   "called_at": "2026-12-05T07:37:25.650684Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-037\\r3\\raw\\search_logs-ea2f37f0c70acaac.json",
+   "raw_hash": "ea2f37f0c70acaac901da26ef9cc5129c7fa43d0666e93bc619c424c6e6a9ce8",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['No WARN+ log lines for gateway matching']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

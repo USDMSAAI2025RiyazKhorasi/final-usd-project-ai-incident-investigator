@@ -1,0 +1,24 @@
+id: sc-010
+family: cascading_failure|payments|unrelated_deploy
+split: train
+fault: cascading_failure
+target: payments
+noise: unrelated_deploy
+difficulty: hard
+intensity: high
+onset_offset_s: 128
+alert_name: HighErrorRate
+alert_service: gateway
+held_out_fault: false
+seed: 333520756
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:http_request_duration_seconds
+  - log:upstream timeout
+  correct_fix:
+    action: restart
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-cascading_failure

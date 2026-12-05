@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service is experiencing a memory leak or memory pressure that began at 21:35:05 UTC, causing its memory to rise from 173 to 502 and its p95 latency to double by 21:37:45.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A code change in a recent release introduced a memory leak or inefficient data structure in the orders service, which started at 21:35:05 UTC.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' database queries to postgres became slow starting at 21:35:05 UTC, causing request backpressure that increased memory and latency in the orders service.",
+  "created_by": "supervisor"
+ }
+]

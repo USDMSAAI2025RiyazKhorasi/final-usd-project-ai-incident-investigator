@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service is experiencing a memory leak or sudden memory growth, likely triggered by a code or data change, causing the HighMemory alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A recent code change in the orders service introduced a memory-intensive path or unbounded data structure that began at 21:35:05.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "A slow query or connection pool exhaustion in the orders postgres dependency caused order processing to back up, increasing in-memory state and latency.",
+  "created_by": "supervisor"
+ }
+]

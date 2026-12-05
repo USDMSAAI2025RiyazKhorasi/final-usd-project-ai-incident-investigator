@@ -1,0 +1,99 @@
+{
+  "investigation_id": "C0-sc-005-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "gateway",
+    "cause_type": "code_change",
+    "description": "code change in gateway",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "gateway",
+      "cause_type": "code_change",
+      "description": "code change in gateway",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "next earliest anomaly",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "next earliest anomaly",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": null,
+    "evidence_margin": 2.0,
+    "combined": 0.780730580216041
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2"
+  ],
+  "open_contradictions": [],
+  "proposed_action": null,
+  "summary": "gateway departed from normal first on the alert's call path; signals point to code change.",
+  "timeline": [
+    {
+      "t": 0.012,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.013,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.022,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 0.06,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 0.073,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 0.076,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 0.115,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 0.115,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    }
+  ],
+  "outcome": null
+}

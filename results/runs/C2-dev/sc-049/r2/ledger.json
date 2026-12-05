@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The rejected search string was too specific and did not match the actual log content; the broader WARN search (c6) successfully identified the real redis connection refused errors, so this does not contradict the dependency_unavailable root cause in notifications."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e9",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e10",
+  "resolved_by_critic": null
+ }
+]

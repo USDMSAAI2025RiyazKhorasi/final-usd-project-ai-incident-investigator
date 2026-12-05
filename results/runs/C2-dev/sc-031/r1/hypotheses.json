@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank API that payments depends on became unreachable or started returning errors, causing the 5xx surge in payments.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "Payments ran out of a resource it owns (e.g., memory or DB connections to its own store) and began returning 5xx errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "database_performance",
+  "description": "Payments' own database queries slowed or failed, leading to 5xx errors and cascading to orders and gateway.",
+  "created_by": "supervisor"
+ }
+]

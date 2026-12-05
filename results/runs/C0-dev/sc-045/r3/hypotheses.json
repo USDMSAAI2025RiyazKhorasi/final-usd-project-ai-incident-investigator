@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments CPU saturated to 0.990 cores with normal request rate, causing worker heartbeat delays and p95 latency spike to 1.97s.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders experienced upstream timeout calling payments after 5000ms, but this is a symptom of the payments latency, not the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "the recent payments release d-8cd (fix: handle empty cart) could have introduced inefficient code, but the diff is only 7 lines and no other metrics support a code bug.",
+  "created_by": "single"
+ }
+]

@@ -1,0 +1,24 @@
+id: sc-036
+family: buggy_code_deploy|gateway|unrelated_deploy
+split: dev
+fault: buggy_code_deploy
+target: gateway
+noise: unrelated_deploy
+difficulty: medium
+intensity: low
+onset_offset_s: 139
+alert_name: HighErrorRate
+alert_service: gateway
+held_out_fault: false
+seed: 1054588152
+ground_truth:
+  root_cause_service: gateway
+  root_cause_type: code_change
+  expected_evidence:
+  - deploy:d-895
+  - log:Traceback
+  correct_fix:
+    action: rollback
+    target: gateway
+  relevant_runbooks:
+  - runbook:gateway-buggy_code_deploy

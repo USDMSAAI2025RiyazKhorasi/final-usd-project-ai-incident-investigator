@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "A config change in the 08:16:54 UTC release reduced bank_timeout_ms from 2000 to 50 ms, causing bank call timeouts and 5xx errors starting at 08:17:00.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency could be seen as unavailable due to the aggressive 50ms timeout, but the root cause is the config change that made it appear so.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders error rate rose at 08:17:10, but this is a downstream symptom of payments failing, not an independent root cause.",
+  "created_by": "single"
+ }
+]

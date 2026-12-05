@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its memory after a code or config change increased per-request memory usage, causing the HighMemory alert and subsequent latency degradation.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A recent code change in orders introduced a memory leak or heavier in-memory data structure that caused memory to rise from 175 to 502 and latency to spike before 11:31:05.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "A configuration change in orders (e.g., increased batch size, larger cache, or connection pool size) caused memory pressure and slower response times.",
+  "created_by": "supervisor"
+ }
+]

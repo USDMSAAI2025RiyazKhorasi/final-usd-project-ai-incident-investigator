@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The payments service began experiencing high latency and CPU starting at 16:27:15 after a release, causing a backlog of 306 queued requests that propagated to orders and gateway.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The orders service release at 14:25 could have introduced a logging or request handling issue that increased latency and error rate.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "High CPU in payments (0.839 vs normal 0.243) could indicate resource exhaustion, though memory remains normal.",
+  "created_by": "single"
+ }
+]

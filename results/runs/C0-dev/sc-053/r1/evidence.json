@@ -1,0 +1,189 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed orders memory went up at 11:28:50 (normal 175, now 502) and orders latency_p95 went up at 11:29:55 (normal 0.088, now 0.247).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:29:19.066659Z",
+   "data_start": "2026-10-16T11:27:00Z",
+   "data_end": "2026-10-16T11:31:35Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-053\\r1\\raw\\scan_anomalies-360bd06835434e5a.json",
+   "raw_hash": "360bd06835434e5af5f8f1b69a58ef1318688f75a8929ac1a5caf660074df220",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for orders memory showed normal 175, now 502, max 502, min 167, departed at 11:28:50.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:29:21.656977Z",
+   "data_start": "2026-10-16T11:27:00Z",
+   "data_end": "2026-10-16T11:31:35Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-053\\r1\\raw\\query_metrics-fe48bd0bc45fd50a.json",
+   "raw_hash": "fe48bd0bc45fd50a1e11ee23e891111c1ada63dfe12b23d194e27c497bbc7e94",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for orders cpu showed normal 0.263, now 0.257, no sustained departure, ruling out CPU as a factor.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:29:22.251006Z",
+   "data_start": "2026-10-16T11:27:00Z",
+   "data_end": "2026-10-16T11:31:35Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-053\\r1\\raw\\query_metrics-7686dd143647b5a4.json",
+   "raw_hash": "7686dd143647b5a46a4e6a2484229b8bee41749862d6d087fd52a77251d3b4b1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for orders db_pool_in_use showed normal 4.58, now 4.23, no sustained departure, ruling out database connection exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:29:24.202280Z",
+   "data_start": "2026-10-16T11:27:00Z",
+   "data_end": "2026-10-16T11:31:35Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-053\\r1\\raw\\query_metrics-f42bf74a283e57d1.json",
+   "raw_hash": "f42bf74a283e57d1f3bc9754274ce84e9abf97982fd36dc86f556420108d4bb7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for orders WARN level found 5x memory pressure warnings first 11:30:20 last 11:31:25 with heap at 409MB and pause 863ms.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:29:26.039493Z",
+   "data_start": "2026-10-16T11:27:00Z",
+   "data_end": "2026-10-16T11:31:35Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-053\\r1\\raw\\search_logs-55f399cbe982be25.json",
+   "raw_hash": "55f399cbe982be2581805a6008e2e939e2d057a67b851f3ec8973961772d5bf2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for gateway memory showed normal 223, now 223, no departure, confirming the issue is isolated to orders.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:29:27.474045Z",
+   "data_start": "2026-10-16T11:27:00Z",
+   "data_end": "2026-10-16T11:31:35Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-053\\r1\\raw\\query_metrics-e799bca22cee2111.json",
+   "raw_hash": "e799bca22cee2111b489846c918318c06c30a07db0fe353781478106a620f256",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for orders dependency_up showed normal 1.00, no departure, ruling out dependency unavailability.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:29:28.948019Z",
+   "data_start": "2026-10-16T11:27:00Z",
+   "data_end": "2026-10-16T11:31:35Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-053\\r1\\raw\\query_metrics-dad1ddf2c3365909.json",
+   "raw_hash": "dad1ddf2c33659098873f79054b06f694a9dd9daa2b67c93cc5d2cf9a9d409b7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's database queries became slow starting at 05:01:25, with db_query_p95 rising from 0.023s to 1.82s and logs showing slow UPDATE stock queries.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be slow due to inventory being unavailable, but this is a downstream effect of the inventory database issue.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway shows latency and error rate increases after orders, but it is only affected by the upstream orders and inventory problems.",
+  "created_by": "single"
+ }
+]

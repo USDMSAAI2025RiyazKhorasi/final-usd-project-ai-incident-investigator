@@ -1,0 +1,253 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications logs show 11 ERROR lines first seen at 07:50:10 last at 07:51:05 with 'redis error: Error 111 connecting to redis:6379. Connection refused.'",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "redis",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-05T08:30:28.755021Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\search_logs-3298b194bc309bba.json",
+   "raw_hash": "3298b194bc309bbae6be7e0819a9064fd9c7bd2d3991285b7593967d7f10d1fe",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw log data shows repeated 'Connection refused' errors to redis:6379 from the notifications service starting at 07:50:10, directly supporting the claim that notifications lost its redis dependency at that time.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders logs show no ALL+ log lines matching 'redis', 'postgres', or 'upstream' around the incident time.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "redis",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:30:29.671948Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\search_logs-df2efd7fd82a0385.json",
+   "raw_hash": "df2efd7fd82a03859b136c81af9a8f1a08bcfa6a0069f1ea7197941800b0fc91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['postgres', 'upstream']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 07:50:10 notifications error_rate went up to 0.702 and dependency_up went down to 0.000, matching the hypothesis that notifications lost its redis dependency at 07:50:10.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:30:32.237809Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows that at 07:50:10 the notifications service's dependency_up dropped to 0.000 and its error_rate surged to 0.702, which directly supports the hypothesis that notifications lost its redis dependency and caused the subsequent errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications latency_p95 remained normal at 0.054 (max 0.064), indicating the service did not slow down but rather failed with errors after the dependency loss.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:30:32.642845Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\query_metrics-48cb048d978d34d7.json",
+   "raw_hash": "48cb048d978d34d70a8ca4331bfc624c05c8bbcf2fc3a4da19bfac1265a57699",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The latency_p95 data for the notifications service shows only normal, stable values around 0.05-0.06 seconds with no spike or degradation around 07:50:10, so it does not support or contradict a dependency unavailability event.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "At 07:50:25 orders error_rate went up to 0.384, but this occurred 15 seconds after notifications dependency_up dropped, and orders calls notifications which is down, so orders errors are a downstream symptom rather than a root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:30:32.237809Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows notifications dependency_up dropped to 0.000 and its error_rate spiked at 07:50:10, followed by orders error_rate rising at 07:50:25, which aligns with the hypothesis that orders is failing due to a down notifications dependency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "At 07:50:40 gateway error_rate went up to 0.209, which is 30 seconds after notifications failed and 15 seconds after orders failed, so gateway errors are a downstream symptom of the notifications/redis outage propagating upstream.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:30:32.237809Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['30']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The notifications release d-fd4 at 2026-10-13 05:49:00 only bumped requirements.txt and did not touch redis client configuration, connection pooling, or error handling around 07:50:00.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:30:26.700414Z",
+   "data_start": "2026-10-15T07:50:40Z",
+   "data_end": "2026-10-15T07:50:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\get_alert-77f57f3d4e8eaea6.json",
+   "raw_hash": "77f57f3d4e8eaea629701305a32f03288f1841456db50afc6d7ed9b9a0af19b3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '05', '49']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The orders release d-714 at 2026-10-13 05:49:00 only added request id to logs and did not touch redis client configuration, connection pooling, or error handling around 07:50:00.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:30:26.701637Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['714', '2026', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The orders service graph shows it depends on postgres and calls notifications, but the orders release d-714 at 2026-10-13 05:49:00 did not modify connection pooling or error handling that would explain a 07:50:00 outage.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:30:26.713004Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['714', '13']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The gateway has no external dependencies and the only recent release in the last 72 hours is for notifications and orders at 05:49:00, so no gateway code change explains a 07:50:00 error rate rise.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:30:27.834113Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['72', '05', '49']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The exact log message 'upstream bank responded 401 Unauthorized; credential rejected' directly indicates a credential failure, which is the more specific root cause than the generic dependency_unavailable category used in h1."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e13",
+  "resolved_by_critic": null
+ }
+]

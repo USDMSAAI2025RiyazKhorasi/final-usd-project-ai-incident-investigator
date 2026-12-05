@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is failing because the bank API it depends on is unreachable or timing out, causing its 5xx rate to spike first at 15:46:20.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose at 15:46:25 because it calls payments and is now receiving errors/timeouts from the failing payments service.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose at 15:46:45 because it calls orders and is now receiving errors/timeouts from the failing orders service.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The payments service had a config change at 15:46:11 reducing bank_timeout_ms from 2000 to 50 ms, which likely caused the bank API to time out and trigger the 15:46:20 5xx spike.",
+  "created_by": "changes"
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced a CPU spike to 0.99 cores starting at 03:54:35, with worker heartbeat delays of 785ms due to CPU starvation, causing p95 latency to rise to 1.97s and downstream orders to time out after 5000ms.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose to 0.108 and it logged upstream timeout calling payments after 5000ms, but this is a downstream symptom of payments CPU exhaustion.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "inventory showed slow postgres responses of 596ms starting at 03:53:50, but this is unrelated noise as it is off the call path to the alerting service and started before the incident.",
+  "created_by": "single"
+ }
+]

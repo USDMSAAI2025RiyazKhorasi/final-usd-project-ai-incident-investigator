@@ -1,0 +1,1 @@
+{"sha":"bd5b8413b6","service":"payments","author":"dev.patel","message":"config: tune outbound timeouts for bank","files":[{"path":"config/settings.yaml","additions":1,"deletions":1,"diff":"-  bank_timeout_ms: 2000\n+  bank_timeout_ms: 50"}]}

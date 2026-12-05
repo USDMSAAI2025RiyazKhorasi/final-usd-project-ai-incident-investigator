@@ -1,0 +1,363 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs show 'backlog growing: 306 requests queued' with first occurrence at 16:28:10 and last at 16:30:15",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:22:10.297078Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\search_logs-8d2ef4661d00e900.json",
+   "raw_hash": "8d2ef4661d00e900bb945fee7d45150eede340d8b9c64e530d914154db10c6d7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a growing request backlog in the payments service starting at 16:28:10, which is consistent with the hypothesis of resource exhaustion causing latency and downstream errors.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 'payments: upstream timeout (5s)' errors starting at 16:27:55 and 'POST /orders/{id} 500 1032ms' errors starting at 16:27:50",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:22:10.754476Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\search_logs-fb864c3fa4e41047.json",
+   "raw_hash": "fb864c3fa4e41047e9e9ffe3586e752c7927fcde35fbc82beb365449d3035265",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service logs show upstream timeout errors to payments starting at 16:27:55, which is consistent with the payments service experiencing a resource exhaustion event that began at 16:27:15 and caused downstream order errors.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders errors are 'payments: upstream timeout (5s)' and 500s on its own endpoints starting at 16:27:50/16:27:55, which correlate with payments slowdown rather than an independent orders dependency failure",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:22:10.754476Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\search_logs-fb864c3fa4e41047.json",
+   "raw_hash": "fb864c3fa4e41047e9e9ffe3586e752c7927fcde35fbc82beb365449d3035265",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service logs show explicit 'payments: upstream timeout (5s)' errors starting at 16:27:55, which directly indicates the orders service could not reach its payments dependency, supporting the hypothesis that the root cause is dependency_unavailable in orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "gateway is not in the call path to the alerting service per the graph, and h3 claims gateway errors are a downstream effect of orders becoming slow, which aligns with orders errors starting at 16:27:50 before gateway would be affected",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:22:10.754476Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\search_logs-fb864c3fa4e41047.json",
+   "raw_hash": "fb864c3fa4e41047e9e9ffe3586e752c7927fcde35fbc82beb365449d3035265",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service logs show errors and upstream payment timeouts starting at 16:27:50, which is the same time the hypothesis states gateway latency and errors increased as a downstream effect of orders becoming slow and erroring.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments latency_p95 departed at 16:27:15 (normal 0.122, now 7.33), then orders latency_p95 at 16:27:30 (normal 0.100, now 6.55), then gateway latency_p95 at 16:27:50 (normal 0.131, now 5.88), then orders error_rate at 16:27:55 (normal 0.002, now 0.251), then payments cpu at 16:28:00 (normal 0.243, now 0.839), then gateway error_rate at 16:28:15 (normal 0.002, now 0.469).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:22:14.858185Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\scan_anomalies-00c3e9fa3608ae0b.json",
+   "raw_hash": "00c3e9fa3608ae0b5b5fb16b0f7aa03e959d3be2268bc0cae6b038c07d8ea783",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a payments CPU spike at 16:28:00 and a payments latency jump at 16:27:15, which directly supports the hypothesis that resource exhaustion in payments caused downstream order and gateway issues.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments cpu departed at 16:28:00 with max 0.839, min 0.149, confirming a resource exhaustion event in payments.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:22:15.472687Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\query_metrics-d678f7bdcc381cbc.json",
+   "raw_hash": "d678f7bdcc381cbc8d8e3f782b8fdb1bd53b9e5885285112a1b02083b380a661",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw CPU data for the payments service shows a clear spike from normal levels around 0.243 to 0.839 at 16:30, which aligns with the hypothesis of resource exhaustion in the payments service.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments latency_p95 departed at 16:27:15 with max 7.34, min 0.109, showing latency rose before CPU.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:22:15.839228Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\query_metrics-9b859acf1be4f752.json",
+   "raw_hash": "9b859acf1be4f7521ce12c0c073d4250160a64403266ce4d979f4b90f09da3bb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The latency_p95 data for payments shows a clear upward anomaly starting at 16:27:15 with a departure_at timestamp matching the hypothesis, and a max of 7.34s, which is consistent with resource exhaustion causing increased latency.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments db_query_p95 showed no sustained departure (normal 0.022, now 0.025, max 0.027), ruling out a slow database query as the cause of the CPU spike.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:22:16.413085Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\query_metrics-0f6b89b3448d73fb.json",
+   "raw_hash": "0f6b89b3448d73fb71c1b6c8d17c660de6ecc2dfc15c7fdccf25073aaf9a92ce",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows stable and normal database query latency in the payments service, which does not support or contradict a resource exhaustion hypothesis and is unrelated to the reported CPU spike and latency jump.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 rose at 16:27:30 after payments latency_p95 at 16:27:15, and orders error_rate rose at 16:27:55 after payments CPU at 16:28:00, so orders is a downstream effect, not the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:22:14.858185Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\scan_anomalies-00c3e9fa3608ae0b.json",
+   "raw_hash": "00c3e9fa3608ae0b5b5fb16b0f7aa03e959d3be2268bc0cae6b038c07d8ea783",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows payments latency rose at 16:27:15 before orders latency and error rate increased at 16:27:30 and 16:27:55, consistent with orders being affected by a degraded payments dependency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "gateway latency_p95 rose at 16:27:50 and error_rate at 16:28:15 after orders became slow and erroring, confirming gateway is a downstream symptom, not an independent root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:22:14.858185Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\scan_anomalies-00c3e9fa3608ae0b.json",
+   "raw_hash": "00c3e9fa3608ae0b5b5fb16b0f7aa03e959d3be2268bc0cae6b038c07d8ea783",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows orders latency and error rate increased before gateway latency and error rate, consistent with gateway slowing down as a downstream effect of orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments calls no other service and depends on bank, so a CPU spike in payments is an isolated event and cannot be caused by new query patterns or connection pool settings in a code change that also affected downstream services.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:22:08.344690Z",
+   "data_start": "2026-10-12T16:29:47Z",
+   "data_end": "2026-10-12T16:29:47Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\get_alert-b4b13d120bc12e3d.json",
+   "raw_hash": "b4b13d120bc12e3dcdbf7ceac0850d8c4dc21bdfadbd3d57e639cd867dab8a55",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The alert only shows a gateway error spike at 16:29:47, which is consistent with downstream impact from payments but does not provide direct evidence of resource exhaustion in the payments service itself.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only payments release d-856 at 2026-10-10 09:25:00 is a minor fix in app/handlers/cart.py with no new query patterns, connection pool settings, or retry logic that could explain a sudden CPU spike at 16:28:00.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:22:08.345714Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['856', '2026', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only orders release d-3b7 at 2026-10-10 14:25:00 is a log feature with no new query patterns, connection pool settings, or retry logic that could explain the latency rise at 16:27:30.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:22:08.363328Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\scan_anomalies-00c3e9fa3608ae0b.json",
+   "raw_hash": "00c3e9fa3608ae0b5b5fb16b0f7aa03e959d3be2268bc0cae6b038c07d8ea783",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['14']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only gateway release in the last 72 hours was not listed, but the service graph shows gateway depends on nothing external and is only called by users directly, so no code change in gateway can explain downstream order and payment behavior.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:22:09.958178Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-040\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['72']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

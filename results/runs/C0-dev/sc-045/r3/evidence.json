@@ -1,0 +1,130 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "03:54:15 payments latency_p95 went up to 1.97 (normal 0.162), then 03:54:35 payments cpu went up to 0.990 (normal 0.295).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:24:13.431441Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r3\\raw\\scan_anomalies-6bc681ebba12fdad.json",
+   "raw_hash": "6bc681ebba12fdadc2468fd29801708a10bb5df860188cdef8c4c7c45ef6a17f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs show 4x WARN 'worker heartbeat delayed 785ms (CPU starved)' from 03:55:20 to 03:56:35.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T07:24:21.800730Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r3\\raw\\search_logs-6c6ff8bc7024fde3.json",
+   "raw_hash": "6c6ff8bc7024fde3470ec97287e72b2a7bdc64660772134fed54adf893a1dbd6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments request_rate is normal at 23.40 (normal 20.63), indicating the CPU spike is not traffic-driven.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "request_rate"
+   },
+   "called_at": "2026-12-05T07:24:25.354095Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r3\\raw\\query_metrics-a69c3d06788eab3a.json",
+   "raw_hash": "a69c3d06788eab3a05153ec761898888c664fb8aef728d006c2ca2dd9c10a216",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments db_query_p95 is normal at 0.015s (normal 0.015), ruling out database performance as the cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:24:24.035539Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r3\\raw\\query_metrics-6c7a3a93abd02cbd.json",
+   "raw_hash": "6c7a3a93abd02cbdaf3c88289ba22a4c22485ed6911c48c4eeb829d6211a7632",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighLatency fired on payments at 03:56:09 UTC for p95 latency above 1s for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:24:12.899452Z",
+   "data_start": "2026-10-14T03:56:09Z",
+   "data_end": "2026-10-14T03:56:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-045\\r3\\raw\\get_alert-19b0d27800c7ecae.json",
+   "raw_hash": "19b0d27800c7ecae1ea82e42fd81b19d93bc266a4551f552121b865e1e00b637",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

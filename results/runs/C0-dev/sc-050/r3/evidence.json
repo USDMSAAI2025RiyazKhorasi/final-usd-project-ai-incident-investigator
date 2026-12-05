@@ -1,0 +1,134 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed notifications error_rate went up at 14:07:30 (normal 0.002, now 0.451) and dependency_up went down at 14:07:30 (normal 1.00, now 0.000).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:27:09.342297Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r3\\raw\\scan_anomalies-1c8c432898fd529d.json",
+   "raw_hash": "1c8c432898fd529dee486f23f6ce2eef523ec1950621ff65927ecdf5992833c7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for notifications dependency_up showed normal 1.00, now 0.000, departed down at 14:07:30.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:27:09.807236Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r3\\raw\\query_metrics-5c40f54a71e091aa.json",
+   "raw_hash": "5c40f54a71e091aa6bad0b5ee018d486e0af0af749df6744acc32fe17565c2af",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for notifications ERROR level showed 13x 'could not connect to redis:6379: Connection refused' first at 14:07:30 last at 14:08:35.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "level": "ERROR"
+   },
+   "called_at": "2026-12-05T07:27:10.559184Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r3\\raw\\search_logs-778e59a8f87601b7.json",
+   "raw_hash": "778e59a8f87601b784fd365d7943f929b41a828e873443677503b110f12456c3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "list_deploys for notifications showed only one release at 2026-10-13 12:06:00 (commit 7a1ae125e6) which is a logging change hours before the incident.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "notifications",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:27:11.003326Z",
+   "data_start": "2026-10-12T14:08:37Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r3\\raw\\list_deploys-4e8ff58060fa118d.json",
+   "raw_hash": "4e8ff58060fa118ddc66c902d49acf97d96953a2031d458baae2445b8b53576c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders error_rate showed it went up at 14:07:45, after notifications at 14:07:30, indicating orders is a downstream symptom, not the root cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:27:13.069616Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-050\\r3\\raw\\query_metrics-4fc4e27c7d6a6061.json",
+   "raw_hash": "4fc4e27c7d6a60619f97b6a4f5cffb96e1bd018941bca24d5cbd246d585955ad",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

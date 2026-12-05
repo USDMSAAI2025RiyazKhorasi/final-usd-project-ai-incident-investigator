@@ -1,0 +1,32 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e5",
+  "resolved_by_critic": "The orders-side 500s and retries are downstream symptoms of the payments failure and do not contradict a payments root cause, but they do not confirm a code_change in payments either."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e9",
+  "resolved_by_critic": "The latency_p95 remained within normal bounds because a credential rotation can cause immediate 5xx rejections without increasing network latency, so the lack of latency degradation is consistent with a dependency_unavailable or credential_failure."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The unchanged dependency_up metric is consistent with a credential_failure or code_change in payments itself rather than an external bank outage, so it does not overturn the code_change hypothesis."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e14",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e15",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e18",
+  "resolved_by_critic": "The absence of log lines at 23:50:55 is expected for a code or config change that immediately returns 5xx without detailed error logging, so it does not overturn the code_change hypothesis."
+ }
+]

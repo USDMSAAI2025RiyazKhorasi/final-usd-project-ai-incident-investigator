@@ -1,0 +1,1 @@
+{"calls": {"gateway": ["orders"], "inventory": [], "notifications": [], "orders": ["payments", "inventory", "notifications"], "payments": []}, "dependencies": {"inventory": "postgres", "notifications": "redis", "orders": "postgres", "payments": "bank"}}

@@ -1,0 +1,367 @@
+{
+  "investigation_id": "C2-sc-052-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "resource_exhaustion",
+    "description": "The orders service is experiencing a memory leak or a sudden memory spike that started at 04:19:45 UTC, causing it to exceed 85% of its limit and increasing its own latency before propagating slowness to gateway.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "The orders service is experiencing a memory leak or a sudden memory spike that started at 04:19:45 UTC, causing it to exceed 85% of its limit and increasing its own latency before propagating slowness to gateway.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "Orders' database queries against postgres became slow starting at 04:19:45 UTC, causing increased memory pressure and latency that then affected gateway.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "A code change in a recent release introduced a memory-intensive or query-inefficient path in orders, triggering the memory and latency anomalies at 04:19:45 UTC.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.82,
+    "self_consistency": 1.0,
+    "evidence_margin": 3.0,
+    "combined": 0.8191769061400623
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e2",
+    "e14",
+    "e15"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-c5a8cff7",
+    "idempotency_key": "d736dadb16d02d10",
+    "action": "restart",
+    "target": "orders",
+    "params": {},
+    "evidence_ids": [
+      "e2",
+      "e14",
+      "e15"
+    ],
+    "preconditions": {
+      "deploy_id": "d-48f",
+      "previous_deploy_id": "d-fc5",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:35:05.307780Z",
+    "expires_at": "2026-12-05T08:50:05.307780Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The metrics show a sharp memory increase in orders at 04:19:45 UTC directly followed by latency growth and subsequent gateway degradation, and the only recent code change was a minor logging diff that cannot explain the anomaly. The evidence fully supports a resource exhaustion event in orders as the root cause.",
+  "timeline": [
+    {
+      "t": 0.006,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.007,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.017,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.367,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 3.677,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 4.014,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 4.567,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.094,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.725,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.114,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e1"
+    },
+    {
+      "t": 7.352,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e2"
+    },
+    {
+      "t": 8.799,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e3"
+    },
+    {
+      "t": 9.203,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 9.514,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 9.793,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 10.435,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 11.837,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 13.904,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 15.438,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e6"
+    },
+    {
+      "t": 15.443,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e7"
+    },
+    {
+      "t": 15.76,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e8"
+    },
+    {
+      "t": 16.069,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 16.481,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 17.242,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 17.548,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 17.911,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 18.393,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 19.578,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 19.582,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 19.834,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e13"
+    },
+    {
+      "t": 20.264,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 20.546,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 21.089,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 23.131,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e14"
+    },
+    {
+      "t": 23.365,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e15"
+    },
+    {
+      "t": 25.364,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 25.762,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 26.182,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 27.708,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e16"
+    },
+    {
+      "t": 27.718,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e17"
+    },
+    {
+      "t": 28.325,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 28.569,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 29.148,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 30.271,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e18"
+    },
+    {
+      "t": 30.575,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e19"
+    },
+    {
+      "t": 30.88,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e20"
+    },
+    {
+      "t": 32.141,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e21"
+    },
+    {
+      "t": 32.733,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

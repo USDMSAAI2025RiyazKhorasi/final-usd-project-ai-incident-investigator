@@ -1,0 +1,27 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 Unauthorized errors and the single recovered connection-reset warning are consistent with a credential failure (expired token) rather than a general dependency unavailability, and the absence of connection failures or 5xx responses to the bank directly contradicts h1."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e6",
+  "resolved_by_critic": "The bank dependency remained up (dependency_up = 1.00), which rules out a general dependency_unavailable and instead points to an authentication problem such as an expired or misconfigured token."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e13",
+  "resolved_by_critic": "Orders only calls payments and its errors are downstream retries of the payments failure, so it cannot be the root cause."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e14",
+  "resolved_by_critic": "Gateway only calls orders and its elevated error rate is a downstream effect of orders retrying payments, so it cannot be the root cause."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": "The log message explicitly cites an expired token, which directly supports a credential_failure in payments and contradicts the dependency_unavailable claim in h1."
+ }
+]

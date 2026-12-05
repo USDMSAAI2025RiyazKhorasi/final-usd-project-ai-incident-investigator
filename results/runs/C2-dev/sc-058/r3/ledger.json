@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e12",
+  "resolved_by_critic": "The absence of slow-query log patterns in ALL+ logs does not rule out a database performance issue, because the metric e4/e13 shows a sharp, sustained spike in inventory db_query_p95 at 22:43:20 that directly precedes the latency cascade, and the rejected e11/e12 log searches may have missed the spe"
+ }
+]

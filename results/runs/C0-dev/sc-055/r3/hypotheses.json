@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool (20/20 in use starting at 01:55:55), causing high latency and downstream gateway errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The recent settings loader refactor (commit a369894282 at 19:53:00) may have introduced a bug that fails to release database connections, leading to pool exhaustion.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Slow database queries could be holding connections open, though db_query_p95 remained normal at 0.019s.",
+  "created_by": "single"
+ }
+]

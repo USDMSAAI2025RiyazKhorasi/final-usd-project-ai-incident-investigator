@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced a request queue backlog of 188 queued requests starting at 06:15:50, causing extreme latency (4.66s) and high CPU (0.824), which cascaded to gateway and orders errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders logged upstream timeout to payments (5s) from 06:16:55, but this is a downstream effect of the payments queue buildup.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "gateway deployed a logging feature at 04:13:00, but this is unlikely to cause the observed latency and error patterns.",
+  "created_by": "single"
+ }
+]

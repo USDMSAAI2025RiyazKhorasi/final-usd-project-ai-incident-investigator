@@ -1,0 +1,572 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments depends on bank and is called by orders, but search_logs for payments returned no log lines for 5xx, timeout, or bank connection between 23:50:00 and 23:52:16 UTC (c6).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:09:34.146183Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5', '23', '50']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for orders with query '5xx OR timeout OR database OR connection' returned no ALL+ log lines in the window 23:50:00 to 23:52:16 UTC (c5).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "query": "5xx OR timeout OR database OR connection",
+    "level": "ALL"
+   },
+   "called_at": "2026-12-05T09:09:34.674118Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\search_logs-a0b7c58dea659e9b.json",
+   "raw_hash": "a0b7c58dea659e9b5bc9b7384f271326d72aa0f9b150a1ddf8d8601ef2bbc471",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['23', '50', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments with query '5xx OR timeout OR bank OR connection' returned no ALL+ log lines in the window 23:50:00 to 23:52:16 UTC (c6).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "5xx OR timeout OR bank OR connection",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T09:09:35.013122Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\search_logs-4917d4e21e399255.json",
+   "raw_hash": "4917d4e21e3992551d1bf47988cfff971c6a704096435b12a329e83bd15d6865",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['23', '50', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for inventory with query '5xx OR timeout OR database OR connection' returned no ALL+ log lines in the window 23:50:00 to 23:52:16 UTC (c7).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "5xx OR timeout OR database OR connection",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T09:09:35.267453Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\search_logs-e1923cf9e40bedcd.json",
+   "raw_hash": "e1923cf9e40bedcd62cdc5721bc9fd1eaa66dc9c7aad95143a079069cbb6bac0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['23', '50', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for orders at WARN level found 4x retrying payments request after 5xx between 23:51:30 and 23:52:10, and 2x ERROR POST /orders/{id} 500 and 2x ERROR POST /orders 500 between 23:51:20 and 23:51:50, but these are orders-side 500s, not payments bank failures, and no payments or inventory errors were found in the same window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T09:09:35.845111Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\search_logs-69caac1e65e8ba6f.json",
+   "raw_hash": "69caac1e65e8ba6fdbf4f973a42b2ab143bb5a2e5428bef57ecc4bcc3e18b9f0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 23:50:55 payments error_rate went up from normal 0.002 to now 0.302, the earliest anomaly in the timeline.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:09:38.326207Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows orders calls payments, and gateway calls orders, so a payments failure would cascade to orders and then gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:09:38.614280Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments error_rate is now 0.302 with max 0.304, but the metric alone does not confirm dependency unavailability since dependency_up remained 1.00.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T09:09:39.112778Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\query_metrics-8896a68659fa4320.json",
+   "raw_hash": "8896a68659fa43209cca5c6d41fa01e9d4e4ba4ee9965c919c601ca18e2f1a83",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['1.00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments latency_p95 normal 0.141 now 0.164 max 0.171 min 0.124 shows no sustained departure from normal, which is inconsistent with a typical dependency_unavailable causing high latency.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T09:09:39.411967Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\query_metrics-23159d8d66bc05dc.json",
+   "raw_hash": "23159d8d66bc05dcf88ae4494dbf7bc436fbcf5e6b5280d77ee8546be685b04d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments dependency_up normal 1.00 now 1.00 max 1.00 min 1.00 shows no sustained departure from normal, directly contradicting the claim that the bank dependency became unavailable.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T09:09:39.656765Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\query_metrics-394b26488536cc4d.json",
+   "raw_hash": "394b26488536cc4d508d86edb8f95b578b8ddc40be134991fed85785f8471984",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments release d-e92 at 2026-10-19 23:50:47 by dev.patel performed 'ops: rotate bank API credentials', which directly supports a dependency_unavailable or credential_failure in payments causing the incident at 23:50:55.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:09:41.922389Z",
+   "data_start": "2026-10-16T23:52:16Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\list_deploys-c6922b7a47c6acd3.json",
+   "raw_hash": "c6922b7a47c6acd304af02a75862c782e3b44560b22b91180e1587e04a2a8ebc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['55']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "payments release d-e92 at 2026-10-19 23:50:47 by dev.patel performed 'ops: rotate bank API credentials', which supports a code_change or config_change in payments causing immediate 5xx errors without upstream dependency failure.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:09:41.922389Z",
+   "data_start": "2026-10-16T23:52:16Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\list_deploys-c6922b7a47c6acd3.json",
+   "raw_hash": "c6922b7a47c6acd304af02a75862c782e3b44560b22b91180e1587e04a2a8ebc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The earliest anomaly at 23:50:55 was payments error_rate rising to 0.302 (normal 0.002), which is before orders error_rate at 23:51:05 and gateway error_rate at 23:51:20, consistent with payments being the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:09:45.691419Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate did not depart from normal until 23:51:05, which is 10 seconds after payments error_rate spiked at 23:50:55, so orders is a downstream symptom rather than the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:09:45.691419Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders error_rate only went up at 23:51:05, not at 23:50:55, and no orders database query metric anomaly is reported before that time, contradicting the claim that orders' own postgres queries became slow first.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:09:45.691419Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "payments error_rate spiked to 0.302 at 23:50:55 with no latency or dependency_up degradation reported in the anomaly scan, matching the description of an immediate 5xx error surge without upstream dependency failure.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:09:45.691419Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments depends on bank and is called by orders, but no log evidence was found in payments at 23:50:55 to support a bank API credential or availability failure.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:09:48.229129Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['23', '50', '55']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments at level ALL with query '23:50:55' returned no log lines, so no error message or stack trace was found to confirm a bank API credential failure at that time.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "ALL",
+    "query": "23:50:55"
+   },
+   "called_at": "2026-12-05T09:09:48.515758Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\search_logs-ef44b32c2706bedb.json",
+   "raw_hash": "ef44b32c2706bedba2612cc66fa4c8bd37637234fb362983e85029e474e34168",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments at level ERROR with query '23:50' returned no log lines, indicating no payment errors were logged in payments at the time of the 0.302 error_rate spike.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "23:50",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T09:09:48.853662Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\search_logs-48fc0c5d4dc80c58.json",
+   "raw_hash": "48fc0c5d4dc80c58359042f038478398975b5048819ae7eab7f892062645f6b5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.302']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows payments depends on bank and is called by orders, so a bank dependency failure in payments would cascade to orders and then gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:09:50.935990Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e21",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Release d-e92 at 2026-10-19 23:50:47 is a payments release by dev.patel with message 'ops: rotate bank API credentials', which directly implicates the bank dependency used by payments.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:09:51.123618Z",
+   "data_start": "2026-10-16T23:52:16Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\list_deploys-6f2f463163342f04.json",
+   "raw_hash": "6f2f463163342f04746df6acee969ccd519d1af0aeb7e0cf68a827820539cdca",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e22",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The same release d-e92 at 2026-10-19 23:50:47 in payments coincides with the error_rate spike to 0.302 at 23:50:55, and because I could not retrieve the diff to confirm if the rotation was a config_change or code_change, the hypothesis that a code or config change caused immediate 5xx errors remains plausible but unverified.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:09:51.123618Z",
+   "data_start": "2026-10-16T23:52:16Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A2-test\\sc-065\\r1\\raw\\list_deploys-6f2f463163342f04.json",
+   "raw_hash": "6f2f463163342f04746df6acee969ccd519d1af0aeb7e0cf68a827820539cdca",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.302', '55']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

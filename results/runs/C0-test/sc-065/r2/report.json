@@ -1,0 +1,209 @@
+{
+  "investigation_id": "C0-sc-065-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "config_change",
+    "description": "The payments service's bank API credentials were rotated to the wrong version (v6 instead of v7) in release d-e92 at 23:50:47, causing 401 Unauthorized errors and a spike in its error rate at 23:50:55.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "The payments service's bank API credentials were rotated to the wrong version (v6 instead of v7) in release d-e92 at 23:50:47, causing 401 Unauthorized errors and a spike in its error rate at 23:50:55.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could be considered the root cause if one misinterprets the alert location, but it is only a symptom of the payments failure.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "dependency_unavailable",
+      "description": "Gateway error rate rose after orders because it calls orders, which in turn calls the failing payments service.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.98,
+    "self_consistency": null,
+    "evidence_margin": 5.0,
+    "combined": 0.8134749670953965
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-99fec5d6",
+    "idempotency_key": "dd5d36a96fd80863",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-cf7"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-e92",
+      "previous_deploy_id": "d-cf7",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:58:36.783659Z",
+    "expires_at": "2026-12-05T09:13:36.783659Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The root cause is a config_change in the payments service: release d-e92 rotated the bank API token to the wrong version (v6 instead of v7), causing 401 Unauthorized errors starting at 23:50:55. This is the earliest anomaly and directly explains the subsequent error rate spikes in orders and gateway, which are merely symptoms of the failing downstream dependency.",
+  "timeline": [
+    {
+      "t": 0.566,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.729,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.918,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.201,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.446,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.657,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.843,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.088,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.347,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.596,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.799,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.032,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 8.386,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 8.685,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 10.373,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 12.218,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 12.218,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 12.218,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 12.218,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 12.218,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 12.218,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    }
+  ],
+  "outcome": null
+}

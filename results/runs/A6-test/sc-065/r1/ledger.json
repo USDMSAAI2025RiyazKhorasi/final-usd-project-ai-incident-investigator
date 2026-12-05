@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The dependency_up metric remained at 1.00 because the bank endpoint was still reachable; the failure was an authentication rejection (401), not a network unavailability, so the metric does not contradict a credential failure."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The log message 'upstream bank responded 401 Unauthorized; credential rejected' directly confirms a credential failure, which is consistent with the config_change root cause in h4 and contradicts the dependency_unavailable claim in h1."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The deploy at 23:50:47 is the exact config_change event that introduced the misconfigured credential, so it supports h4 rather than undermining it."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e5",
+  "resolved_by_critic": "The commit diff showing the token reference rolled back to v6 is the direct mechanism of the config_change in h4, confirming the misconfiguration."
+ }
+]

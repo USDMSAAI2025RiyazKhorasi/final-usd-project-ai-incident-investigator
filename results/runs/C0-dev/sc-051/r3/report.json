@@ -1,0 +1,289 @@
+{
+  "investigation_id": "C0-sc-051-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "resource_exhaustion",
+    "description": "orders memory climbed from 173 MB to 502 MB at 21:35:05 with no corresponding deploy, dependency failure, or other metric anomaly, consistent with a memory leak or heap growth inside the service.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "orders memory climbed from 173 MB to 502 MB at 21:35:05 with no corresponding deploy, dependency failure, or other metric anomaly, consistent with a memory leak or heap growth inside the service.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The only recent deploy (16:33:00) added request id to logs, but this is well before the spike and unlikely to cause a memory jump from 173 to 502 MB.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "db_query_p95 and db_pool_in_use remained normal, so slow queries are not the cause of the memory increase.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 12.0,
+    "combined": 0.8505080416264786
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e11",
+    "e12"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-cb54dc0e",
+    "idempotency_key": "df73a514d9bc7b82",
+    "action": "restart",
+    "target": "orders",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e11",
+      "e12"
+    ],
+    "preconditions": {
+      "deploy_id": "d-b18",
+      "previous_deploy_id": "d-8c5",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:28:10.401627Z",
+    "expires_at": "2026-12-05T07:43:10.401627Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The HighMemory alert on orders is caused by an isolated memory increase from 173 MB to 502 MB at 21:35:05. No recent code or config changes correlate with the timing, all dependencies and other metrics remain normal, and the runbook points to a memory leak. This is a resource exhaustion issue within the orders service itself.",
+  "timeline": [
+    {
+      "t": 0.634,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.81,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 3.14,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.55,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 5.232,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 5.683,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.041,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.32,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.939,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.36,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.706,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.067,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.384,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.63,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.169,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 16.094,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 17.788,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 18.189,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 18.761,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 19.509,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e10"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e11"
+    },
+    {
+      "t": 22.524,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e12"
+    }
+  ],
+  "outcome": null
+}

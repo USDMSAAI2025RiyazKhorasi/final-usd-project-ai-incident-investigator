@@ -1,0 +1,153 @@
+{"ts": "2026-10-18T05:00:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 30ms", "trace_id": "7b960d9440c4b170"}
+{"ts": "2026-10-18T05:00:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 46ms", "trace_id": "aecbd6e3c101a9b7"}
+{"ts": "2026-10-18T05:00:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 28ms", "trace_id": "1369fcf8d3c9c622"}
+{"ts": "2026-10-18T05:00:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 47ms", "trace_id": "73b5a4dd3d2614b2"}
+{"ts": "2026-10-18T05:00:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 45ms", "trace_id": "317eb7b7feb77cf9"}
+{"ts": "2026-10-18T05:00:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 25ms", "trace_id": "fd309becc8edec24"}
+{"ts": "2026-10-18T05:00:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 31ms", "trace_id": "672ae51893598642"}
+{"ts": "2026-10-18T05:00:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 43ms", "trace_id": "4de5311eaf126182"}
+{"ts": "2026-10-18T05:00:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 36ms", "trace_id": "34743d9c125529b0"}
+{"ts": "2026-10-18T05:00:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 34ms", "trace_id": "e8e566d66454278a"}
+{"ts": "2026-10-18T05:00:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 23ms", "trace_id": "f12d8152412a954d"}
+{"ts": "2026-10-18T05:00:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 36ms", "trace_id": "bea53babb7f3e72d"}
+{"ts": "2026-10-18T05:01:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 26ms", "trace_id": "c200322abfdc809c"}
+{"ts": "2026-10-18T05:01:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 41ms", "trace_id": "d58d71c6dfd57302"}
+{"ts": "2026-10-18T05:01:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 28ms", "trace_id": "5d706bf048f3608e"}
+{"ts": "2026-10-18T05:01:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 30ms", "trace_id": "c496c2ddbd757a3e"}
+{"ts": "2026-10-18T05:01:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 29ms", "trace_id": "68f17e554853807f"}
+{"ts": "2026-10-18T05:01:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 51ms", "trace_id": "9d2ee85610141db0"}
+{"ts": "2026-10-18T05:01:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 87ms", "trace_id": "ff2466c2f2e92aeb"}
+{"ts": "2026-10-18T05:01:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 247ms", "trace_id": "b2671302f424440d"}
+{"ts": "2026-10-18T05:01:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 274ms", "trace_id": "d352e98799cb1e27"}
+{"ts": "2026-10-18T05:01:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 346ms", "trace_id": "e2cfdcb7c8c53d8a"}
+{"ts": "2026-10-18T05:01:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 294ms", "trace_id": "111b2970a3d9b927"}
+{"ts": "2026-10-18T05:01:50.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (543 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "14c3505fbf9b9449"}
+{"ts": "2026-10-18T05:01:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 587ms", "trace_id": "d2bf2ec8d09f2ce3"}
+{"ts": "2026-10-18T05:02:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 663ms", "trace_id": "083d44f21950d390"}
+{"ts": "2026-10-18T05:02:00.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (743 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "6d9e9af58cbd41de"}
+{"ts": "2026-10-18T05:02:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 772ms", "trace_id": "bfda996fa1e9e4fa"}
+{"ts": "2026-10-18T05:02:05.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (843 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "3e6b547689691487"}
+{"ts": "2026-10-18T05:02:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 453ms", "trace_id": "3113d5a92670b386"}
+{"ts": "2026-10-18T05:02:10.150Z", "service": "inventory", "level": "WARN", "message": "deprecated header X-Client-Id seen", "trace_id": "c659eee328d69a8e"}
+{"ts": "2026-10-18T05:02:10.300Z", "service": "inventory", "level": "WARN", "message": "slow query detected (943 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "bdf58ffd65ed0a6f"}
+{"ts": "2026-10-18T05:02:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 689ms", "trace_id": "c3fba4305597759a"}
+{"ts": "2026-10-18T05:02:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 702ms", "trace_id": "034987b8a89bd8fa"}
+{"ts": "2026-10-18T05:02:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 859ms", "trace_id": "375bcb38a0a36b7b"}
+{"ts": "2026-10-18T05:02:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1390ms", "trace_id": "57154aaf2a405654"}
+{"ts": "2026-10-18T05:02:30.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1343 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "44d1747ab1d161cb"}
+{"ts": "2026-10-18T05:02:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 769ms", "trace_id": "2ea57ed2149c1322"}
+{"ts": "2026-10-18T05:02:35.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1443 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "11a1506a15de1552"}
+{"ts": "2026-10-18T05:02:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1108ms", "trace_id": "5c359639c33170d2"}
+{"ts": "2026-10-18T05:02:40.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1543 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "45531db328b2e9c8"}
+{"ts": "2026-10-18T05:02:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 873ms", "trace_id": "577868b0f0d4b728"}
+{"ts": "2026-10-18T05:02:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1295ms", "trace_id": "3a8ff091ba4276c4"}
+{"ts": "2026-10-18T05:02:50.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1743 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "6a473ccf56291800"}
+{"ts": "2026-10-18T05:02:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1214ms", "trace_id": "557145f05096d6e4"}
+{"ts": "2026-10-18T05:02:55.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "7ff9d588f18e78a2"}
+{"ts": "2026-10-18T05:03:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1594ms", "trace_id": "616559180909fb40"}
+{"ts": "2026-10-18T05:03:00.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "ff01bb9d37741637"}
+{"ts": "2026-10-18T05:03:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 778ms", "trace_id": "7c6209813fe93454"}
+{"ts": "2026-10-18T05:03:05.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "b46ebdf373093128"}
+{"ts": "2026-10-18T05:03:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1611ms", "trace_id": "80a5196f3fba63f5"}
+{"ts": "2026-10-18T05:03:10.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "4401f89c0e3f80f7"}
+{"ts": "2026-10-18T05:03:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1750ms", "trace_id": "677e97eab00d258e"}
+{"ts": "2026-10-18T05:03:15.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "d83ac084710bb2ad"}
+{"ts": "2026-10-18T05:03:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1008ms", "trace_id": "86f3c5c3d7f3ad10"}
+{"ts": "2026-10-18T05:03:20.150Z", "service": "inventory", "level": "WARN", "message": "slow request to /health took 807ms", "trace_id": "6cd81990b07150e1"}
+{"ts": "2026-10-18T05:03:20.300Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "dcc8f5f51b4ba33b"}
+{"ts": "2026-10-18T05:03:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 953ms", "trace_id": "cd0ca3c86d6246c5"}
+{"ts": "2026-10-18T05:03:25.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "997838622175c88f"}
+{"ts": "2026-10-18T05:03:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1748ms", "trace_id": "435ec76b0830a1ec"}
+{"ts": "2026-10-18T05:03:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1554ms", "trace_id": "dabc2e1abb9fd500"}
+{"ts": "2026-10-18T05:03:35.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "35c13b3694aaa872"}
+{"ts": "2026-10-18T05:03:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1718ms", "trace_id": "085f7f2072ce7fc3"}
+{"ts": "2026-10-18T05:03:40.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "8b42a4b93389a220"}
+{"ts": "2026-10-18T05:03:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1653ms", "trace_id": "d70696cf3d6883e5"}
+{"ts": "2026-10-18T05:03:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1669ms", "trace_id": "f835acc17c5bdd70"}
+{"ts": "2026-10-18T05:03:50.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "15ebf330ce30fa4b"}
+{"ts": "2026-10-18T05:03:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1687ms", "trace_id": "654337155d49e017"}
+{"ts": "2026-10-18T05:04:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1819ms", "trace_id": "4e2c36325b972b37"}
+{"ts": "2026-10-18T05:04:00.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "402a787624a9d698"}
+{"ts": "2026-10-18T05:04:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1400ms", "trace_id": "b2eb4f5c7dc15f48"}
+{"ts": "2026-10-18T05:04:05.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "d6b7de4e15d00d9c"}
+{"ts": "2026-10-18T05:04:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 833ms", "trace_id": "7fa6dde307517e45"}
+{"ts": "2026-10-18T05:04:10.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "8029d3808b563ff2"}
+{"ts": "2026-10-18T05:04:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1081ms", "trace_id": "7f37ac118f028903"}
+{"ts": "2026-10-18T05:04:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1753ms", "trace_id": "dc712ff686233788"}
+{"ts": "2026-10-18T05:04:20.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "1837a4c1a153357a"}
+{"ts": "2026-10-18T05:04:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1624ms", "trace_id": "9b046b31013dad31"}
+{"ts": "2026-10-18T05:04:25.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "4c39e5a7d78102de"}
+{"ts": "2026-10-18T05:04:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1489ms", "trace_id": "a3e28672b7b24cd0"}
+{"ts": "2026-10-18T05:04:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1357ms", "trace_id": "d551959700f44265"}
+{"ts": "2026-10-18T05:04:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 822ms", "trace_id": "7c61415910409296"}
+{"ts": "2026-10-18T05:04:40.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "9cf4dbe96e29fc88"}
+{"ts": "2026-10-18T05:04:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 775ms", "trace_id": "4342bcf8be01c63a"}
+{"ts": "2026-10-18T05:04:45.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "58cb853aeb480245"}
+{"ts": "2026-10-18T05:04:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1679ms", "trace_id": "b24a772a5080b323"}
+{"ts": "2026-10-18T05:04:50.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "422fac2cb666542d"}
+{"ts": "2026-10-18T05:04:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1552ms", "trace_id": "6c67cb7e3da5b3cc"}
+{"ts": "2026-10-18T05:05:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1103ms", "trace_id": "01bff591ab9e1576"}
+{"ts": "2026-10-18T05:05:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1227ms", "trace_id": "ee902272030954f8"}
+{"ts": "2026-10-18T05:05:05.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "b5ac1216620afd8e"}
+{"ts": "2026-10-18T05:05:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1436ms", "trace_id": "ad393ebe73491bdd"}
+{"ts": "2026-10-18T05:05:10.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "3ad885e6280af112"}
+{"ts": "2026-10-18T05:05:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1433ms", "trace_id": "a71e5d729eadfb77"}
+{"ts": "2026-10-18T05:05:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 890ms", "trace_id": "0ac9a538f7971f87"}
+{"ts": "2026-10-18T05:05:20.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "46f5f50e86c1237b"}
+{"ts": "2026-10-18T05:05:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 997ms", "trace_id": "99aee27ed7f39fc3"}
+{"ts": "2026-10-18T05:05:25.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "14d14c986257df52"}
+{"ts": "2026-10-18T05:05:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1129ms", "trace_id": "00344c005238d816"}
+{"ts": "2026-10-18T05:05:30.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "628f26bef8362c7a"}
+{"ts": "2026-10-18T05:05:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 792ms", "trace_id": "3ef42b3ca4df284b"}
+{"ts": "2026-10-18T05:05:35.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "2304eb1896693cf2"}
+{"ts": "2026-10-18T05:05:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1485ms", "trace_id": "b0487da063ddb88d"}
+{"ts": "2026-10-18T05:05:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1758ms", "trace_id": "92559b2c2bac29c7"}
+{"ts": "2026-10-18T05:05:45.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "3e726efe18c166be"}
+{"ts": "2026-10-18T05:05:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1600ms", "trace_id": "c2bb411daa86126d"}
+{"ts": "2026-10-18T05:05:50.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "c8665301301967e3"}
+{"ts": "2026-10-18T05:05:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 910ms", "trace_id": "c7a8fbef3393bf59"}
+{"ts": "2026-10-18T05:05:55.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "055f88023642dff3"}
+{"ts": "2026-10-18T05:06:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1437ms", "trace_id": "a9f5c614bd7a5967"}
+{"ts": "2026-10-18T05:06:00.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "99700fb21f45e8a1"}
+{"ts": "2026-10-18T05:06:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 754ms", "trace_id": "9368814850c4d6ab"}
+{"ts": "2026-10-18T05:06:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1485ms", "trace_id": "6899171bd6d96666"}
+{"ts": "2026-10-18T05:06:10.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "ff9d6cd7dd505bb2"}
+{"ts": "2026-10-18T05:06:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 965ms", "trace_id": "08e07d939a61d51b"}
+{"ts": "2026-10-18T05:06:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1109ms", "trace_id": "edcb54fe06aaf1d4"}
+{"ts": "2026-10-18T05:06:20.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "23a424ef7e9c186c"}
+{"ts": "2026-10-18T05:06:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1795ms", "trace_id": "9fe768764af5185a"}
+{"ts": "2026-10-18T05:06:25.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "f729bb9420246f23"}
+{"ts": "2026-10-18T05:06:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1095ms", "trace_id": "4ddd490c3deb8e24"}
+{"ts": "2026-10-18T05:06:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1680ms", "trace_id": "13dd60b415ee3265"}
+{"ts": "2026-10-18T05:06:35.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "19a68cd2b19ce9bb"}
+{"ts": "2026-10-18T05:06:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1505ms", "trace_id": "ce15cd6469080084"}
+{"ts": "2026-10-18T05:06:40.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "4282215a4ad23e58"}
+{"ts": "2026-10-18T05:06:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1626ms", "trace_id": "cd821df70b74c1f3"}
+{"ts": "2026-10-18T05:06:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 964ms", "trace_id": "90afa61a6d4f1bf9"}
+{"ts": "2026-10-18T05:06:50.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "6b9c79d8e19b94f7"}
+{"ts": "2026-10-18T05:06:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 852ms", "trace_id": "9730afc03b4310b3"}
+{"ts": "2026-10-18T05:07:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 914ms", "trace_id": "d269bb3c3f2e02b2"}
+{"ts": "2026-10-18T05:07:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 804ms", "trace_id": "51844598fa637d96"}
+{"ts": "2026-10-18T05:07:05.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "873386e4b98c2894"}
+{"ts": "2026-10-18T05:07:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1355ms", "trace_id": "5d4c8d8e9d499509"}
+{"ts": "2026-10-18T05:07:10.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "d3ba90a90d00992e"}
+{"ts": "2026-10-18T05:07:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1066ms", "trace_id": "bc254791dbb6dc90"}
+{"ts": "2026-10-18T05:07:15.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "07b3f05c0b1aae67"}
+{"ts": "2026-10-18T05:07:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1126ms", "trace_id": "2ae2522f0698c56e"}
+{"ts": "2026-10-18T05:07:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1647ms", "trace_id": "780e363678952947"}
+{"ts": "2026-10-18T05:07:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1657ms", "trace_id": "965519a821da0639"}
+{"ts": "2026-10-18T05:07:30.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "d14ae13b9b38641a"}
+{"ts": "2026-10-18T05:07:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1221ms", "trace_id": "4495c627e6698b33"}
+{"ts": "2026-10-18T05:07:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1653ms", "trace_id": "f582563069b4a820"}
+{"ts": "2026-10-18T05:07:40.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "55793254d409f41b"}
+{"ts": "2026-10-18T05:07:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1784ms", "trace_id": "766d03cddbbb5164"}
+{"ts": "2026-10-18T05:07:45.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "2414c2d4352c06e9"}
+{"ts": "2026-10-18T05:07:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1440ms", "trace_id": "59054cf458a1c870"}
+{"ts": "2026-10-18T05:07:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 1866ms", "trace_id": "414807804e16f4ac"}
+{"ts": "2026-10-18T05:07:55.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "7cc62ce430f69f76"}
+{"ts": "2026-10-18T05:08:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1594ms", "trace_id": "fbdf0586db45e205"}
+{"ts": "2026-10-18T05:08:00.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "414100290d7c0f46"}
+{"ts": "2026-10-18T05:08:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 1581ms", "trace_id": "aae2a80565a4f4cf"}
+{"ts": "2026-10-18T05:08:05.150Z", "service": "inventory", "level": "WARN", "message": "slow query detected (1823 ms): UPDATE stock SET reserved = reserved + $1", "trace_id": "96d45d5b2bdf158d"}
+{"ts": "2026-10-18T05:08:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 828ms", "trace_id": "9926506788c46bed"}
+{"ts": "2026-10-18T05:08:10.150Z", "service": "inventory", "level": "WARN", "message": "GC pause 617ms", "trace_id": "d0c5fb741168790a"}

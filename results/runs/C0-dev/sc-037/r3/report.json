@@ -1,0 +1,176 @@
+{
+  "investigation_id": "C0-sc-037-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "gateway",
+    "cause_type": "code_change",
+    "description": "The gateway release d-c50 (commit 0ec0342a77) added discount code handling in checkout.py which passes a string to pricing.py line 41, causing a TypeError and 5xx errors starting at 19:18:45.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "gateway",
+      "cause_type": "code_change",
+      "description": "The gateway release d-c50 (commit 0ec0342a77) added discount code handling in checkout.py which passes a string to pricing.py line 41, causing a TypeError and 5xx errors starting at 19:18:45.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could be slow or unavailable causing gateway errors, but orders metrics show no anomaly and no sustained departure from normal.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.8441742794250475
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-a774e565",
+    "idempotency_key": "132981de26518020",
+    "action": "rollback",
+    "target": "gateway",
+    "params": {
+      "to_deploy": "d-ce0"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3"
+    ],
+    "preconditions": {
+      "deploy_id": "d-c50",
+      "previous_deploy_id": "d-ce0",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:18:18.259753Z",
+    "expires_at": "2026-12-05T07:33:18.259753Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The gateway error spike at 19:18:45 is caused by a code change in release d-c50 (commit 0ec0342a77) that added discount code handling, leading to a TypeError in app/pricing.py line 41. Orders and other services show no anomalies, ruling out downstream dependency issues.",
+  "timeline": [
+    {
+      "t": 0.623,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 0.905,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.197,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.514,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.95,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.309,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.692,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.213,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.535,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.994,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 6.881,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.748,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.737,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.051,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 10.051,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 10.051,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 10.051,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    }
+  ],
+  "outcome": null
+}

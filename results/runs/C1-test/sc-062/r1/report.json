@@ -1,0 +1,197 @@
+{
+  "investigation_id": "C1-sc-062-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The payments service failed because a recent release rotated the bank API credentials to an invalid token version (vault://bank/token/v6), causing upstream 401 Unauthorized errors.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The payments service failed because a recent release rotated the bank API credentials to an invalid token version (vault://bank/token/v6), causing upstream 401 Unauthorized errors.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "A configuration change in the same release broke the service by pointing the bank token reference to the wrong vault path.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could be failing because it calls payments which is now returning errors, but this is a symptom rather than the root cause.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": 1.0,
+    "evidence_margin": 4.0,
+    "combined": 0.803142073628225
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-88eae812",
+    "idempotency_key": "b69611e0c6403d0c",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-e09"
+    },
+    "evidence_ids": [
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-1ef",
+      "previous_deploy_id": "d-e09",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T09:05:58.083440Z",
+    "expires_at": "2026-12-05T09:20:58.083440Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The payments service began erroring at 02:26:45 with 401 Unauthorized responses from the upstream bank API. The only change in the preceding 72 hours was a release at 02:26:38 that rotated bank API credentials to vault://bank/token/v6, which is an invalid token version. This is a credential_failure in the payments service. Orders and gateway errors are downstream symptoms.",
+  "timeline": [
+    {
+      "t": 0.606,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.821,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.063,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.418,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.76,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.981,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.326,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.533,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.745,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.148,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.504,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 3.859,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.305,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.059,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 6.271,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 6.529,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 6.725,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 6.91,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 7.127,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    }
+  ],
+  "outcome": null
+}

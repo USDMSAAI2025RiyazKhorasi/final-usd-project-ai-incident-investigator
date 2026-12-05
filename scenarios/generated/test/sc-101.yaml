@@ -1,0 +1,24 @@
+id: sc-101
+family: dependency_down|notifications|background_errors
+split: test
+fault: dependency_down
+target: notifications
+noise: background_errors
+difficulty: medium
+intensity: medium
+onset_offset_s: 176
+alert_name: HighErrorRate
+alert_service: notifications
+held_out_fault: false
+seed: 1706372815
+ground_truth:
+  root_cause_service: notifications
+  root_cause_type: dependency_unavailable
+  expected_evidence:
+  - log:Connection refused
+  - metric:dependency_up
+  correct_fix:
+    action: restart
+    target: redis
+  relevant_runbooks:
+  - runbook:notifications-dependency_down

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool (db_pool_in_use reached max 20.00), causing p95 latency to spike and downstream gateway errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The recent settings loader refactor (commit a369894282) may have introduced a connection leak or improper connection handling that led to pool exhaustion.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Although db_query_p95 is normal, a transient database slowdown could have contributed to connection hold times.",
+  "created_by": "single"
+ }
+]

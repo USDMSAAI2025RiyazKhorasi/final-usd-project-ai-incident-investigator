@@ -1,0 +1,197 @@
+{
+  "investigation_id": "C0-sc-031-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "config_change",
+    "description": "The payments service was deployed with a config change that reduced bank_timeout_ms from 2000 to 50 ms, causing all bank calls to time out and produce 5xx errors.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "The payments service was deployed with a config change that reduced bank_timeout_ms from 2000 to 50 ms, causing all bank calls to time out and produce 5xx errors.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could be considered affected because it calls payments, but the root issue is the config change in payments, not orders being down.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "dependency_unavailable",
+      "description": "Gateway error rate rose because it calls orders which calls payments, but this is a downstream symptom of the payments config change.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.99,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.8621946361603493
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-12dade75",
+    "idempotency_key": "3201edc8ced2fb4e",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-6c5"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-3b0",
+      "previous_deploy_id": "d-6c5",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:03:52.136766Z",
+    "expires_at": "2026-12-05T07:18:52.136766Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The root cause is a config_change in the payments service: a release at 01:14:05 reduced bank_timeout_ms from 2000 to 50 ms, causing all bank calls to time out and generate 5xx errors starting at 01:14:15. This is confirmed by the commit diff and error logs showing 'timeout after 50ms calling bank'. The subsequent error rate spikes in gateway and orders are downstream symptoms because they call payments.",
+  "timeline": [
+    {
+      "t": 1.528,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 1.762,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.134,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.747,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.032,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.402,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.729,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.177,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.638,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.982,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.327,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.953,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.353,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 6.88,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 7.627,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 10.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 10.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 10.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 10.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    }
+  ],
+  "outcome": null
+}

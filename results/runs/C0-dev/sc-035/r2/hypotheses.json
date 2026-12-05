@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The recent gateway release d-461 (commit 42ef3403d1) added unchecked access to request.json['discount_code'] in checkout.py, causing a TypeError in pricing.py and 500 errors that spiked the gateway error_rate to 0.139 at 05:21:10 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "A configuration change in the same release could have caused the checkout handler to misbehave, though the commit diff only shows code changes.",
+  "created_by": "single"
+ }
+]

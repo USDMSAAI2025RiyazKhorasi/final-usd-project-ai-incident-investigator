@@ -1,0 +1,132 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory latency_p95 and db_query_p95 went up at 12:19:10, before orders latency_p95 at 12:19:30 and gateway at 12:19:50.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:33:27.326687Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-060\\r1\\raw\\scan_anomalies-411be37c4c82105d.json",
+   "raw_hash": "411be37c4c82105da8f53f062a78596e563b7bb381f659f0195199801c94e7da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory db_query_p95 is 1.82s (normal 0.019) with departure at 12:19:10.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:33:29.288854Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-060\\r1\\raw\\query_metrics-f9045b1bff189527.json",
+   "raw_hash": "f9045b1bff189527b86a506f46bf3445fd8760567a85ae2e2f8c556f892d749d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory db_pool_in_use is 6.78 (normal 4.76) with no sustained departure, ruling out connection pool exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:33:29.768647Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-060\\r1\\raw\\query_metrics-c006127e9090dd82.json",
+   "raw_hash": "c006127e9090dd8214c6f0032a1d76575beefcdc48c232ddb67d12e95312baf5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory logs show slow query warnings starting at 12:19:20 for UPDATE stock taking 297ms.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:33:30.316390Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-060\\r1\\raw\\search_logs-fbceb2ff46e1210f.json",
+   "raw_hash": "fbceb2ff46e1210f3df94dc53ae46c07d0745ee1a9a119d40519ed4309f3ff48",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders calls inventory, so orders latency is a downstream symptom of inventory's database slowdown, not a root cause.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:33:27.036829Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-060\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

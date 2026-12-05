@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "inventory's database query p95 latency spiked to 1.82s at 12:19:10 due to a slow UPDATE stock query, causing orders and gateway latency to rise.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could be seen as having a dependency issue if the slow inventory database were interpreted as unavailable, but the root is inventory's query slowness.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "inventory",
+  "cause_type": "code_change",
+  "description": "the inventory release d-686 at 09:17:00 bumped dependencies and could have introduced the slow query, but there is no direct evidence linking the commit to the query.",
+  "created_by": "single"
+ }
+]

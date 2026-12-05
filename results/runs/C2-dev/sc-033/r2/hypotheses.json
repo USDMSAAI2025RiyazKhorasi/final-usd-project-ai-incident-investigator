@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unreachable or unresponsive, causing payments to return 5xx errors and triggering the alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls payments, which is failing, and this is a downstream symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate rose as a downstream effect of orders failing due to the payments dependency issue.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The d-a60 release on 2026-10-10 at 15:46:11 reduced bank_timeout_ms from 2000 to 50, causing payments to time out and return 5xx errors to orders, which then triggered downstream errors in gateway and orders.",
+  "created_by": "changes"
+ }
+]

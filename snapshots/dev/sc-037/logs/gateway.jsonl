@@ -1,0 +1,147 @@
+{"ts": "2026-10-11T19:17:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 141ms", "trace_id": "129875aba39739bc"}
+{"ts": "2026-10-11T19:17:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 69ms", "trace_id": "def99fe951071038"}
+{"ts": "2026-10-11T19:17:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 110ms", "trace_id": "ba90246587065087"}
+{"ts": "2026-10-11T19:17:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 72ms", "trace_id": "e3d4ed8c71c49ea5"}
+{"ts": "2026-10-11T19:17:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 149ms", "trace_id": "b2d6ee1b8d7336cb"}
+{"ts": "2026-10-11T19:17:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 53ms", "trace_id": "cc23fa0e2256e399"}
+{"ts": "2026-10-11T19:17:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 117ms", "trace_id": "327b580e28bca136"}
+{"ts": "2026-10-11T19:17:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 82ms", "trace_id": "5ee87c3d9314679a"}
+{"ts": "2026-10-11T19:17:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 95ms", "trace_id": "f78cf2de653c91e3"}
+{"ts": "2026-10-11T19:17:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 138ms", "trace_id": "a95fab3080e75bfc"}
+{"ts": "2026-10-11T19:17:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 147ms", "trace_id": "4ede1a6028859062"}
+{"ts": "2026-10-11T19:17:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 96ms", "trace_id": "b018e890d0f3d5a4"}
+{"ts": "2026-10-11T19:18:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 131ms", "trace_id": "db3a1563dc3e9a3c"}
+{"ts": "2026-10-11T19:18:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 85ms", "trace_id": "2e2e5473c17b33e7"}
+{"ts": "2026-10-11T19:18:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 102ms", "trace_id": "c1e9dc0504b3a247"}
+{"ts": "2026-10-11T19:18:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 70ms", "trace_id": "0a46192474ceb36d"}
+{"ts": "2026-10-11T19:18:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 124ms", "trace_id": "52ffb2c11eb855e7"}
+{"ts": "2026-10-11T19:18:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 80ms", "trace_id": "fa160a12c48c42e9"}
+{"ts": "2026-10-11T19:18:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 125ms", "trace_id": "145c1f65ab2f35ea"}
+{"ts": "2026-10-11T19:18:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 107ms", "trace_id": "623df37733bd365e"}
+{"ts": "2026-10-11T19:18:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 120ms", "trace_id": "8a69404f3ae9a18b"}
+{"ts": "2026-10-11T19:18:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 92ms", "trace_id": "83f2d72f97edeb94"}
+{"ts": "2026-10-11T19:18:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 110ms", "trace_id": "e912c8724d0698dd"}
+{"ts": "2026-10-11T19:18:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 104ms", "trace_id": "a9fedbc1fce69479"}
+{"ts": "2026-10-11T19:19:00.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 89ms", "trace_id": "0e252faa1a61a16e"}
+{"ts": "2026-10-11T19:19:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 58ms", "trace_id": "87f16a05b2ec4ec8"}
+{"ts": "2026-10-11T19:19:05.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "1b49cd1b5b33a41a"}
+{"ts": "2026-10-11T19:19:10.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 112ms", "trace_id": "0346ad2c61f5f143"}
+{"ts": "2026-10-11T19:19:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "1bf2968924d818bc"}
+{"ts": "2026-10-11T19:19:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 68ms", "trace_id": "0e0403db949fb100"}
+{"ts": "2026-10-11T19:19:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "a09eec2324dd5864"}
+{"ts": "2026-10-11T19:19:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 99ms", "trace_id": "c454c04a8a3f2158"}
+{"ts": "2026-10-11T19:19:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 62ms", "trace_id": "3e64cfeb8cbc4cfb"}
+{"ts": "2026-10-11T19:19:25.150Z", "service": "gateway", "level": "WARN", "message": "slow request to /health took 503ms", "trace_id": "6b12484370c4352b"}
+{"ts": "2026-10-11T19:19:25.300Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "021c3fdc17a0bb4d"}
+{"ts": "2026-10-11T19:19:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 88ms", "trace_id": "7521ea1c838112ff"}
+{"ts": "2026-10-11T19:19:30.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "e943ffb9d66aae1a"}
+{"ts": "2026-10-11T19:19:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 89ms", "trace_id": "01496630cdba34da"}
+{"ts": "2026-10-11T19:19:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 135ms", "trace_id": "7173644c30cb7b55"}
+{"ts": "2026-10-11T19:19:40.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "5c8cc3bca99d6c6c"}
+{"ts": "2026-10-11T19:19:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 78ms", "trace_id": "25b86c01b4e10374"}
+{"ts": "2026-10-11T19:19:45.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "30a1f9b277f5adc9"}
+{"ts": "2026-10-11T19:19:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 116ms", "trace_id": "3fbdba6c4f2ae4a7"}
+{"ts": "2026-10-11T19:19:50.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "eff058c276414d95"}
+{"ts": "2026-10-11T19:19:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 79ms", "trace_id": "8f35843a87b125f9"}
+{"ts": "2026-10-11T19:19:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "809ba527cce9f610"}
+{"ts": "2026-10-11T19:20:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 96ms", "trace_id": "ab9fd336c6bd4201"}
+{"ts": "2026-10-11T19:20:00.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "cd330f951ee1122e"}
+{"ts": "2026-10-11T19:20:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 82ms", "trace_id": "3f3280bf392a873c"}
+{"ts": "2026-10-11T19:20:05.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "ee23cb4b06291d87"}
+{"ts": "2026-10-11T19:20:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 95ms", "trace_id": "80d8afa03011e0de"}
+{"ts": "2026-10-11T19:20:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "7dcfc4dcadbf680e"}
+{"ts": "2026-10-11T19:20:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 95ms", "trace_id": "923a0914fb2a24d1"}
+{"ts": "2026-10-11T19:20:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "52d977d658ca6e85"}
+{"ts": "2026-10-11T19:20:20.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 92ms", "trace_id": "b2f91f1dd88910a1"}
+{"ts": "2026-10-11T19:20:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 68ms", "trace_id": "8bf26a8d73527dc9"}
+{"ts": "2026-10-11T19:20:25.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "42b738fc1c80b879"}
+{"ts": "2026-10-11T19:20:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 113ms", "trace_id": "bc9d889e2ee1c577"}
+{"ts": "2026-10-11T19:20:30.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "d0f9d612a8f26910"}
+{"ts": "2026-10-11T19:20:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 112ms", "trace_id": "6c83f7495ea84149"}
+{"ts": "2026-10-11T19:20:35.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "f0df99d5dc949cec"}
+{"ts": "2026-10-11T19:20:40.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 75ms", "trace_id": "6493304980526001"}
+{"ts": "2026-10-11T19:20:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 84ms", "trace_id": "1e2347d1de35191e"}
+{"ts": "2026-10-11T19:20:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 103ms", "trace_id": "112fc2ddebf5e631"}
+{"ts": "2026-10-11T19:20:50.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "bcd5a8305a0ee7d6"}
+{"ts": "2026-10-11T19:20:55.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 127ms", "trace_id": "ac1d87753cb847dd"}
+{"ts": "2026-10-11T19:20:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "6bec4bb48f9620b9"}
+{"ts": "2026-10-11T19:21:00.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 108ms", "trace_id": "2acf183b23702fef"}
+{"ts": "2026-10-11T19:21:00.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "0b9a82dcb76bf4f7"}
+{"ts": "2026-10-11T19:21:05.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 57ms", "trace_id": "0f77451ea4eb0bd7"}
+{"ts": "2026-10-11T19:21:05.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "d9ece529693dc968"}
+{"ts": "2026-10-11T19:21:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 90ms", "trace_id": "1c39995529a1da07"}
+{"ts": "2026-10-11T19:21:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "113b18ecf67fdab4"}
+{"ts": "2026-10-11T19:21:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 63ms", "trace_id": "786b38abf0dbcc51"}
+{"ts": "2026-10-11T19:21:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "80d4513ada665a3e"}
+{"ts": "2026-10-11T19:21:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 110ms", "trace_id": "7fad03660542f4ad"}
+{"ts": "2026-10-11T19:21:20.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "79dc22d0b2d6bea0"}
+{"ts": "2026-10-11T19:21:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 64ms", "trace_id": "3cdded3d6c725c56"}
+{"ts": "2026-10-11T19:21:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 65ms", "trace_id": "1a9bb324ecb7e7ef"}
+{"ts": "2026-10-11T19:21:30.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "f294bc7b06def043"}
+{"ts": "2026-10-11T19:21:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 154ms", "trace_id": "93cecd836354db76"}
+{"ts": "2026-10-11T19:21:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 92ms", "trace_id": "3a39de479b356ab8"}
+{"ts": "2026-10-11T19:21:40.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "63cffb3743cccdbf"}
+{"ts": "2026-10-11T19:21:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 104ms", "trace_id": "473db895ef2a5f98"}
+{"ts": "2026-10-11T19:21:45.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "eaa9a37cda900906"}
+{"ts": "2026-10-11T19:21:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 128ms", "trace_id": "06ac950b79f4fd9f"}
+{"ts": "2026-10-11T19:21:50.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "0f21685cbd02bcce"}
+{"ts": "2026-10-11T19:21:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 65ms", "trace_id": "470d818792b7bec8"}
+{"ts": "2026-10-11T19:22:00.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 117ms", "trace_id": "d5d28da7c2e1854e"}
+{"ts": "2026-10-11T19:22:00.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "a386ebd98f7c88cf"}
+{"ts": "2026-10-11T19:22:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 120ms", "trace_id": "244ed87be098d9e4"}
+{"ts": "2026-10-11T19:22:05.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "59ac04149ee5b0d6"}
+{"ts": "2026-10-11T19:22:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 70ms", "trace_id": "7c5857d54e680488"}
+{"ts": "2026-10-11T19:22:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "7121f54c02ae0009"}
+{"ts": "2026-10-11T19:22:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 73ms", "trace_id": "4b7943dac3f5b33b"}
+{"ts": "2026-10-11T19:22:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "19bcf6b8f2b3dd15"}
+{"ts": "2026-10-11T19:22:20.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 56ms", "trace_id": "e2e051a452bb3ff0"}
+{"ts": "2026-10-11T19:22:20.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "900cad34268df524"}
+{"ts": "2026-10-11T19:22:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 108ms", "trace_id": "907b479f96c8440f"}
+{"ts": "2026-10-11T19:22:25.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "46b6b192d54a6ae0"}
+{"ts": "2026-10-11T19:22:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 143ms", "trace_id": "b01ea323960820db"}
+{"ts": "2026-10-11T19:22:30.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "bf82f1a81c4bf72b"}
+{"ts": "2026-10-11T19:22:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 112ms", "trace_id": "0e7414614cf58509"}
+{"ts": "2026-10-11T19:22:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 79ms", "trace_id": "b5099e2f433faf89"}
+{"ts": "2026-10-11T19:22:40.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "c549001823da1e69"}
+{"ts": "2026-10-11T19:22:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 119ms", "trace_id": "2fcf567097d6102b"}
+{"ts": "2026-10-11T19:22:45.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "accaddb3bfcd1f0d"}
+{"ts": "2026-10-11T19:22:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 54ms", "trace_id": "e5347d44e94408cb"}
+{"ts": "2026-10-11T19:22:50.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "5cbd7f2669a076a5"}
+{"ts": "2026-10-11T19:22:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 74ms", "trace_id": "bad87df30bddbb3c"}
+{"ts": "2026-10-11T19:22:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "d280d35d86b51b10"}
+{"ts": "2026-10-11T19:23:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 70ms", "trace_id": "9f1c05b8174756b4"}
+{"ts": "2026-10-11T19:23:00.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "b3203f04d0762306"}
+{"ts": "2026-10-11T19:23:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 130ms", "trace_id": "214225d351981644"}
+{"ts": "2026-10-11T19:23:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 119ms", "trace_id": "81f863709537d9eb"}
+{"ts": "2026-10-11T19:23:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "1933a119b2525573"}
+{"ts": "2026-10-11T19:23:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 106ms", "trace_id": "470f847bba7c079a"}
+{"ts": "2026-10-11T19:23:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "34abd818604adf63"}
+{"ts": "2026-10-11T19:23:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 110ms", "trace_id": "aca01db20406f297"}
+{"ts": "2026-10-11T19:23:20.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "8f1a623126e33f0f"}
+{"ts": "2026-10-11T19:23:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 79ms", "trace_id": "367368468c02cf65"}
+{"ts": "2026-10-11T19:23:25.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "08bb205a0f0082d0"}
+{"ts": "2026-10-11T19:23:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 92ms", "trace_id": "8791650f4c687463"}
+{"ts": "2026-10-11T19:23:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 54ms", "trace_id": "b9bd59b43b6ff5e0"}
+{"ts": "2026-10-11T19:23:35.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "000acad621b27345"}
+{"ts": "2026-10-11T19:23:40.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 81ms", "trace_id": "1d44597d9bf19865"}
+{"ts": "2026-10-11T19:23:40.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "9ee80f215a95deb9"}
+{"ts": "2026-10-11T19:23:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 69ms", "trace_id": "260d94536261e6cf"}
+{"ts": "2026-10-11T19:23:45.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "7feda29d82cb3c96"}
+{"ts": "2026-10-11T19:23:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 60ms", "trace_id": "d9aadcc7f48a8297"}
+{"ts": "2026-10-11T19:23:50.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "4b9d2fefb18dbcdf"}
+{"ts": "2026-10-11T19:23:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 71ms", "trace_id": "09de813f5cbf8e06"}
+{"ts": "2026-10-11T19:23:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "9e118e437317afcb"}
+{"ts": "2026-10-11T19:24:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 50ms", "trace_id": "412df547a54e2611"}
+{"ts": "2026-10-11T19:24:00.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "cf0dce47c96adec8"}
+{"ts": "2026-10-11T19:24:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 133ms", "trace_id": "5fa7c0af0477d069"}
+{"ts": "2026-10-11T19:24:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 129ms", "trace_id": "9a4947ebcf7c0ff2"}
+{"ts": "2026-10-11T19:24:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "095ca74eedbf28d2"}
+{"ts": "2026-10-11T19:24:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 90ms", "trace_id": "e2daab704e9bcdf1"}
+{"ts": "2026-10-11T19:24:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "5cd93fd87eeeb71a"}
+{"ts": "2026-10-11T19:24:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 129ms", "trace_id": "8b6fbf7ab24b2c32"}
+{"ts": "2026-10-11T19:24:20.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "a38430eb1b472dc4"}
+{"ts": "2026-10-11T19:24:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 64ms", "trace_id": "89f34458fc0efd41"}
+{"ts": "2026-10-11T19:24:25.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "3899bb3b5537d5f2"}
+{"ts": "2026-10-11T19:24:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 89ms", "trace_id": "f97c02c7b74f0de8"}
+{"ts": "2026-10-11T19:24:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 79ms", "trace_id": "f3b7fa5b0b5f0299"}
+{"ts": "2026-10-11T19:24:35.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "8e5744192a6cc3aa"}

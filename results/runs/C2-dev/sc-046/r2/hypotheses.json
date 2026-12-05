@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's postgres queries slowed down around 10:43:30, causing its error rate to spike and triggering downstream latency and error increases in orders, payments, and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders began failing or timing out because inventory became unavailable or slow, which in turn caused payments to experience high latency and CPU as orders retried or queued work.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "Payments' own CPU surged to 0.934 around 10:44:00, possibly due to a retry storm or backpressure from orders, making it the observed high-latency service even if it is not the root cause.",
+  "created_by": "supervisor"
+ }
+]

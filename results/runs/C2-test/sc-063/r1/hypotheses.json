@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank API that payments depends on became unreachable or started rejecting requests, causing a spike in 5xx errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls payments, which is failing with high latency or timeouts from the bank.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway is seeing errors because it calls orders, which in turn is failing due to downstream payment issues.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The bank API credentials were rotated in the payments release d-483 (2026-10-19 09:05:58), switching the token reference from v7 to v6, which likely caused the bank API to reject requests and triggered the incident.",
+  "created_by": "changes"
+ }
+]

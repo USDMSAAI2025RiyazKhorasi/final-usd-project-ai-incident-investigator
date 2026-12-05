@@ -1,0 +1,228 @@
+{
+  "investigation_id": "C0-sc-046-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "code_change",
+    "description": "The 'fix: handle empty cart' code change deployed to inventory at 03:41 caused transient read ECONNRESET errors starting at 10:43:30, which cascaded to orders and payments.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "code_change",
+      "description": "The 'fix: handle empty cart' code change deployed to inventory at 03:41 caused transient read ECONNRESET errors starting at 10:43:30, which cascaded to orders and payments.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "inventory",
+      "cause_type": "database_performance",
+      "description": "The empty cart fix may have introduced a slow or failing database query, though db_query_p95 remains normal.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.75,
+    "self_consistency": null,
+    "evidence_margin": 3.0,
+    "combined": 0.7789711701914267
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e5",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-4b26e4b9",
+    "idempotency_key": "324849afd6ef7414",
+    "action": "rollback",
+    "target": "inventory",
+    "params": {
+      "to_deploy": "d-1ea"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-3ad",
+      "previous_deploy_id": "d-1ea",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:25:06.362650Z",
+    "expires_at": "2026-12-05T07:40:06.362650Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The inventory service began showing elevated error rates at 10:43:30 with transient read ECONNRESET errors, immediately after a 'fix: handle empty cart' code change deployed at 03:41. This caused orders to error and payments latency to spike, making inventory the root cause and the payments alert a downstream symptom.",
+  "timeline": [
+    {
+      "t": 0.379,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.651,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.104,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 1.915,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.322,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.617,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.939,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.245,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.646,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.073,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.466,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 6.807,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.508,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.645,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.658,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 10.584,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 12.194,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 12.91,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 13.713,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 16.844,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 16.844,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 16.844,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 16.844,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 16.844,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    }
+  ],
+  "outcome": null
+}

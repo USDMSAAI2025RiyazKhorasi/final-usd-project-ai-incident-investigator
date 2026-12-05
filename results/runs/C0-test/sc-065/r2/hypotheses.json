@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The payments service's bank API credentials were rotated to the wrong version (v6 instead of v7) in release d-e92 at 23:50:47, causing 401 Unauthorized errors and a spike in its error rate at 23:50:55.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be considered the root cause if one misinterprets the alert location, but it is only a symptom of the payments failure.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate rose after orders because it calls orders, which in turn calls the failing payments service.",
+  "created_by": "single"
+ }
+]

@@ -1,0 +1,222 @@
+{
+  "investigation_id": "C0-sc-032-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "config_change",
+    "description": "A config change reduced the bank outbound timeout from 2000ms to 50ms, causing bank call timeouts and 500 errors.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "A config change reduced the bank outbound timeout from 2000ms to 50ms, causing bank call timeouts and 500 errors.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The commit that changed the timeout could be considered a code change, but the diff shows only a config file edit, so config_change is more accurate.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 11.0,
+    "combined": 0.8581835650295405
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e11"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-e5834797",
+    "idempotency_key": "5feb57d7dbb150d4",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-f54"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e11"
+    ],
+    "preconditions": {
+      "deploy_id": "d-3d3",
+      "previous_deploy_id": "d-f54",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:07:00.795466Z",
+    "expires_at": "2026-12-05T07:22:00.795466Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The root cause is a config change in the payments service that reduced the bank outbound timeout from 2000ms to 50ms in a release at 08:16:54 UTC. This caused bank call timeouts and 500 errors starting at 08:17:00, which then propagated to orders and gateway as symptoms. The bank dependency remains up (dependency_up 1.0), and latency is normal, confirming the issue is the overly aggressive timeout configuration.",
+  "timeline": [
+    {
+      "t": 1.078,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 1.391,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.78,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.445,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.83,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.17,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.496,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.003,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.312,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.659,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.09,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e10"
+    },
+    {
+      "t": 6.931,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e11"
+    }
+  ],
+  "outcome": null
+}

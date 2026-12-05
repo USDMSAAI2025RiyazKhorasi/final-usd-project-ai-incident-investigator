@@ -1,0 +1,389 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders logs show 4x WARN retrying payments request after 5xx between 23:51:30 and 23:52:10, but payments logs show no 5xx or timeout warnings in the same window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "5xx",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T09:13:21.356918Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\search_logs-6e6e440155208f26.json",
+   "raw_hash": "6e6e440155208f267d0e96c7a9b6cf110ea0cb6ba1cd50d6ad866e8875fc68ba",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service logs show repeated retries of payments requests after 5xx errors, which is consistent with the payments service being unavailable and causing cascading errors to orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "orders logs show 4x WARN retrying payments request after 5xx between 23:51:30 and 23:52:10, consistent with orders experiencing high 5xx due to downstream call failures.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "5xx",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T09:13:21.356918Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\search_logs-6e6e440155208f26.json",
+   "raw_hash": "6e6e440155208f267d0e96c7a9b6cf110ea0cb6ba1cd50d6ad866e8875fc68ba",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show orders retrying payments requests after 5xx errors, which directly indicates that a downstream dependency (payments) is failing and causing the orders service to experience high 5xx errors.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders logs attribute the 5xx retries to payments request failures rather than internal resource exhaustion, and no internal order resource errors were found.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "5xx",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T09:13:21.356918Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\search_logs-6e6e440155208f26.json",
+   "raw_hash": "6e6e440155208f267d0e96c7a9b6cf110ea0cb6ba1cd50d6ad866e8875fc68ba",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The logs only show that the orders service is retrying its own calls to the payments service after receiving 5xx errors, which does not indicate whether orders is experiencing resource exhaustion or is merely a downstream symptom of another service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments error_rate departed from normal (up) at 23:50:55 with value 0.302, but payments dependency_up remained 1.00 with no sustained departure from normal, so the bank dependency was not unavailable.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T09:13:25.818981Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\query_metrics-8896a68659fa4320.json",
+   "raw_hash": "8896a68659fa43209cca5c6d41fa01e9d4e4ba4ee9965c919c601ca18e2f1a83",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['1.00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The earliest anomaly was payments error_rate at 23:50:55, which is before orders and gateway, but the dependency_up metric for payments did not depart from normal, making a dependency_unavailable root cause unlikely.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:13:25.352711Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows a sequential error rate spike starting in payments, then orders, then gateway, which is consistent with a payments dependency failure cascading through the call path.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate departed from normal (up) at 23:51:05, which is after payments error_rate at 23:50:55, so orders is not the first to fail and its errors likely follow rather than cause the payments issue.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:13:25.352711Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows error rates increasing in orders, payments, and gateway in sequence, which is consistent with orders experiencing high 5xx errors due to downstream dependency failures in payments, inventory, or notifications.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "orders error_rate departed from normal (up) at 23:51:05 with value 0.264, and gateway error_rate followed at 23:51:20, consistent with a cascade from orders to gateway.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:13:25.352711Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data only shows a correlated error rate increase across multiple services but provides no information about resource exhaustion in the orders service specifically.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The payments release d-e92 at 2026-10-19 23:50:47 rotated bank API credentials from vault://bank/token/v7 to vault://bank/token/v6, which could cause the bank dependency to reject credentials and trigger a dependency_unavailable or credential_failure in payments.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "2eb80a6d90"
+   },
+   "called_at": "2026-12-05T09:13:30.884282Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\get_commit_diff-c27263a10e41bb6e.json",
+   "raw_hash": "c27263a10e41bb6e192d342ff21160331bac3e8043b682ba2fe55ec7a1ff5b8a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['2026', '10', '19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The orders release d-c06 at 2026-10-17 19:48:00 only added request id to logs in app/logging.py with no changes to downstream calls, so it does not explain high 5xx errors from payments, inventory, or notifications.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "bdf7dce860"
+   },
+   "called_at": "2026-12-05T09:13:32.253927Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\get_commit_diff-d525e7489bde394c.json",
+   "raw_hash": "d525e7489bde394ca724c94b77c3ef0a3d2439c949bde4c6c06bec9eb6c87d6a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['2026', '10', '17']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The orders release d-c06 at 2026-10-17 19:48:00 is a minor logging change with no resource-exhausting code, contradicting the resource_exhaustion hypothesis for orders.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": null,
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:13:30.453812Z",
+   "data_start": "2026-10-16T23:52:16Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\list_deploys-6f2f463163342f04.json",
+   "raw_hash": "6f2f463163342f04746df6acee969ccd519d1af0aeb7e0cf68a827820539cdca",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy history shows no code or configuration changes to the orders service in the 72 hours prior to the incident, only a minor log change, so it neither supports nor contradicts a resource exhaustion root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The list_deploys call c18 shows payments release d-e92 at 2026-10-19 23:50:47 with commit 2eb80a6d90 by dev.patel and message 'ops: rotate bank API credentials'.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:13:34.340762Z",
+   "data_start": "2026-10-16T23:52:16Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\list_deploys-c6922b7a47c6acd3.json",
+   "raw_hash": "c6922b7a47c6acd304af02a75862c782e3b44560b22b91180e1587e04a2a8ebc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw deploy data shows a 'rotate bank API credentials' change in the payments service at the time relevant to the incident, which directly aligns with the hypothesis that credential rotation caused the bank API to reject requests.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The get_commit_diff call c19 shows the diff for commit 2eb80a6d90 changed config/secrets.ref.yaml from bank_token_ref: vault://bank/token/v7 to bank_token_ref: vault://bank/token/v6.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "2eb80a6d90"
+   },
+   "called_at": "2026-12-05T09:13:34.619313Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\get_commit_diff-c27263a10e41bb6e.json",
+   "raw_hash": "c27263a10e41bb6e192d342ff21160331bac3e8043b682ba2fe55ec7a1ff5b8a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The commit diff shows a configuration change in the payments service that rotated the bank API token from v7 to v6, directly supporting the hypothesis that credential rotation caused the bank dependency to reject requests.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The get_service_graph call c20 shows orders calls payments, inventory, and notifications, and payments calls no other service and depends on bank, meaning orders 5xx errors are a symptom of downstream payment failures rather than an independent orders issue.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:13:36.096914Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "At 23:50:55 payments error_rate went up to 0.302 from normal 0.002, but c23 shows payments dependency_up remained 1.00 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:13:37.796533Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['1.00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The payments error_rate spike at 23:50:55 to 0.302 preceded the orders and gateway spikes, and c23 shows dependency_up stayed at 1.00, suggesting the bank was reachable but requests were rejected, consistent with a credential failure.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:13:37.796533Z",
+   "data_start": "2026-10-19T23:48:00Z",
+   "data_end": "2026-10-19T23:52:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A4-test\\sc-065\\r1\\raw\\scan_anomalies-963dc06b4c42ab76.json",
+   "raw_hash": "963dc06b4c42ab7657457c4027c88f948e43a9b4ba9ec4b861cba26d7d615484",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['1.00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

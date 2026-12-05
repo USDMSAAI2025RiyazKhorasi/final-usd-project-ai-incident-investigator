@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is failing because its downstream dependency (bank) is unreachable or timing out, causing the 5xx surge.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose after payments because it calls payments and is now receiving errors/timeouts from it, making it a secondary symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose after orders because it calls orders and is now receiving errors/timeouts from it, making it a secondary symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The most recent release d-483 rotated the bank API credential to vault://bank/token/v6, which may be invalid or rejected by the bank, causing the 5xx surge in payments.",
+  "created_by": "changes"
+ }
+]

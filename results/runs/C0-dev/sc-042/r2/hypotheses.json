@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank external API dependency of payments became slow starting at 06:15:15 UTC, causing payments latency_p95 to spike to 4.66s and triggering downstream timeouts in orders and gateway.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be the root cause if its own database or internal processing became slow, but no db_query_p95 or resource anomalies were observed in orders.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway release at 04:13:00 added request id to logs, but this is unlikely to cause a 5xx error rate spike and no other gateway metrics were anomalous before 06:15:15.",
+  "created_by": "single"
+ }
+]

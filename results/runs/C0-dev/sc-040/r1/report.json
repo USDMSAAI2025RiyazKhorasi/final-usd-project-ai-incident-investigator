@@ -1,0 +1,251 @@
+{
+  "investigation_id": "C0-sc-040-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "code_change",
+    "description": "The payments service latency spiked at 16:27:15 following the Oct 10 09:25 release d-856 (fix: handle empty cart), causing a cascade of upstream timeouts in orders and gateway errors.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The payments service latency spiked at 16:27:15 following the Oct 10 09:25 release d-856 (fix: handle empty cart), causing a cascade of upstream timeouts in orders and gateway errors.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "The bank external API that payments depends on may be slow or timing out, causing payments latency to rise and backlog to grow.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "Orders latency and error rate rose after payments, but its own database query latency and connection pool remained normal, making this a secondary effect.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.65,
+    "self_consistency": null,
+    "evidence_margin": 2.0,
+    "combined": 0.7023364877759137
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e4",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-3ad2efa2",
+    "idempotency_key": "9faf38643588f473",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-011"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-856",
+      "previous_deploy_id": "d-011",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:20:03.273488Z",
+    "expires_at": "2026-12-05T07:35:03.273488Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The incident originated in the payments service, which exhibited a latency_p95 spike at 16:27:15, well before the gateway alert at 16:29:47. This caused orders to experience upstream timeouts starting at 16:27:55 and a growing request backlog in payments by 16:28:10. While the recent code change in payments (fix: handle empty cart) is the only plausible trigger, the exact mechanism is not fully confirmed by available metrics.",
+  "timeline": [
+    {
+      "t": 0.622,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.827,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.067,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.362,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.634,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.857,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.096,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.3,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.574,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.932,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.357,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.69,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.9,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.136,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.368,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.791,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 5.457,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 6.018,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 6.684,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.904,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.572,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 8.872,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 10.402,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 15.774,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 15.774,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 15.774,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 15.774,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    }
+  ],
+  "outcome": null
+}

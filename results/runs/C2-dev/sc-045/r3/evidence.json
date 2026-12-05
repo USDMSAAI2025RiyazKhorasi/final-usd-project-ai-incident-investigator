@@ -1,0 +1,514 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments with query 'bank' at level ALL returned 0 lines, so there is no evidence of bank dependency errors, timeouts, or retries in payments logs during 03:53:00 to 03:56:39.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:26:41.410409Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0', '03', '53']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments with query 'database OR connection OR pool OR timeout OR error' at level ALL returned 0 lines, so there is no evidence of internal database or connection pool errors in payments during the incident window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "query": "bank",
+    "level": "ALL"
+   },
+   "called_at": "2026-12-05T08:26:41.760538Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\search_logs-e8e311ae0aafca55.json",
+   "raw_hash": "e8e311ae0aafca5504b653a69da344ee7437e1ef6e5ed8d373690da843a2e631",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['database OR connection OR pool OR timeout OR error']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments at level ERROR returned 0 lines, so there are no error logs in payments during the incident window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "database OR connection OR pool OR timeout OR error",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T08:26:42.064583Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\search_logs-e7cc161bf3ef1c9a.json",
+   "raw_hash": "e7cc161bf3ef1c9a01d9dd0363b5b22fafce3da9e8dedaa20ccef80069247c5f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for database, connection, pool, timeout, or error logs in the payments service returned zero matched lines, which directly contradicts the hypothesis that the bank dependency became unavailable or slow.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments at level WARN returned 4 lines with pattern 'worker heartbeat delayed 785ms (CPU starved)' first seen 03:55:20 and last seen 03:56:35, which points to resource exhaustion rather than a bank dependency issue.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T08:26:42.347308Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\search_logs-3564d860c86e7080.json",
+   "raw_hash": "3564d860c86e70801a7ebda89cf9248f4183061f02d2f7bdcf571a9940a1a7b4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['worker heartbeat delayed 785ms (CPU starved)', '4', '03']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "The 4 WARN lines in payments show 'worker heartbeat delayed 785ms (CPU starved)' from 03:55:20 to 03:56:35, directly indicating CPU starvation in payments, consistent with resource_exhaustion starting around 03:54:15.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T08:26:42.544884Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\search_logs-6c6ff8bc7024fde3.json",
+   "raw_hash": "6c6ff8bc7024fde3470ec97287e72b2a7bdc64660772134fed54adf893a1dbd6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The WARN logs from the payments service explicitly report 'CPU starved' worker heartbeats starting at 03:55:20, which directly indicates resource exhaustion in the payments service.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments latency_p95 went up at 03:54:15 and payments cpu went up at 03:54:35, but payments error_rate never departed from normal (max 0.005 at normal 0.002), and no bank dependency_up metric was reported as down, so bank unavailability is not supported.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:26:44.521016Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\scan_anomalies-6bc681ebba12fdad.json",
+   "raw_hash": "6bc681ebba12fdadc2468fd29801708a10bb5df860188cdef8c4c7c45ef6a17f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.005']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "payments latency_p95 and cpu both departed from normal at 03:54:15 and 03:54:35 respectively, with latency rising to 1.97 and cpu to 0.990, consistent with resource exhaustion in payments before propagation to orders and gateway.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:26:44.521016Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\scan_anomalies-6bc681ebba12fdad.json",
+   "raw_hash": "6bc681ebba12fdadc2468fd29801708a10bb5df860188cdef8c4c7c45ef6a17f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows payments latency and CPU spiking at 03:54:15 and 03:54:35 respectively, which is the earliest anomaly and directly precedes the later latency and error rate increases in orders and gateway.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "no db_query_p95 or db_pool_in_use metric for payments was reported as anomalous in the scan, and the first anomaly is payments latency_p95 at 03:54:15 without a preceding database performance signal, so internal query slowness is not supported.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:26:44.521016Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\scan_anomalies-6bc681ebba12fdad.json",
+   "raw_hash": "6bc681ebba12fdadc2468fd29801708a10bb5df860188cdef8c4c7c45ef6a17f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows payments latency and CPU spiking first at 03:54:15 and 03:54:35, followed by orders and gateway latency and error rate increases, which is consistent with a database performance issue in payments propagating upstream.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The last payments release was at 2026-10-11 21:53:00 (commit 7eb814a0da), not a bank dependency change, and the only other recent release in the window is a dependency bump in orders at 2026-10-11 22:53:00.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:26:48.610679Z",
+   "data_start": "2026-10-11T03:56:39Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\list_deploys-45c5dbc5e700ffb0.json",
+   "raw_hash": "45c5dbc5e700ffb0460b5250b06d913a552673a2f6dc804683ff339685713331",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data shows no code or configuration changes to the payments service that would explain a bank dependency becoming unavailable.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The payments commit 7eb814a0da only modified app/handlers/cart.py (+9 -2), which is a code change in payments, not a bank dependency configuration.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "7eb814a0da"
+   },
+   "called_at": "2026-12-05T08:26:49.306817Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\get_commit_diff-193c2f847e15e6df.json",
+   "raw_hash": "193c2f847e15e6dfd2bac0c33309cb1f1e0425c4f1bedf21ba439a5d5b59b7af",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit only modified cart handling in the payments service and does not indicate anything about the bank dependency being unavailable or slow.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No release at 03:53:00 or 03:54:15 is listed; the most recent payments release was at 2026-10-11 21:53:00, and the diff shows a small code change rather than a resource exhaustion trigger.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:26:48.610679Z",
+   "data_start": "2026-10-11T03:56:39Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\list_deploys-45c5dbc5e700ffb0.json",
+   "raw_hash": "45c5dbc5e700ffb0460b5250b06d913a552673a2f6dc804683ff339685713331",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['03', '03', '54']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The payments release at 2026-10-11 21:53:00 is a code change (fix: handle empty cart), not a database performance or config change affecting an internal data store.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:26:48.610679Z",
+   "data_start": "2026-10-11T03:56:39Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\list_deploys-45c5dbc5e700ffb0.json",
+   "raw_hash": "45c5dbc5e700ffb0460b5250b06d913a552673a2f6dc804683ff339685713331",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows routine code changes in other services and a payments fix at 21:53, which is after the hypothesized 03:54:15 database performance issue and does not indicate any database performance problem in the payments service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The diff for commit 7eb814a0da in app/handlers/cart.py (+9 -2) is a minor code fix, not a change that would directly cause resource exhaustion at 03:54:15.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "7eb814a0da"
+   },
+   "called_at": "2026-12-05T08:26:49.306817Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\get_commit_diff-193c2f847e15e6df.json",
+   "raw_hash": "193c2f847e15e6dfd2bac0c33309cb1f1e0425c4f1bedf21ba439a5d5b59b7af",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['03', '54', '15']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The orders release at 2026-10-11 22:53:00 only bumped dependencies in requirements.txt (+6 -6), with no database or inventory-related code changes.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "198d39dee6"
+   },
+   "called_at": "2026-12-05T08:26:53.783595Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\get_commit_diff-1eeeb3e202701fcd.json",
+   "raw_hash": "1eeeb3e202701fcd085208a6632ba2c71e85c3ad5b90d48ad4988ac92f828959",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['2026', '10', '11']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The payments memory metric (normal 164, now 167, max 171, min 157) shows no sustained departure from normal during 03:54:00 to 03:56:00, contradicting the resource_exhaustion claim in h2.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:26:38.899081Z",
+   "data_start": "2026-10-14T03:56:09Z",
+   "data_end": "2026-10-14T03:56:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\get_alert-19b0d27800c7ecae.json",
+   "raw_hash": "19b0d27800c7ecae1ea82e42fd81b19d93bc266a4551f552121b865e1e00b637",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['164', '167', '171']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The scan_anomalies (c1) shows payments latency_p95 rose at 03:54:15 and cpu at 03:54:35 before orders and gateway were affected, consistent with an external dependency delay in payments (h1) rather than a local resource issue.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:26:38.899081Z",
+   "data_start": "2026-10-14T03:56:09Z",
+   "data_end": "2026-10-14T03:56:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\get_alert-19b0d27800c7ecae.json",
+   "raw_hash": "19b0d27800c7ecae1ea82e42fd81b19d93bc266a4551f552121b865e1e00b637",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['54', '15', '54']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The payments memory metric (normal 164, now 167, max 171, min 157) shows no sustained departure from normal during 03:54:00 to 03:56:00, contradicting the resource_exhaustion claim in h2.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:26:38.899883Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['164', '167', '171']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "At 03:54:15 payments latency_p95 rose to 1.97 (normal 0.162), and at 03:54:35 cpu rose to 0.990 (normal 0.295), but c23 shows memory only reached a max of 171 and min of 157 with no sustained departure from normal 164.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:27:01.789266Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\scan_anomalies-6bc681ebba12fdad.json",
+   "raw_hash": "6bc681ebba12fdadc2468fd29801708a10bb5df860188cdef8c4c7c45ef6a17f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['171', '157', '164']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments memory (MB): normal 164, now 167, max 171, min 157. No sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:27:02.103372Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\query_metrics-3ce707c72c5e20e2.json",
+   "raw_hash": "3ce707c72c5e20e254836cf20fc46ea8b8eabc48aaaa1baf87161456a2b94329",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The memory usage for the payments service remained stable between 157 and 171 MB throughout the incident window, showing no signs of resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "payments cpu departed from normal (up) at 03:54:35, with max 0.990 and min 0.236, while memory shows no sustained departure from normal per the lead's instruction.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:27:04.667258Z",
+   "data_start": "2026-10-14T03:53:00Z",
+   "data_end": "2026-10-14T03:56:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-045\\r3\\raw\\query_metrics-5a2188f5c75b3ce8.json",
+   "raw_hash": "5a2188f5c75b3ce8d48d13aae2d828fc34e5a9eef81c5c704adbd80d2b26d237",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The CPU metric for the payments service shows a clear upward trend from normal levels around 0.295 to 0.990 at 03:56:25, which aligns with the stated resource exhaustion starting at 03:54:15 and supports the hypothesis of resource exhaustion in payments.",
+  "precedes_symptom": true
+ }
+]

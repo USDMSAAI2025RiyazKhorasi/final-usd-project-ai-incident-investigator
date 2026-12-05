@@ -1,0 +1,163 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed at 23:01:20 (normal 0.133, now 4.64), the earliest anomaly before orders at 23:01:25 and gateway at 23:01:30.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:21:12.525223Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r3\\raw\\scan_anomalies-419e894d96765c4c.json",
+   "raw_hash": "419e894d96765c4c0a98b5f822e5e5d5a1259d174b6df2e18074dcd67f8f860a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs showed 'gave up on payments after upstream timeout' starting at 23:02:25, confirming payments was the upstream slow service.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "ERROR",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:21:17.126138Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r3\\raw\\search_logs-3564d860c86e7080.json",
+   "raw_hash": "3564d860c86e70801a7ebda89cf9248f4183061f02d2f7bdcf571a9940a1a7b4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway logs showed 'gave up on orders after upstream timeout' starting at 23:02:40, confirming the error spread from payments through orders to gateway.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:21:17.849565Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r3\\raw\\search_logs-8cb00774987d309e.json",
+   "raw_hash": "8cb00774987d309eee513b60c706929a83386d93329a69bbeb5c47b1d489c8d8",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments memory was normal at 242 MB (now 245), ruling out resource exhaustion in payments.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:21:20.350416Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r3\\raw\\query_metrics-f3eef734b335a1e8.json",
+   "raw_hash": "f3eef734b335a1e89925b2ec0a4d46e040b49441d07480019751e852ec34c36c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments request_rate was normal at 21.70 req/s (now), ruling out a traffic surge as the cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "request_rate"
+   },
+   "called_at": "2026-12-05T07:21:24.576275Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r3\\raw\\query_metrics-575691e62a6d6930.json",
+   "raw_hash": "575691e62a6d69301aa5610c86a2352a68abb307754e4cde5d9b9c63499dd831",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments dependency_up was 1.00, but the high latency and queue depth warning indicate the bank API was slow despite being reachable.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:21:13.586811Z",
+   "data_start": "2026-10-12T23:00:00Z",
+   "data_end": "2026-10-12T23:04:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-041\\r3\\raw\\query_metrics-808c6477cf2f2ced.json",
+   "raw_hash": "808c6477cf2f2cedeae33ff2260d221b02a8623fed298fdb7d2a4bb7755dfcec",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,301 @@
+{
+  "investigation_id": "C2-sc-057-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "resource_exhaustion",
+    "description": "The orders service exhausted its database connection pool around 16:01:35, causing cascading latency and errors that spread to gateway by 16:03:45.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "The orders service exhausted its database connection pool around 16:01:35, causing cascading latency and errors that spread to gateway by 16:03:45.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "A slow database query or lock in orders' postgres caused the connection pool to saturate and increased p95 latency.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "config_change",
+      "description": "A recent configuration change in orders (e.g., connection pool size or timeout) reduced the effective pool capacity and triggered the observed saturation.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": 1.0,
+    "evidence_margin": 2.0,
+    "combined": 0.8117679359928687
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-fc20e25b",
+    "idempotency_key": "956b8ca147b92751",
+    "action": "scale",
+    "target": "orders",
+    "params": {
+      "replicas": 2
+    },
+    "evidence_ids": [
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-69f",
+      "previous_deploy_id": "d-343",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": true
+    },
+    "proposed_at": "2026-12-05T08:42:14.910969Z",
+    "expires_at": "2026-12-05T08:57:14.910969Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The metrics show orders db_pool_in_use saturated at 20.00 starting at 16:01:35, which directly explains the orders p95 latency alert and the subsequent gateway latency spike via cascading errors. The only contradiction against h2 is explained by the fact that normal query times do not support a slow query root cause, leaving resource exhaustion as the only evidence-backed explanation.",
+  "timeline": [
+    {
+      "t": 0.007,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.008,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.021,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.673,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 3.186,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.772,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.184,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.591,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.851,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 6.326,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 6.74,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e3"
+    },
+    {
+      "t": 7.211,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 7.545,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 8.073,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.683,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.126,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.866,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 11.158,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 11.399,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 11.992,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 12.811,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 13.119,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 13.397,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 14.654,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e7"
+    },
+    {
+      "t": 14.981,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e8"
+    },
+    {
+      "t": 15.292,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 15.574,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 15.854,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 16.137,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 16.977,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 17.285,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 17.696,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 18.04,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 19.058,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e13"
+    },
+    {
+      "t": 19.058,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e14"
+    },
+    {
+      "t": 19.059,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e15"
+    },
+    {
+      "t": 19.571,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

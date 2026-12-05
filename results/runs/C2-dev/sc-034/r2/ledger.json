@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h5",
+  "evidence_id": "e14",
+  "resolved_by_critic": "The metric 'dependency_up=1.00' may reflect a health-check that only fails on total unreachability, whereas the bank is reachable but timing out within the new 50ms window, so the dependency is technically up yet effectively unavailable for the payment flow."
+ }
+]

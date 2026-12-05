@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unavailable to payments, causing a spike in 5xx errors starting at 02:26:45.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments exhausted a resource it owns (e.g., memory or DB connections to its own store) and began returning 5xx errors at 02:26:45.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders is experiencing elevated errors because it calls payments, which is failing; the root cause is upstream in payments rather than in orders itself.",
+  "created_by": "supervisor"
+ }
+]

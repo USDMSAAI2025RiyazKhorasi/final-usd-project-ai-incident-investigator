@@ -1,0 +1,261 @@
+{
+  "investigation_id": "C0-sc-043-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "code_change",
+    "description": "The payments service's most recent release (d-a46 at 11:29:00, commit 79d0670a3e by m.chen) bumped dependencies, which introduced a performance regression causing p95 latency to spike to 1.94s starting at 13:30:55.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The payments service's most recent release (d-a46 at 11:29:00, commit 79d0670a3e by m.chen) bumped dependencies, which introduced a performance regression causing p95 latency to spike to 1.94s starting at 13:30:55.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The orders service's most recent release (d-614 at 11:29:00, commit 97ab835e77 by s.okafor) refactored the settings loader, which could have caused upstream timeout to payments at 13:32:40.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "payments",
+      "cause_type": "resource_exhaustion",
+      "description": "The payments service's CPU rose to 0.914 cores at 13:31:15 and logs show 'request handler stalled 935ms waiting for CPU', suggesting CPU exhaustion as the direct cause of latency.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.72,
+    "self_consistency": null,
+    "evidence_margin": 1.0,
+    "combined": 0.6444288715373186
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e5"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-dbc99184",
+    "idempotency_key": "5f86c04277a3f2a4",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-607"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-a46",
+      "previous_deploy_id": "d-607",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:22:38.252971Z",
+    "expires_at": "2026-12-05T07:37:38.252971Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The HighLatency alert on payments at 13:32:54 UTC was caused by a code change in the payments service: the d-a46 release at 11:29:00 bumped dependencies, which introduced a performance regression. Payments p95 latency spiked to 1.94s starting at 13:30:55. This caused orders to time out waiting for payments at 13:32:40, and subsequently the gateway to retry orders and show upstream timeouts. The payments logs also show CPU pressure ('stalled 935ms waiting for CPU') and CPU rose to 0.914 cores at 13:31:15, but this followed the latency spike and is likely a symptom of the regression rather than the root cause.",
+  "timeline": [
+    {
+      "t": 0.711,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.981,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.747,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.056,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.248,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.59,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.913,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.111,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.368,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.745,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.079,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.391,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.688,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.946,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.235,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.581,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.943,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.585,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 7.106,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 10.859,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.409,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 13.908,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    }
+  ],
+  "outcome": null
+}

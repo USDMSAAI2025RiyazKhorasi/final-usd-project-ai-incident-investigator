@@ -1,0 +1,183 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighErrorRate on gateway fired at 05:21:54 UTC with gateway 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:07:36.371389Z",
+   "data_start": "2026-10-11T05:21:54Z",
+   "data_end": "2026-10-11T05:21:54Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r1\\raw\\get_alert-ab8312806dc87b13.json",
+   "raw_hash": "ab8312806dc87b13297ac5ed60dd348d760d93dd48ac2780fb5ac737766afbed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Earliest anomaly at 05:21:10 gateway error_rate went up from normal 0.002 to now 0.139.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:07:36.755650Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r1\\raw\\scan_anomalies-41f09226e2296508.json",
+   "raw_hash": "41f09226e22965089f89f2e4cdc57a127b757fb031e42bfbe0de53115a065c8b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Gateway release d-461 at 2026-10-11 05:21:03 by s.okafor with commit 42ef3403d1 feat: apply discount codes at checkout.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:07:42.312255Z",
+   "data_start": "2026-10-08T05:22:24Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r1\\raw\\list_deploys-2ce74f7626e0caac.json",
+   "raw_hash": "2ce74f7626e0caac1df0a448513a1e1ce82642e4f0f196be6e06f9c8acaa3353",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit diff shows app/handlers/checkout.py +31 -4 with code = request.json['discount_code'] added.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "42ef3403d1"
+   },
+   "called_at": "2026-12-05T07:07:42.814939Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r1\\raw\\get_commit_diff-c4665a3e2c653a97.json",
+   "raw_hash": "c4665a3e2c653a97db57649ee31d7010078a8ab0d524913455078d2a6a836004",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate normal 0.002 now 0.004 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:07:38.094350Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r1\\raw\\query_metrics-524839236cedd465.json",
+   "raw_hash": "524839236cedd46518ce3d30c35f4730b0e1c9b6e6a0ef08aae2dc993bccbe13",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments error_rate normal 0.002 now 0.001 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:07:39.060686Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r1\\raw\\query_metrics-bdd72642fcc56348.json",
+   "raw_hash": "bdd72642fcc563485094796c5ff65a8a2e1329e19909995e0d8806535edb9158",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 normal 0.023 now 0.026 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:07:40.370119Z",
+   "data_start": "2026-10-11T05:19:00Z",
+   "data_end": "2026-10-11T05:22:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-035\\r1\\raw\\query_metrics-6803d1680fafc30f.json",
+   "raw_hash": "6803d1680fafc30fbbb52ddfee3a502fce7d34b0fc55e459f9729d203db330ce",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

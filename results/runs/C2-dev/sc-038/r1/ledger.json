@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The contradiction is resolved by recognizing that the gateway TypeError in app/pricing.py and its own 500 errors are the direct cause of the high 5xx ratio on the gateway, not a downstream symptom of orders."
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e14",
+  "resolved_by_critic": "The contradiction shows the deployed gateway commit only modified checkout.py and did not touch app/pricing.py, so it cannot directly explain the TypeError in app/pricing.py; however, a shared module or import path not visible in the diff may still be the true code_change source, so the hypothesis r"
+ }
+]

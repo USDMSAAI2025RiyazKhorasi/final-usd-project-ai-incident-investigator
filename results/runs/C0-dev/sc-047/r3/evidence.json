@@ -1,0 +1,162 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed notifications error_rate went up at 17:53:20 to 0.272 and dependency_up went down to 0.000 at 17:53:20.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:25:28.480398Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r3\\raw\\scan_anomalies-f167a923a41ba0ad.json",
+   "raw_hash": "f167a923a41ba0ad9ebc9bc57ee3a5f3a61d791e25fd65368af4a925f084cf1d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for orders showed 8 WARN lines first at 17:53:10 last at 17:54:20: call to notifications failed with 503, retrying (attempt 2/3).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "notification",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:25:38.993761Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r3\\raw\\search_logs-636fe270d5c02142.json",
+   "raw_hash": "636fe270d5c02142fddc69ed6c7b2d092a1c234b2fc7a898236d84772aa64940",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "list_deploys for notifications showed only one release on 2026-10-12, which is well before the incident and thus unrelated.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "notifications",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:25:32.516012Z",
+   "data_start": "2026-10-11T17:54:29Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r3\\raw\\list_deploys-18f5f6ab868809fe.json",
+   "raw_hash": "18f5f6ab868809fe93b28927317713827adcfe2aaeed0bc455a1ae10dac301d0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "query_metrics for notifications cpu showed normal 0.300 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:25:31.186962Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r3\\raw\\query_metrics-b80e2f6413082028.json",
+   "raw_hash": "b80e2f6413082028286f852fcde5e9542450608541510ce8538e2c73a944c975",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "query_metrics for notifications memory showed normal 205 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:25:31.416449Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r3\\raw\\query_metrics-d9e230ec34a0c482.json",
+   "raw_hash": "d9e230ec34a0c482eec363866ecf0056b4f687decff24e7941a2e4e67391e306",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "query_metrics for notifications disk_free showed normal 8.00 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "disk_free"
+   },
+   "called_at": "2026-12-05T07:25:31.856185Z",
+   "data_start": "2026-10-14T17:51:00Z",
+   "data_end": "2026-10-14T17:54:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-047\\r3\\raw\\query_metrics-ed4bae5f0da025fc.json",
+   "raw_hash": "ed4bae5f0da025fcde191458516ed6452f6a7d6714fb3f86460f72b962015f09",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

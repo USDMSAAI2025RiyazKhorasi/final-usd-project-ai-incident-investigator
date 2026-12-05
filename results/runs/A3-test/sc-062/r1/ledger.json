@@ -1,0 +1,57 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 Unauthorized response in the payments logs directly indicates a rejected credential, which is consistent with a credential_failure rather than a generic dependency unavailability."
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e5",
+  "resolved_by_critic": "The dependency_up metric remaining at 1.00 is not contradictory because a credential_failure can cause 5xx errors even when the host or network endpoint is technically reachable, so the metric does not rule out h4."
+ },
+ {
+  "hypothesis_id": "h5",
+  "evidence_id": "e11",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e12",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e13",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h5",
+  "evidence_id": "e16",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e18",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h5",
+  "evidence_id": "e19",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e20",
+  "resolved_by_critic": "The missing log window prevents confirming the exact moment the new token reference was active, so the correlation between the 02:26:38 config change and the 02:26:45 401 errors cannot be definitively established."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e22",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h5",
+  "evidence_id": "e24",
+  "resolved_by_critic": null
+ }
+]

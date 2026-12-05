@@ -1,0 +1,37 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A code change in orders introduced a slow or blocking operation that increased its latency and then caused downstream payments to slow down and error.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' database queries became slow, causing its own latency to spike and propagating to payments and gateway as downstream symptoms.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "Orders experienced resource exhaustion (CPU or connections), slowing its response and causing cascading latency and errors in payments and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is calling payments and experiencing upstream timeout (5s) from 13:32:40 to 13:33:20, suggesting the payments service (or its bank dependency) became unavailable or slow, causing orders to time out and return errors to gateway.",
+  "created_by": "logs"
+ },
+ {
+  "id": "h5",
+  "service": "notifications",
+  "cause_type": "resource_exhaustion",
+  "description": "notifications cpu rose at 13:30:20 to 0.712 (normal 0.305), preceding all other anomalies; this may be the root cause that eventually propagated to gateway and payments.",
+  "created_by": "metrics"
+ }
+]

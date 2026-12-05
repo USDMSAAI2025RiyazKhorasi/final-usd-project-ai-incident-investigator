@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e6",
+  "resolved_by_critic": "e6 is a verified contradiction against h2, not h1; for h1 the 10-second delay in orders is expected because orders is downstream of payments and the cascade naturally propagates after the initial payments anomaly at 23:50:55."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e7",
+  "resolved_by_critic": "e7 is a verified contradiction against h3, not h1; the gateway error_rate rise at 23:51:20 is a downstream symptom of the payments-to-orders cascade and does not contradict the root cause being in payments."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e8",
+  "resolved_by_critic": "The payments dependency_up metric at c12 being 1.00 does not rule out a transient credential or request-level rejection that would still appear as a spike in payments error_rate and trigger downstream order 5xx errors before the dependency health check registered a sustained failure."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e14",
+  "resolved_by_critic": "The payments dependency_up metric staying at 1.00 may reflect a health-check that still passes while the bank API is actively rejecting or rate-limiting requests, so the metric does not rule out a transient credential or availability issue that still caused the error_rate spike."
+ }
+]

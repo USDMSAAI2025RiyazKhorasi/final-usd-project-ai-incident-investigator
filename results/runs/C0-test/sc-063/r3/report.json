@@ -1,0 +1,177 @@
+{
+  "investigation_id": "C0-sc-063-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "A recent deploy rotated the bank API token to an expired version (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "A recent deploy rotated the bank API token to an expired version (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders could be failing because payments is down, but the error spike started in payments first and orders is downstream.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "dependency_unavailable",
+      "description": "gateway error rate rose after payments failed, but it is only a symptom of the payments issue.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.99,
+    "self_consistency": null,
+    "evidence_margin": 6.0,
+    "combined": 0.8181658684075795
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-5dcad40b",
+    "idempotency_key": "ef72ce31e60850a0",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-3c2"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ],
+    "preconditions": {
+      "deploy_id": "d-483",
+      "previous_deploy_id": "d-3c2",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:57:49.454814Z",
+    "expires_at": "2026-12-05T09:12:49.454814Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The payments service error rate spiked to 0.802 at 09:06:05, seven seconds after a deploy at 09:05:58 that rotated the bank API token to an expired version (vault://bank/token/v6). The bank dependency remains up and latency is normal, but logs confirm 401 Unauthorized errors from the bank gateway due to an expired token. This is a credential_failure in the payments service.",
+  "timeline": [
+    {
+      "t": 0.695,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.94,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.306,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.147,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.013,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.376,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.705,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.058,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.425,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.846,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 5.846,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 5.846,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 5.846,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 5.846,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 5.846,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    }
+  ],
+  "outcome": null
+}

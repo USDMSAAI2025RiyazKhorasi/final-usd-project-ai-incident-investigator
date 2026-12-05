@@ -1,0 +1,37 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments could not reach the bank, causing a surge in 5xx errors that then propagated to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments exhausted a local resource (e.g., memory or DB connections) and started failing, with the bank dependency being a red herring or secondary.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could not reach payments (or its own postgres), causing the error spike that then propagated to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "payments error_rate spiked at 22:09:25 with no corresponding resource exhaustion (cpu, memory, db_pool) or dependency unavailability (dependency_up=1.00), suggesting a code or configuration change in the release broke payments first, causing the downstream error propagation to orders and gateway.",
+  "created_by": "metrics"
+ },
+ {
+  "id": "h5",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The payments release d-d5c at 2026-10-10 22:09:15 reduced bank_timeout_ms from 2000 to 50, causing the bank dependency to become effectively unavailable and triggering the error spike that propagated to orders and gateway.",
+  "created_by": "changes"
+ }
+]

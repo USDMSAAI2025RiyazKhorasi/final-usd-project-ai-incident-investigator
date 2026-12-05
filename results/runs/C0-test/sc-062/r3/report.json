@@ -1,0 +1,174 @@
+{
+  "investigation_id": "C0-sc-062-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The payments service failed because a recent deploy rotated bank API credentials to an invalid vault path (v6), causing the bank to return 401 Unauthorized.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The payments service failed because a recent deploy rotated bank API credentials to an invalid vault path (v6), causing the bank to return 401 Unauthorized.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "code_change",
+      "description": "The code change in the deploy introduced a bug in credential handling that caused 5xx errors.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 5.0,
+    "combined": 0.8028774862428871
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-cd3a894a",
+    "idempotency_key": "b69611e0c6403d0c",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-e09"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-1ef",
+      "previous_deploy_id": "d-e09",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:57:28.722911Z",
+    "expires_at": "2026-12-05T09:12:28.722911Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The payments service experienced a credential failure after a deploy at 02:26:38 UTC rotated the bank API token to vault://bank/token/v6, which the bank rejected with 401 Unauthorized. This caused the error rate to spike at 02:26:45 UTC. The orders and gateway error rate increases are secondary effects from calling the failing payments service.",
+  "timeline": [
+    {
+      "t": 0.637,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.849,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.079,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.353,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.694,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.118,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.517,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.124,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.689,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 5.302,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.77,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.349,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 7.349,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 7.349,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 7.349,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 7.349,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    }
+  ],
+  "outcome": null
+}

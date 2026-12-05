@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments started failing at 02:26:45 because its external bank dependency became unreachable or slow, causing the 5xx surge.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose at 02:27:05 as a downstream effect of payments failing, since orders calls payments and propagates those errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose at 02:27:10 as a downstream effect of orders failing, since gateway calls orders and propagates those errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments started failing at 02:26:45 because its external bank dependency rejected its credentials with 401 Unauthorized, causing the downstream 5xx surge in orders and gateway",
+  "created_by": "logs"
+ }
+]

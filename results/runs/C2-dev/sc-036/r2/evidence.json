@@ -1,0 +1,476 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders had no ERROR logs and only 3 WARN lines (cache miss at 12:12:15, slow health at 12:12:35, config reload at 12:12:40), with no slow query or connection pool exhaustion around 12:13:25.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:34:27.973165Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['3', '12', '12']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for orders ERROR level returned no lines, so there were no error spikes in orders at 12:13:25.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ERROR",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:34:28.378295Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-8de5936cf9a069b5.json",
+   "raw_hash": "8de5936cf9a069b52589c5a804a0cb30d303ce27f33b522f9bbd23bf81100365",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['12', '13', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders WARN patterns showed no database performance or timeout patterns around 12:13:25.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:34:28.745060Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-2ddb0a42ccc532b0.json",
+   "raw_hash": "2ddb0a42ccc532b0d5c9d7ccb030677ddadc87212568a053a5ea3abe44bddee7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "gateway ERROR logs show a TypeError in app/pricing.py starting at 12:13:25, which is a code issue in gateway itself rather than orders database performance.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:34:29.283764Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-b8eb8d99781d3276.json",
+   "raw_hash": "b8eb8d99781d327658ca0e3019914f516fcf72911aea4472220a7ed45a0bb4d3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The gateway errors are internal Python TypeErrors in pricing.py and a 500 on /products, not timeout or error patterns consistent with orders service database slowness propagating to gateway.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search for 'slow' in orders ALL level returned only the same 12:12:35 health check warning, with no slow query logs around 12:13:25.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "slow",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:34:29.800876Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-bd5aa9463e3f4422.json",
+   "raw_hash": "bd5aa9463e3f44220e27eecfeb1163262e5d2637a9ecf9a448d43b0469095e24",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['13', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 showed no sustained departure from normal (normal 0.021, max 0.025, min 0.016), contradicting the claim that orders' postgres queries slowed down starting around 12:13:25.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:34:33.172252Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\query_metrics-83eb11e0b011bc74.json",
+   "raw_hash": "83eb11e0b011bc7477be5e7b9536103df44a62c67749594c3878f7315996c85b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The db_query_p95 values for orders remain stable and low (around 0.02 seconds) throughout the entire period including 12:11 to 12:14, with no indication of the query slowdown starting at 12:13:25 that the hypothesis requires.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_pool_in_use showed no sustained departure from normal (normal 5.90, now 4.47, max 7.00, min 4.17), contradicting the claim that orders exhausted a resource it owns around 12:13:25.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:34:33.676036Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\query_metrics-a9cbf7b9e8697403.json",
+   "raw_hash": "a9cbf7b9e8697403fba953a00e7b26ea885258ea47c8161d89a8bf395c29429e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The data shows the database connection pool in use for the orders service peaked at 7.00 around 12:11:10 and returned to normal levels by 12:14:45, which is well before the hypothesized exhaustion time of 12:13:25 and does not show any sustained high usage or exhaustion at the stated time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The orders release d-6a3 at 07:11:00 only modified app/handlers/cart.py with a 7-line fix for empty cart, which is too minor to cause database slowness starting at 12:13:25.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:34:26.322553Z",
+   "data_start": "2026-10-11T12:14:16Z",
+   "data_end": "2026-10-11T12:14:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\get_alert-2ad66aea82706c26.json",
+   "raw_hash": "2ad66aea82706c26ad82e11c1c3367f8520d13174bd1503229cfa3840f88a2dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['07', '7', '13']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The notifications release d-99f at 12:11:20 only modified app/settings.py with a settings loader refactor, and notifications depends on redis, not postgres, so it cannot explain orders' postgres query slowdown.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:34:26.323792Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['99', '12', '11']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The gateway release d-895 at 12:13:14 is a feat to apply discount codes at checkout, and the incident started at 12:13:25, so the gateway code change is after the incident and cannot be the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:34:26.337766Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\scan_anomalies-bb99f7454f57673a.json",
+   "raw_hash": "bb99f7454f57673ad829d541119ed7272f7d721772afb1f23fb985963338d74b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['895']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "search_logs for gateway ERROR with query 'TypeError app/pricing.py' returned 'No ERROR+ log lines for gateway matching TypeError app/pricing.py'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "query": "TypeError app/pricing.py",
+    "level": "ERROR"
+   },
+   "called_at": "2026-12-05T07:34:40.669655Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-6a69f75009b8ec99.json",
+   "raw_hash": "6a69f75009b8ec997498e59ef636a18a9769808a556cba0beb269bce1a456de7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['No ERROR+ log lines for gateway matching TypeError app/pricing.py']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "search_logs for gateway ERROR with query '12:13:25' returned 'No ERROR+ log lines for gateway matching 12:13:25'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "12:13:25",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:34:41.076635Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-71c99d8f4e0cda67.json",
+   "raw_hash": "71c99d8f4e0cda67d4a45167a90dfd89882fd70a41759aff2bd621eb36022cb9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['No ERROR+ log lines for gateway matching 12:13:25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for orders ERROR with query '12:13:25' returned 'No ERROR+ log lines for orders matching 12:13:25'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "12:13:25",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:34:41.689460Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-5ba0355c08d3f192.json",
+   "raw_hash": "5ba0355c08d3f192bcceb7b3ac3e301203a6e3351e44eba0b7253165df0d726c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['No ERROR+ log lines for orders matching 12:13:25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "The service graph shows gateway calls orders and depends on nothing external, so a TypeError in app/pricing.py in gateway would require an internal code change in gateway itself, but the anomaly scan shows gateway error_rate went up at 12:13:25 with no prior gateway-specific metric departure reported.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:34:43.396049Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['12', '13', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for gateway matching 'app/pricing.py TypeError' were found.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": "app/pricing.py TypeError"
+   },
+   "called_at": "2026-12-05T07:34:46.469691Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-eecac51cdaaaf216.json",
+   "raw_hash": "eecac51cdaaaf2166b197868d90eeb075fe2944caf726cc987fdd9a18f78e41b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data shows zero matched error lines for a TypeError in app/pricing.py in the gateway service, directly contradicting the claim that a code change introduced such a TypeError.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for gateway matching '12:13:25' were found.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": "12:13:25"
+   },
+   "called_at": "2026-12-05T07:34:47.012388Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\search_logs-71c99d8f4e0cda67.json",
+   "raw_hash": "71c99d8f4e0cda67d4a45167a90dfd89882fd70a41759aff2bd621eb36022cb9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data shows zero matched error lines in the gateway service at 12:13:25, which directly contradicts the hypothesis that a TypeError in app/pricing.py at that exact time caused a 5xx spike.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for gateway matching '12:13' were found in the ALL-level log search.",
+  "provenance": {
+   "tool": "",
+   "args": {},
+   "called_at": "2026-12-05T07:34:48.650609Z",
+   "data_start": "2026-12-05T07:34:48.650609Z",
+   "data_end": "2026-12-05T07:34:48.650609Z",
+   "raw_ref": "",
+   "raw_hash": "",
+   "mode": "snapshot",
+   "ok": false
+  },
+  "call_id": null,
+  "structural": "invalid",
+  "structural_reason": "provenance incomplete",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "search_logs for gateway service with query 'app/pricing.py' at level ALL returned no results, so no ERROR or WARN lines containing 'app/pricing.py' were found around 12:13:25.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:34:26.322553Z",
+   "data_start": "2026-10-11T12:14:16Z",
+   "data_end": "2026-10-11T12:14:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-036\\r2\\raw\\get_alert-2ad66aea82706c26.json",
+   "raw_hash": "2ad66aea82706c26ad82e11c1c3367f8520d13174bd1503229cfa3840f88a2dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['app/pricing.py', 'app/pricing.py', '13']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

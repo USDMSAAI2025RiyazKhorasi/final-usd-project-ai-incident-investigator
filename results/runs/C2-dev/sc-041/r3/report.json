@@ -1,0 +1,369 @@
+{
+  "investigation_id": "C2-sc-041-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "resource_exhaustion",
+    "description": "payments CPU spiked at 23:02:05 and latency_p95 rose at 23:01:20, suggesting a resource exhaustion issue in payments that cascaded to orders and gateway.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "resource_exhaustion",
+      "description": "payments CPU spiked at 23:02:05 and latency_p95 rose at 23:01:20, suggesting a resource exhaustion issue in payments that cascaded to orders and gateway.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "orders latency_p95 and error_rate both rose after payments, and orders depends on postgres, so a slow database query in orders or a downstream dependency could be the root cause.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders calls payments, inventory, and notifications; if one of these dependencies became unreachable or slow, orders would show errors and latency before gateway.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": 1.0,
+    "evidence_margin": 2.0,
+    "combined": 0.7956237794647689
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e2",
+    "e4",
+    "e15",
+    "e17"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-48c2dab4",
+    "idempotency_key": "ccbc439b7114fac8",
+    "action": "restart",
+    "target": "payments",
+    "params": {},
+    "evidence_ids": [
+      "e2",
+      "e4",
+      "e15",
+      "e17"
+    ],
+    "preconditions": {
+      "deploy_id": "d-92c",
+      "previous_deploy_id": "d-ef0",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:24:26.111627Z",
+    "expires_at": "2026-12-05T08:39:26.111627Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The evidence shows payments latency_p95 rose at 23:01:20 before any other service, and subsequent resource pressure (queue depth and GC pause) in payments at 23:01:45 and 23:03:10 explains the cascade to orders and gateway. The timing contradiction in h2 is resolved by the fact that orders only reacted after payments, making payments the root cause.",
+  "timeline": [
+    {
+      "t": 0.005,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.006,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.015,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.427,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.84,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.217,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.555,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.916,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.089,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 5.421,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 5.739,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e3"
+    },
+    {
+      "t": 6.036,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e4"
+    },
+    {
+      "t": 7.377,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 8.294,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.673,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.417,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.899,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.511,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 11.772,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 11.955,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e7"
+    },
+    {
+      "t": 12.249,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e8"
+    },
+    {
+      "t": 13.993,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 14.328,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 14.637,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 14.947,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 15.948,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 16.243,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 17.547,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 17.914,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 19.043,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 19.346,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 19.628,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 20.03,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 21.158,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e13"
+    },
+    {
+      "t": 21.577,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e14"
+    },
+    {
+      "t": 22.081,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 23.495,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 24.065,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 25.08,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e15"
+    },
+    {
+      "t": 26.086,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 26.414,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 26.723,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 29.711,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e16"
+    },
+    {
+      "t": 30.102,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e17"
+    },
+    {
+      "t": 30.421,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e18"
+    },
+    {
+      "t": 30.715,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e19"
+    },
+    {
+      "t": 31.125,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e20"
+    },
+    {
+      "t": 31.882,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

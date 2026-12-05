@@ -1,0 +1,24 @@
+id: sc-060
+family: slow_query|inventory|downstream_alert
+split: dev
+fault: slow_query
+target: inventory
+noise: downstream_alert
+difficulty: hard
+intensity: medium
+onset_offset_s: 126
+alert_name: HighLatency
+alert_service: orders
+held_out_fault: false
+seed: 899332659
+ground_truth:
+  root_cause_service: inventory
+  root_cause_type: database_performance
+  expected_evidence:
+  - metric:db_query_seconds
+  - log:slow query
+  correct_fix:
+    action: rollback
+    target: inventory
+  relevant_runbooks:
+  - runbook:inventory-slow_query

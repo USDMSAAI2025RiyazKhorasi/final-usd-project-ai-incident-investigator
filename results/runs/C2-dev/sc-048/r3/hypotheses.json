@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders is failing because its downstream dependency notifications (or redis) became unavailable, causing orders to error and propagate errors to gateway and notifications.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications itself is failing because its redis dependency is down (dependency_up dropped to 0), which also explains the notifications error_rate spike and the orders error_rate increase.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders is experiencing resource exhaustion (e.g., database connection pool or memory) due to a load spike or leak, leading to elevated error rates and downstream impact on gateway and notifications.",
+  "created_by": "supervisor"
+ }
+]

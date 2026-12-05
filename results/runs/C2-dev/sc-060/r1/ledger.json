@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The absence of database-related log lines in inventory may be due to log level filtering or the fact that the metrics-based slow query was not yet instrumented to emit warnings, but the p95 metric spike at 12:19:10 and the matching db_query_p95 degradation still point to a database performance issue"
+ }
+]

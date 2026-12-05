@@ -1,0 +1,32 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e3",
+  "resolved_by_critic": "e3 contradicts h3 because the log patterns show an expired bank token causing 401 Unauthorized, not a generic config change like timeout or retry settings; the actual config change was a credential rotation, which is already captured by h1 as a dependency_unavailable event."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e7",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e11",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e12",
+  "resolved_by_critic": null
+ }
+]

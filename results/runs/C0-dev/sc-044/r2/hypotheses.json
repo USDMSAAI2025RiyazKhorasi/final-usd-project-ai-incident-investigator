@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The settings loader refactor in commit 9aaa2bdf72 deployed at 15:08:00 caused a performance regression that spiked p95 latency to 1.72s at 20:11:05.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory CPU rose to 0.811 at 20:10:55, but inventory is not on the call path to payments and its database metrics remain normal.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders error_rate rose to 0.097 at 20:14:20, but this is a downstream symptom of the payments latency and not the root cause.",
+  "created_by": "single"
+ }
+]

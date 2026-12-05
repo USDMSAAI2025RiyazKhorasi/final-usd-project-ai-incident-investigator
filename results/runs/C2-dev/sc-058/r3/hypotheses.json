@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "inventory's postgres queries slowed starting at 22:43:20, which then cascaded to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "inventory may have exhausted a local resource (memory, CPU, or DB connections) causing its own latency and query slowdown.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders slowed because inventory became slow or unresponsive, not because orders itself is the root cause.",
+  "created_by": "supervisor"
+ }
+]

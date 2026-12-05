@@ -1,0 +1,344 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for notifications with query 'redis' returned 13x ERROR first 14:07:30 last 14:08:35: could not connect to redis:6379: Connection refused",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "level": "ALL",
+    "query": "redis"
+   },
+   "called_at": "2026-12-05T08:32:06.793099Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\search_logs-6e2a24f20f507b53.json",
+   "raw_hash": "6e2a24f20f507b53f5ddd9597553586f27bc7a5911bbcbfbdf1367f76aaaf04f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw log data shows repeated 'Connection refused' errors to redis:6379 in the notifications service starting at 14:07:30, directly supporting the hypothesis that notifications lost its redis dependency.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for notifications at level ALL returned only 17x INFO POST /sms 200 22ms, 15x ERROR POST /email 200 50ms, and 13x ERROR could not connect to redis:6379: Connection refused with no OOM or pool exhaustion signals",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-05T08:32:07.632378Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\search_logs-4b698d1c294dd5cf.json",
+   "raw_hash": "4b698d1c294dd5cf5aae6ef95886bb8f00c89787a8dce25fbade7e50d51f9677",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw logs show a clear error pattern of 'could not connect to redis:6379: Connection refused' starting at 14:07:30 in the notifications service, directly supporting the hypothesis that notifications lost its redis dependency.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "search_logs for notifications with query 'redis' found no out-of-memory, connection pool exhaustion, or other resource exhaustion signals around 14:07:30",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "level": "ALL",
+    "query": "redis"
+   },
+   "called_at": "2026-12-05T08:32:06.793099Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\search_logs-6e2a24f20f507b53.json",
+   "raw_hash": "6e2a24f20f507b53f5ddd9597553586f27bc7a5911bbcbfbdf1367f76aaaf04f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data shows connection refused errors to redis, which indicates a dependency_unavailable issue rather than resource exhaustion within the notifications service itself.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "search_logs for notifications at level ALL found no resource exhaustion patterns such as OOM or connection pool exhaustion in the log output",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-05T08:32:07.632378Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\search_logs-4b698d1c294dd5cf.json",
+   "raw_hash": "4b698d1c294dd5cf5aae6ef95886bb8f00c89787a8dce25fbade7e50d51f9677",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The logs show only normal successful request processing in notifications with no resource exhaustion indicators, while the error pattern is dominated by redis connection failures rather than local resource limits.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "search_logs for notifications with query 'redis' found no slow database query errors or database performance issues, only redis connection refused errors starting at 14:07:30",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "level": "ALL",
+    "query": "redis"
+   },
+   "called_at": "2026-12-05T08:32:06.793099Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\search_logs-6e2a24f20f507b53.json",
+   "raw_hash": "6e2a24f20f507b53f5ddd9597553586f27bc7a5911bbcbfbdf1367f76aaaf04f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data shows connection refused errors to redis, which indicates a connectivity issue (dependency_unavailable) rather than slow database queries (database_performance).",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "search_logs for notifications at level ALL found no database slowness or slow query errors, only normal POST responses and redis connection refused errors",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-05T08:32:07.632378Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\search_logs-4b698d1c294dd5cf.json",
+   "raw_hash": "4b698d1c294dd5cf5aae6ef95886bb8f00c89787a8dce25fbade7e50d51f9677",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The logs show normal response times for POST /sms and POST /email requests, and the only errors are connection refused to redis, which points to a connectivity issue rather than slow database queries.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 14:07:30 notifications error_rate went up to 0.451 and dependency_up went down to 0.000, and at 14:07:45 gateway and orders error_rate went up to 0.130 and 0.245 respectively.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:32:13.512714Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\scan_anomalies-1c8c432898fd529d.json",
+   "raw_hash": "1c8c432898fd529dee486f23f6ce2eef523ec1950621ff65927ecdf5992833c7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows notifications dependency_up dropped to 0.000 at 14:07:30 and its error_rate spiked to 0.451 at the same time, which directly supports the hypothesis that notifications lost its redis dependency and caused downstream errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications error_rate departed from normal (up) at 14:07:30 with value 0.451, max 0.454.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T08:32:13.853088Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\query_metrics-c8e6809b0220d648.json",
+   "raw_hash": "c8e6809b0220d6481a70544393ed1384138a87241a1756344f4f17371bc22ecd",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The error_rate in notifications shows a sharp increase from its normal baseline of 0.002 to 0.451 starting around 14:08, which is consistent with the hypothesis that notifications lost its redis dependency at 14:07:30 and began producing 5xx errors.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications dependency_up departed from normal (down) at 14:07:30 with value 0.000, min 0.000.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T08:32:15.249237Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\query_metrics-5c40f54a71e091aa.json",
+   "raw_hash": "5c40f54a71e091aa6bad0b5ee018d486e0af0af749df6744acc32fe17565c2af",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The metric shows the notifications service's dependency_up dropped to 0 at 14:08:25Z, with a departed_at timestamp of 14:07:30, directly supporting the claim that notifications lost its redis dependency at that time.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e10",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "notifications cpu departed with no sustained departure from normal (normal 0.250, now 0.282, max 0.282, min 0.189).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:32:15.556254Z",
+   "data_start": "2026-10-15T14:06:00Z",
+   "data_end": "2026-10-15T14:08:37Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\query_metrics-d65c7e83b0cee6f1.json",
+   "raw_hash": "d65c7e83b0cee6f1a7d828397750fbfc2afd029e5103d5f30225eaae8bd8def3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The CPU usage for the notifications service remains within a normal range and does not show any significant spike or exhaustion that would support a resource_exhaustion root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only recent notifications release d-291 at 2026-10-13 12:06:00 (commit 7a1ae125e6) only added request id to logs in app/logging.py, with no changes to redis connectivity or configuration.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:32:05.235967Z",
+   "data_start": "2026-10-15T14:08:07Z",
+   "data_end": "2026-10-15T14:08:07Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\get_alert-f584f8b7094116c9.json",
+   "raw_hash": "f584f8b7094116c962be8f2f7e6e0f923bf23da8506dd84c7167eb2b97e314cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['291', '13', '12']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The commit diff for d-291 shows only a +14 -3 change in app/logging.py, which cannot cause resource exhaustion or redis dependency loss.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:32:05.235967Z",
+   "data_start": "2026-10-15T14:08:07Z",
+   "data_end": "2026-10-15T14:08:07Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\get_alert-f584f8b7094116c9.json",
+   "raw_hash": "f584f8b7094116c962be8f2f7e6e0f923bf23da8506dd84c7167eb2b97e314cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['291']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The release history shows no database-related changes in notifications in the last 72 hours, and the immediate redis drop at 14:07:30 is not explained by the logging-only diff.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:32:05.235967Z",
+   "data_start": "2026-10-15T14:08:07Z",
+   "data_end": "2026-10-15T14:08:07Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-050\\r3\\raw\\get_alert-f584f8b7094116c9.json",
+   "raw_hash": "f584f8b7094116c962be8f2f7e6e0f923bf23da8506dd84c7167eb2b97e314cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['72']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

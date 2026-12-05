@@ -1,0 +1,474 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments logs show 9x ERROR from 09:06:10 with 'charge failed: 401 Unauthorized from bank gateway (expired token)', not 5xx or connection failures to the bank API.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T09:14:34.324322Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\search_logs-ea96cd72bf0ed70d.json",
+   "raw_hash": "ea96cd72bf0ed70dd8511e8aef5361a59ef77e0e63a3705e25c47584b75c447a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The raw data shows a 401 Unauthorized error with an expired token from the bank gateway, which indicates a credential_failure rather than a dependency_unavailable issue.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments logs show no resource-related exceptions or thread-pool rejections; the only errors are 401 Unauthorized from bank gateway due to an expired token.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T09:14:34.324322Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\search_logs-ea96cd72bf0ed70d.json",
+   "raw_hash": "ea96cd72bf0ed70dd8511e8aef5361a59ef77e0e63a3705e25c47584b75c447a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The logs show payment errors are due to '401 Unauthorized from bank gateway (expired token)', which indicates a credential_failure with an external dependency rather than resource exhaustion within the payments service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders logs show 5x WARN 'retrying payments request after 5xx', but the actual payments errors are 401 Unauthorized, not 5xx, and orders also has many 200 responses, so orders is not the root cause of downstream gateway errors.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T09:14:34.789253Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\search_logs-e3c14afa070ca74e.json",
+   "raw_hash": "e3c14afa070ca74ed44f697b3c69f5911fa910cbf935bf53fb20ee31afa02087",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['401']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 09:06:05 payments error_rate went up to 0.802 from normal 0.002, and at 09:06:10 orders error_rate went up to 0.450 from normal 0.014, then at 09:06:30 gateway error_rate went up to 0.243 from normal 0.003.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T09:14:37.275418Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\scan_anomalies-62a6d3081a83da84.json",
+   "raw_hash": "62a6d3081a83da845baa857cba30fa552228eff769d5477963fd8634d1311e6a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The payments service error rate spiked dramatically from 0.002 to 0.802 starting at 09:06:05, which is consistent with a dependency becoming unavailable and causing 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "The service graph shows gateway calls orders, and orders calls payments, so payments is upstream of orders and gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:14:37.639000Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph only shows the static call structure and does not indicate whether the payments service is actually unavailable or unreachable by the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments cpu was normal at 0.214 normal, now 0.244, max 0.245, with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T09:14:38.991515Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\query_metrics-61b5837b632a54ff.json",
+   "raw_hash": "61b5837b632a54ff37d3f3fbcf268177073501347cf3937adcfc74459832c8f8",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The CPU metric for the payments service shows normal and low utilization with no signs of resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments memory was normal at 184 normal, now 187, max 193, with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T09:14:39.218529Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\query_metrics-9694afdaeab0f0ca.json",
+   "raw_hash": "9694afdaeab0f0cae2b2ff446ffd0513e8e43060d2dc42a42b14e17274ff5ea3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The memory values for the payments service remain within a narrow range around the normal baseline of 184 MB with no spike or exhaustion near the incident time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments db_pool_in_use was normal at 3.12 normal, now 2.64, max 4.56, with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T09:14:39.445283Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\query_metrics-8d5736ad6bf22c92.json",
+   "raw_hash": "8d5736ad6bf22c925bfd6dcca85db45368300d310dfbebc5eb182a5b35dc4a88",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The db_pool_in_use metric for payments shows values near the normal baseline of 3.12, with a maximum of only 4.56 and a minimum of 2.17, indicating the connection pool was not exhausted during the incident.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The payments release d-483 at 2026-10-19 09:05:58 by dev.patel performed an ops: rotate bank API credentials change.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:14:45.263335Z",
+   "data_start": "2026-10-16T09:07:08Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\list_deploys-8970b66bee090f33.json",
+   "raw_hash": "8970b66bee090f33d24a357234de5f97a14e06317b75cca85690c75d061e0b61",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a deploy in the payments service at 09:05:58 on 2026-10-19 with the message 'ops: rotate bank API credentials', which directly aligns with the hypothesis that a credential change in the payments service caused the 401 Unauthorized errors at 09:06:10.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The commit diff for 5174884d20 shows config/secrets.ref.yaml changed bank_token_ref from vault://bank/token/v7 to vault://bank/token/v6.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "5174884d20"
+   },
+   "called_at": "2026-12-05T09:14:45.893249Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_commit_diff-8af4ebf0acea6d4c.json",
+   "raw_hash": "8af4ebf0acea6d4c1bc896bfbfcb679e1a03adf55b8bd8d39a9949640e228a90",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The commit diff shows a token version was rotated from v7 to v6, which is a configuration change that would likely fix a credential failure rather than cause one, and it does not indicate the token expired at 09:06:10.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The orders release d-565 at 2026-10-17 03:05:00 by r.iyer was a fix: handle empty cart with no bank API or connection changes.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:14:45.591129Z",
+   "data_start": "2026-10-16T09:07:08Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\list_deploys-d79a661ef3e5c789.json",
+   "raw_hash": "d79a661ef3e5c7894b93c787bc14613cf00b909bff2fe5d275cfa31ca2c53d06",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows a deploy in the orders service, which is unrelated to the payments service and its dependency on the bank API.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The payments release d-483 at 2026-10-19 09:05:58 by dev.patel is titled 'ops: rotate bank API credentials', which aligns with a bank API availability issue.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T09:14:50.411353Z",
+   "data_start": "2026-10-16T09:07:08Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\list_deploys-8970b66bee090f33.json",
+   "raw_hash": "8970b66bee090f33d24a357234de5f97a14e06317b75cca85690c75d061e0b61",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The deploy data shows a dependency update and a bank API credential rotation, which are related to the payments service and its bank API connection, but the data does not indicate whether the bank API or the connection was actually unavailable during the incident.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The commit diff for d-483 shows config/secrets.ref.yaml changed bank_token_ref from vault://bank/token/v7 to vault://bank/token/v6, directly changing the bank API credential.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "5174884d20"
+   },
+   "called_at": "2026-12-05T09:14:50.742065Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_commit_diff-8af4ebf0acea6d4c.json",
+   "raw_hash": "8af4ebf0acea6d4c1bc896bfbfcb679e1a03adf55b8bd8d39a9949640e228a90",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['483']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The commit diff for d-483 shows the bank_token_ref was rotated to v6 at 2026-10-19 09:05:58, which is the exact time the incident started at 09:06:10.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "5174884d20"
+   },
+   "called_at": "2026-12-05T09:14:50.742065Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_commit_diff-8af4ebf0acea6d4c.json",
+   "raw_hash": "8af4ebf0acea6d4c1bc896bfbfcb679e1a03adf55b8bd8d39a9949640e228a90",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['483', '2026', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls payments, so if payments fails, orders would see errors, but the root cause is in payments, not orders.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:14:51.040026Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph only shows the static call structure and does not indicate whether the payments service is actually unavailable or unreachable by the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "Commit d-483 diff shows bank_token_ref changed from vault://bank/token/v7 to vault://bank/token/v6 at 2026-10-19 09:05:58, which aligns with the 09:06:10 401 Unauthorized in payments.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "5174884d20"
+   },
+   "called_at": "2026-12-05T09:14:54.805519Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_commit_diff-8af4ebf0acea6d4c.json",
+   "raw_hash": "8af4ebf0acea6d4c1bc896bfbfcb679e1a03adf55b8bd8d39a9949640e228a90",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['483', '2026', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The diff shows a token version downgrade (v7 to v6), not a general bank API or connection unavailability, contradicting the dependency_unavailable claim in h1.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "5174884d20"
+   },
+   "called_at": "2026-12-05T09:14:54.805519Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_commit_diff-8af4ebf0acea6d4c.json",
+   "raw_hash": "8af4ebf0acea6d4c1bc896bfbfcb679e1a03adf55b8bd8d39a9949640e228a90",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The commit diff shows a credential rotation in the payments service, which points to a credential_failure rather than a dependency_unavailable as the root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls payments, so if payments fails due to a credential issue, orders errors are a downstream symptom, not the root cause.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T09:14:55.348833Z",
+   "data_start": "2026-10-19T09:05:00Z",
+   "data_end": "2026-10-19T09:07:08Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\A5-test\\sc-063\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph only shows that orders calls payments, but it does not indicate whether payments is actually unavailable or if the errors are due to a downstream dependency failure.",
+  "precedes_symptom": null
+ }
+]

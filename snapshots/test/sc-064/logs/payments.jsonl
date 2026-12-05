@@ -1,0 +1,158 @@
+{"ts": "2026-10-19T16:27:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 88ms", "trace_id": "bab6cda2288c44c3"}
+{"ts": "2026-10-19T16:27:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 84ms", "trace_id": "49290efc451a1691"}
+{"ts": "2026-10-19T16:27:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 55ms", "trace_id": "91732419fb0ea97a"}
+{"ts": "2026-10-19T16:27:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 112ms", "trace_id": "a07a39a206a402e1"}
+{"ts": "2026-10-19T16:27:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 74ms", "trace_id": "35e1a0e23cd146b8"}
+{"ts": "2026-10-19T16:27:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 101ms", "trace_id": "4f3fc2ba9337910b"}
+{"ts": "2026-10-19T16:27:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 68ms", "trace_id": "ba901117739c0a82"}
+{"ts": "2026-10-19T16:27:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 88ms", "trace_id": "af6234d3308f1b64"}
+{"ts": "2026-10-19T16:27:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 104ms", "trace_id": "3cd09195559d1ccd"}
+{"ts": "2026-10-19T16:27:40.150Z", "service": "payments", "level": "WARN", "message": "slow request to /health took 531ms", "trace_id": "55131ce4bc438b97"}
+{"ts": "2026-10-19T16:27:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 77ms", "trace_id": "07d11e2fdca2dc7f"}
+{"ts": "2026-10-19T16:27:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 93ms", "trace_id": "6bcb45a0716752ea"}
+{"ts": "2026-10-19T16:27:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 96ms", "trace_id": "a2ad614c939f9c13"}
+{"ts": "2026-10-19T16:28:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 78ms", "trace_id": "f9b02531ae8a4196"}
+{"ts": "2026-10-19T16:28:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 58ms", "trace_id": "b591091bce6bf1bb"}
+{"ts": "2026-10-19T16:28:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 113ms", "trace_id": "a356c3d12cd6abc0"}
+{"ts": "2026-10-19T16:28:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 115ms", "trace_id": "c006ef638a8ce33d"}
+{"ts": "2026-10-19T16:28:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 55ms", "trace_id": "1fa5a0eda08c40bb"}
+{"ts": "2026-10-19T16:28:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 125ms", "trace_id": "db7b5086be16311b"}
+{"ts": "2026-10-19T16:28:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 53ms", "trace_id": "82640dbb91c3a9c4"}
+{"ts": "2026-10-19T16:28:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 65ms", "trace_id": "ae26175156a7241a"}
+{"ts": "2026-10-19T16:28:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 124ms", "trace_id": "f0c3484810ae625a"}
+{"ts": "2026-10-19T16:28:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 66ms", "trace_id": "195b899403d2436e"}
+{"ts": "2026-10-19T16:28:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 67ms", "trace_id": "4eff6973fcd3afcc"}
+{"ts": "2026-10-19T16:28:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 76ms", "trace_id": "e6fa432f10a2e35a"}
+{"ts": "2026-10-19T16:28:55.150Z", "service": "payments", "level": "WARN", "message": "connection reset by peer while reading response (recovered)", "trace_id": "29c998d559e947fb"}
+{"ts": "2026-10-19T16:29:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 125ms", "trace_id": "8ce5b33c46f23c0d"}
+{"ts": "2026-10-19T16:29:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 108ms", "trace_id": "6e0687a4b592dbcb"}
+{"ts": "2026-10-19T16:29:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 123ms", "trace_id": "8007bdedf93f53e7"}
+{"ts": "2026-10-19T16:29:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 148ms", "trace_id": "97117c370d9be8eb"}
+{"ts": "2026-10-19T16:29:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 121ms", "trace_id": "14a79e3a84167a78"}
+{"ts": "2026-10-19T16:29:25.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 57ms", "trace_id": "684f554f6d56dc42"}
+{"ts": "2026-10-19T16:29:25.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "35668a54a3e41a6e"}
+{"ts": "2026-10-19T16:29:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 89ms", "trace_id": "3270bd25ecd5876c"}
+{"ts": "2026-10-19T16:29:30.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "74915304f52fdfde"}
+{"ts": "2026-10-19T16:29:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 76ms", "trace_id": "6d5b3bba9e02b079"}
+{"ts": "2026-10-19T16:29:35.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "a78ff9234a35efaa"}
+{"ts": "2026-10-19T16:29:40.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 86ms", "trace_id": "3a3d70fd737888db"}
+{"ts": "2026-10-19T16:29:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 126ms", "trace_id": "6b3187647e44191d"}
+{"ts": "2026-10-19T16:29:45.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "eafa7c8aa34eb3b7"}
+{"ts": "2026-10-19T16:29:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 62ms", "trace_id": "5dc9174b7f76b159"}
+{"ts": "2026-10-19T16:29:50.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "45731b74b2b506ae"}
+{"ts": "2026-10-19T16:29:55.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 65ms", "trace_id": "363f3d5b3e3f2ba9"}
+{"ts": "2026-10-19T16:29:55.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "2f98b9d82329c23d"}
+{"ts": "2026-10-19T16:30:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 117ms", "trace_id": "a653d78b518462f3"}
+{"ts": "2026-10-19T16:30:00.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "43d11b0ebd01216f"}
+{"ts": "2026-10-19T16:30:05.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 64ms", "trace_id": "de1c2d84fd24a600"}
+{"ts": "2026-10-19T16:30:05.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "5d5cfd0cfe6297a2"}
+{"ts": "2026-10-19T16:30:10.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 98ms", "trace_id": "40206101804800e7"}
+{"ts": "2026-10-19T16:30:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 84ms", "trace_id": "17377a946e64336f"}
+{"ts": "2026-10-19T16:30:15.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "b004f68bf7ede414"}
+{"ts": "2026-10-19T16:30:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 93ms", "trace_id": "34a8b03cc7352312"}
+{"ts": "2026-10-19T16:30:20.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "31f8d86a9e1a9cd8"}
+{"ts": "2026-10-19T16:30:25.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 85ms", "trace_id": "920d796f096ed851"}
+{"ts": "2026-10-19T16:30:25.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "cc4845020edb54d9"}
+{"ts": "2026-10-19T16:30:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 120ms", "trace_id": "ae6233fb702e97b1"}
+{"ts": "2026-10-19T16:30:30.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "630de1b5a4b53bda"}
+{"ts": "2026-10-19T16:30:35.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 136ms", "trace_id": "cecc16c24e37c767"}
+{"ts": "2026-10-19T16:30:35.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "132f8c847790e259"}
+{"ts": "2026-10-19T16:30:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 85ms", "trace_id": "92ada26c7084c2df"}
+{"ts": "2026-10-19T16:30:45.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 134ms", "trace_id": "9a81f9d519b4f2d1"}
+{"ts": "2026-10-19T16:30:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 116ms", "trace_id": "d87c998108a39018"}
+{"ts": "2026-10-19T16:30:50.150Z", "service": "payments", "level": "WARN", "message": "cache miss ratio above 20% for 1m", "trace_id": "02440b9dc65c6f8a"}
+{"ts": "2026-10-19T16:30:50.300Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "9ca6a33c4a02080e"}
+{"ts": "2026-10-19T16:30:55.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 94ms", "trace_id": "9b5a32d3b845807a"}
+{"ts": "2026-10-19T16:30:55.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "09b6ef7e708e6251"}
+{"ts": "2026-10-19T16:31:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 125ms", "trace_id": "79065cb8d87bdec0"}
+{"ts": "2026-10-19T16:31:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 93ms", "trace_id": "deedbbf612091514"}
+{"ts": "2026-10-19T16:31:05.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "5fb67721da00d74f"}
+{"ts": "2026-10-19T16:31:10.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 78ms", "trace_id": "9ce60d0d26db0acc"}
+{"ts": "2026-10-19T16:31:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 57ms", "trace_id": "d9155848a55ba153"}
+{"ts": "2026-10-19T16:31:15.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "a144693a1b20cb5b"}
+{"ts": "2026-10-19T16:31:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 131ms", "trace_id": "02c8fb7ff0fbdc9e"}
+{"ts": "2026-10-19T16:31:20.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "13d8825facee250b"}
+{"ts": "2026-10-19T16:31:25.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 107ms", "trace_id": "a32fe89aa4236f60"}
+{"ts": "2026-10-19T16:31:25.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "14d9953d68de813d"}
+{"ts": "2026-10-19T16:31:30.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 106ms", "trace_id": "069cb14c070edff0"}
+{"ts": "2026-10-19T16:31:30.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "b92014123ee5cb1d"}
+{"ts": "2026-10-19T16:31:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 76ms", "trace_id": "2c2ad767c2739c61"}
+{"ts": "2026-10-19T16:31:35.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "2a120ee67c5898e7"}
+{"ts": "2026-10-19T16:31:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 108ms", "trace_id": "678e42b53a2baefd"}
+{"ts": "2026-10-19T16:31:40.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "150341d2802112e3"}
+{"ts": "2026-10-19T16:31:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 104ms", "trace_id": "b63893e4cd188d74"}
+{"ts": "2026-10-19T16:31:45.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "1e976456f4b1b9df"}
+{"ts": "2026-10-19T16:31:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 136ms", "trace_id": "0a3e05ef616632da"}
+{"ts": "2026-10-19T16:31:50.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "ec396661fcb00008"}
+{"ts": "2026-10-19T16:31:55.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 141ms", "trace_id": "9b04bbcfc50eaded"}
+{"ts": "2026-10-19T16:32:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 138ms", "trace_id": "32096db2a07be324"}
+{"ts": "2026-10-19T16:32:00.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "de32b7576979e741"}
+{"ts": "2026-10-19T16:32:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 52ms", "trace_id": "967bfb1a5f65d026"}
+{"ts": "2026-10-19T16:32:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 115ms", "trace_id": "0e58983faebc6a77"}
+{"ts": "2026-10-19T16:32:10.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "8bddf056964e1fae"}
+{"ts": "2026-10-19T16:32:15.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 144ms", "trace_id": "66aa166a5abae10c"}
+{"ts": "2026-10-19T16:32:15.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "911ae05ecdd557a8"}
+{"ts": "2026-10-19T16:32:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 74ms", "trace_id": "a3d29c048c16029b"}
+{"ts": "2026-10-19T16:32:20.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "f139e3738a952f3e"}
+{"ts": "2026-10-19T16:32:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 116ms", "trace_id": "6875a31dfda2d7c3"}
+{"ts": "2026-10-19T16:32:25.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "8396cf56ea850a49"}
+{"ts": "2026-10-19T16:32:30.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 141ms", "trace_id": "023244c77377f0a1"}
+{"ts": "2026-10-19T16:32:30.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "2c201ee10610214c"}
+{"ts": "2026-10-19T16:32:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 80ms", "trace_id": "3f5c9526694e8ffe"}
+{"ts": "2026-10-19T16:32:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 122ms", "trace_id": "63e052e876ff365a"}
+{"ts": "2026-10-19T16:32:40.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "bc87273a55ca28c3"}
+{"ts": "2026-10-19T16:32:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 98ms", "trace_id": "30a366e01beacb05"}
+{"ts": "2026-10-19T16:32:45.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "526a7f1548e3aaf9"}
+{"ts": "2026-10-19T16:32:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 136ms", "trace_id": "c449f46c475a0543"}
+{"ts": "2026-10-19T16:32:50.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "7a4cd76ece4226fc"}
+{"ts": "2026-10-19T16:32:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 120ms", "trace_id": "515e321819e1731d"}
+{"ts": "2026-10-19T16:32:55.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "9299376f8cdfe344"}
+{"ts": "2026-10-19T16:33:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 98ms", "trace_id": "c17016ba3b74776d"}
+{"ts": "2026-10-19T16:33:00.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "fe7a35b361cb1887"}
+{"ts": "2026-10-19T16:33:05.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 98ms", "trace_id": "ed04db5cbeecc10c"}
+{"ts": "2026-10-19T16:33:05.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "4613ff9f7e2f0bc5"}
+{"ts": "2026-10-19T16:33:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 102ms", "trace_id": "11eda8d8e720295d"}
+{"ts": "2026-10-19T16:33:10.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "53007c9f433eeec8"}
+{"ts": "2026-10-19T16:33:15.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 123ms", "trace_id": "f3bbd287e2e5c57a"}
+{"ts": "2026-10-19T16:33:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 87ms", "trace_id": "5c448db9ad264028"}
+{"ts": "2026-10-19T16:33:20.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "f45ab11d9b40f85f"}
+{"ts": "2026-10-19T16:33:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 85ms", "trace_id": "0a4949145cb2d803"}
+{"ts": "2026-10-19T16:33:25.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "5a548d4b516cbfdd"}
+{"ts": "2026-10-19T16:33:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 71ms", "trace_id": "afff5907b8a8ef7c"}
+{"ts": "2026-10-19T16:33:30.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "0b2237608b021fd8"}
+{"ts": "2026-10-19T16:33:35.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 129ms", "trace_id": "35f2c9e602bd01a3"}
+{"ts": "2026-10-19T16:33:35.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "285e209ca8b17066"}
+{"ts": "2026-10-19T16:33:40.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 87ms", "trace_id": "0126ea2438bf6fb3"}
+{"ts": "2026-10-19T16:33:40.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "83453595a22bb971"}
+{"ts": "2026-10-19T16:33:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 113ms", "trace_id": "13f9df8e682754cf"}
+{"ts": "2026-10-19T16:33:45.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "c5a7385d7dcf1bdc"}
+{"ts": "2026-10-19T16:33:50.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 102ms", "trace_id": "6cbfcf85e63649f8"}
+{"ts": "2026-10-19T16:33:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 54ms", "trace_id": "e9d76c70cbce9586"}
+{"ts": "2026-10-19T16:33:55.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "a9cffb478191b829"}
+{"ts": "2026-10-19T16:34:00.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 126ms", "trace_id": "f56e536c02f66b98"}
+{"ts": "2026-10-19T16:34:00.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "df3ff1f0aa67c926"}
+{"ts": "2026-10-19T16:34:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 66ms", "trace_id": "b46638047a184a87"}
+{"ts": "2026-10-19T16:34:05.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "54ee19bd90da80e2"}
+{"ts": "2026-10-19T16:34:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 59ms", "trace_id": "3de2de15710d6814"}
+{"ts": "2026-10-19T16:34:10.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "6c6db4ee5574f8f9"}
+{"ts": "2026-10-19T16:34:15.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 73ms", "trace_id": "9d35de7ba4760f81"}
+{"ts": "2026-10-19T16:34:15.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "c39a3de4e8dfa841"}
+{"ts": "2026-10-19T16:34:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 105ms", "trace_id": "64d6615294edbb96"}
+{"ts": "2026-10-19T16:34:25.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 95ms", "trace_id": "766da34e8b574665"}
+{"ts": "2026-10-19T16:34:25.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "af5181a4d77aa20b"}
+{"ts": "2026-10-19T16:34:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 73ms", "trace_id": "da012f71885252a5"}
+{"ts": "2026-10-19T16:34:30.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "4b21d89b65c9bc72"}
+{"ts": "2026-10-19T16:34:35.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 87ms", "trace_id": "d61225bd585a5cac"}
+{"ts": "2026-10-19T16:34:35.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "05c8e8567aad06b4"}
+{"ts": "2026-10-19T16:34:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 91ms", "trace_id": "1a72aea8b9aa5434"}
+{"ts": "2026-10-19T16:34:40.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "c9a3eb62134a82f2"}
+{"ts": "2026-10-19T16:34:45.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 100ms", "trace_id": "bd2b45c2809cbd83"}
+{"ts": "2026-10-19T16:34:45.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "71389bda737beaa7"}
+{"ts": "2026-10-19T16:34:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 121ms", "trace_id": "05d90256cd4299ca"}
+{"ts": "2026-10-19T16:34:50.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "31f36d8f8bf59e0b"}
+{"ts": "2026-10-19T16:34:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 135ms", "trace_id": "a531c9090be1279d"}
+{"ts": "2026-10-19T16:34:55.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "cfe17b7cb88f6327"}
+{"ts": "2026-10-19T16:35:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 75ms", "trace_id": "c8ce2d1e1cee5b41"}
+{"ts": "2026-10-19T16:35:00.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "ad4264ac1042f0b1"}
+{"ts": "2026-10-19T16:35:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 78ms", "trace_id": "62e6f347cca2b42e"}
+{"ts": "2026-10-19T16:35:05.150Z", "service": "payments", "level": "ERROR", "message": "charge failed: 401 Unauthorized from bank gateway (expired token)", "trace_id": "584a715993c29779"}

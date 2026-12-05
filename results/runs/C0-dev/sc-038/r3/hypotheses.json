@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The 02:50:55 UTC release introducing discount code checkout passed an invalid value to pricing.py, causing a TypeError and 5xx errors starting at 02:51:15.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "A configuration change in the same release could have altered discount or pricing behavior.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders could be the root cause if it calls pricing logic, but orders metrics are normal and it does not call gateway.",
+  "created_by": "single"
+ }
+]

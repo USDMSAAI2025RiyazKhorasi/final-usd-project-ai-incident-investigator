@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service is exhausting its own memory, likely due to a memory leak or unbounded data growth in a recent code or config change.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "A code change in a recent release introduced a memory leak or inefficient data structure in the orders service.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "A configuration change in a recent release increased memory pressure in the orders service, such as larger batch sizes or cache settings.",
+  "created_by": "supervisor"
+ }
+]

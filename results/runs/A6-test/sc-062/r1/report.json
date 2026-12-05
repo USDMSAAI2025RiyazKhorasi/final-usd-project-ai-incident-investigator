@@ -1,0 +1,253 @@
+{
+  "investigation_id": "A6-sc-062-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h4",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The bank API credentials were rotated in a release at 02:26:38 to vault://bank/token/v6, but the bank rejected requests with 401 Unauthorized starting at 02:26:45, causing a spike in payments error_rate and downstream failures in orders and gateway.",
+    "created_by": "investigator"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h4",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The bank API credentials were rotated in a release at 02:26:38 to vault://bank/token/v6, but the bank rejected requests with 401 Unauthorized starting at 02:26:45, causing a spike in payments error_rate and downstream failures in orders and gateway.",
+      "created_by": "investigator"
+    },
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "The bank API that payments depends on became unreachable or started rejecting requests, causing a sudden spike in 5xx errors at 02:26:45.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders began failing at 02:27:05 because it calls payments, which is now erroring out, so the root cause is the payments dependency failure rather than an independent orders issue.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": 1.0,
+    "evidence_margin": 2.0,
+    "combined": 0.7692141319873878
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e10",
+    "e11"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-85d7833c",
+    "idempotency_key": "b69611e0c6403d0c",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-e09"
+    },
+    "evidence_ids": [
+      "e10",
+      "e11"
+    ],
+    "preconditions": {
+      "deploy_id": "d-1ef",
+      "previous_deploy_id": "d-e09",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T09:16:47.642696Z",
+    "expires_at": "2026-12-05T09:31:47.642696Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The evidence directly links the 02:26:38 credential rotation to the 02:26:45 401 errors in payments, and the subsequent orders and gateway failures are clearly downstream symptoms. There are no unresolved contradictions to the accepted hypothesis.",
+  "timeline": [
+    {
+      "t": 0.003,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.004,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.01,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.28,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.707,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 4.274,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.84,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.132,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.57,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.132,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "search_logs"
+    },
+    {
+      "t": 7.045,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "list_deploys"
+    },
+    {
+      "t": 7.66,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 8.496,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "search_logs"
+    },
+    {
+      "t": 10.309,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e1"
+    },
+    {
+      "t": 10.536,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e2"
+    },
+    {
+      "t": 10.537,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e3"
+    },
+    {
+      "t": 11.013,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e4"
+    },
+    {
+      "t": 11.28,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e5"
+    },
+    {
+      "t": 11.494,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e6"
+    },
+    {
+      "t": 11.731,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e7"
+    },
+    {
+      "t": 11.732,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e8"
+    },
+    {
+      "t": 12.509,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 12.988,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 13.827,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "list_deploys"
+    },
+    {
+      "t": 14.684,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 15.775,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e9"
+    },
+    {
+      "t": 16.014,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e10"
+    },
+    {
+      "t": 16.335,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e11"
+    },
+    {
+      "t": 16.817,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

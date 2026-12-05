@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e8",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e9",
+  "resolved_by_critic": "The e9 contradiction is a direct verified contradiction that the bank API is not down or unreachable, which fatally undermines the dependency_unavailable claim in h1; it cannot be explained away and must be resolved by finding an internal cause for the payments latency and CPU spike."
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e15",
+  "resolved_by_critic": "The db_query_p95 metric shows no sustained departure, but the latency and CPU spike in payments is severe and internal, so a database performance issue remains a plausible but unconfirmed alternative to an external dependency problem."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e16",
+  "resolved_by_critic": "The normal dependency_up metric only shows the bank API is reachable, but a slow or partially failing external dependency can still cause high latency and CPU without a full outage, so this does not fully rule out a dependency issue."
+ }
+]

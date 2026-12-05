@@ -1,0 +1,369 @@
+{
+  "investigation_id": "C2-sc-063-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h4",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The most recent release d-483 rotated the bank API credential to vault://bank/token/v6, which may be invalid or rejected by the bank, causing the 5xx surge in payments.",
+    "created_by": "changes"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h4",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The most recent release d-483 rotated the bank API credential to vault://bank/token/v6, which may be invalid or rejected by the bank, causing the 5xx surge in payments.",
+      "created_by": "changes"
+    },
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "payments is failing because its downstream dependency (bank) is unreachable or timing out, causing the 5xx surge.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders error rate rose after payments because it calls payments and is now receiving errors/timeouts from it, making it a secondary symptom rather than the root cause.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": 1.0,
+    "evidence_margin": 3.0,
+    "combined": 0.7847240714760956
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e13",
+    "e17",
+    "e18"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-7002fc4b",
+    "idempotency_key": "ef72ce31e60850a0",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-3c2"
+    },
+    "evidence_ids": [
+      "e13",
+      "e17",
+      "e18"
+    ],
+    "preconditions": {
+      "deploy_id": "d-483",
+      "previous_deploy_id": "d-3c2",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T09:02:26.227195Z",
+    "expires_at": "2026-12-05T09:17:26.227195Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The evidence directly links the 5xx surge to a credential rotation in release d-483 and confirms expired token errors in the payments logs, while the dependency_unavailable hypothesis is contradicted by the specific 401 Unauthorized log text and the unchanged dependency_up metric. The error propagation to orders and gateway is a secondary effect of the payments failure.",
+  "timeline": [
+    {
+      "t": 0.005,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.005,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.01,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.321,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.812,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.183,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.097,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 3.335,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 4.573,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e3"
+    },
+    {
+      "t": 5.875,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 6.1,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 6.57,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.957,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.319,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.588,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 9.828,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 10.096,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 11.347,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e7"
+    },
+    {
+      "t": 11.589,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 12.9,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 13.244,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 13.578,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 15.747,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e8"
+    },
+    {
+      "t": 15.983,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 16.257,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 16.263,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e11"
+    },
+    {
+      "t": 17.519,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 17.791,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 18.127,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 18.539,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 20.191,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e12"
+    },
+    {
+      "t": 20.425,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e13"
+    },
+    {
+      "t": 20.681,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 21.004,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 21.293,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 22.901,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e14"
+    },
+    {
+      "t": 22.909,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e15"
+    },
+    {
+      "t": 24.25,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 25.027,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 26.327,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 26.786,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 27.846,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e16"
+    },
+    {
+      "t": 28.065,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e17"
+    },
+    {
+      "t": 28.327,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 29.514,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e18"
+    },
+    {
+      "t": 29.822,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e19"
+    },
+    {
+      "t": 30.731,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 35.708,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

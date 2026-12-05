@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e14",
+  "resolved_by_critic": "The log message explicitly states 'expired token', which is a credential_failure, and the e1 contradiction in h1 is resolved by recognizing that a credential failure is a specific cause of dependency unavailability rather than a generic network outage."
+ }
+]

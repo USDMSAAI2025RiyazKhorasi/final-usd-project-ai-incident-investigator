@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The payments service is unable to reach its bank dependency, causing a surge in 5xx errors that then propagate to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "The payments service exhausted a local resource (e.g., memory or database connections to its own store) and began returning 5xx errors before the bank dependency failure.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "The orders service cannot reach the payments service, and the observed payments 5xx errors are actually a downstream symptom of an orders-side network or connection issue.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service's credentials for the external bank API were rejected (expired token), causing 12x 401 Unauthorized errors starting at 16:29:25 and leading to 503 responses that propagated to orders.",
+  "created_by": "logs"
+ }
+]

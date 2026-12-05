@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank API is unreachable or timing out, causing payments to return 5xx errors and triggering the high error rate alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls the failing payments service, making it a symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate increased because it calls orders, which in turn calls the failing payments service, so it is also a downstream symptom.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The bank API is rejecting payments because the access token expired (401 Unauthorized), causing downstream errors in orders and gateway.",
+  "created_by": "logs"
+ }
+]

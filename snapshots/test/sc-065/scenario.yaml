@@ -1,0 +1,23 @@
+id: sc-065
+family: expired_credential|payments|downstream_alert
+split: test
+fault: expired_credential
+target: payments
+noise: downstream_alert
+difficulty: hard
+intensity: low
+onset_offset_s: 172
+alert_name: HighErrorRate
+alert_service: orders
+held_out_fault: true
+seed: 1127381455
+ground_truth:
+  root_cause_service: payments
+  root_cause_type: credential_failure
+  expected_evidence:
+  - log:401 Unauthorized
+  correct_fix:
+    action: rollback
+    target: payments
+  relevant_runbooks:
+  - runbook:payments-expired_credential

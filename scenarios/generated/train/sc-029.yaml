@@ -1,0 +1,24 @@
+id: sc-029
+family: slow_query|inventory|unrelated_deploy
+split: train
+fault: slow_query
+target: inventory
+noise: unrelated_deploy
+difficulty: medium
+intensity: medium
+onset_offset_s: 147
+alert_name: HighLatency
+alert_service: inventory
+held_out_fault: false
+seed: 372833444
+ground_truth:
+  root_cause_service: inventory
+  root_cause_type: database_performance
+  expected_evidence:
+  - metric:db_query_seconds
+  - log:slow query
+  correct_fix:
+    action: rollback
+    target: inventory
+  relevant_runbooks:
+  - runbook:inventory-slow_query

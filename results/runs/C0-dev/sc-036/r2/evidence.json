@@ -1,0 +1,208 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighErrorRate on gateway fired at 12:14:16 UTC with gateway 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:17:20.917331Z",
+   "data_start": "2026-10-11T12:14:16Z",
+   "data_end": "2026-10-11T12:14:16Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\get_alert-2ad66aea82706c26.json",
+   "raw_hash": "2ad66aea82706c26ad82e11c1c3367f8520d13174bd1503229cfa3840f88a2dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Service graph shows gateway calls orders and depends on nothing external, so the problem originates in gateway or its direct dependencies.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:17:21.132808Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway error_rate departed from normal (up) at 12:13:25, with normal 0.002 and now 0.153.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:17:21.343191Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\scan_anomalies-bb99f7454f57673a.json",
+   "raw_hash": "bb99f7454f57673ad829d541119ed7272f7d721772afb1f23fb985963338d74b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "List of deploys shows gateway release d-895 at 2026-10-11 12:13:14 by s.okafor with commit 5926cae651 feat: apply discount codes at checkout, just before the anomaly.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {},
+   "called_at": "2026-12-05T07:17:21.702111Z",
+   "data_start": "2026-10-08T12:14:46Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\list_deploys-c337c73e4abb4974.json",
+   "raw_hash": "c337c73e4abb4974305081344d6e67e2e23506d5df7391c7af7c80203af22fab",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit diff for 5926cae651 shows app/handlers/checkout.py added code = request.json['discount_code'] in the discount codes at checkout feature.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "5926cae651"
+   },
+   "called_at": "2026-12-05T07:17:22.241617Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\get_commit_diff-27837f279035b910.json",
+   "raw_hash": "27837f279035b9100e661a12df88186514d86166d9d2a52db9f1c3ef8cd6e01b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Gateway search_logs found 9x ERROR first 12:13:25 last 12:14:45: Traceback in app/pricing.py line 41, in total TypeError: unsupported operand type(s).",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:17:24.577183Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\search_logs-b8eb8d99781d3276.json",
+   "raw_hash": "b8eb8d99781d327658ca0e3019914f516fcf72911aea4472220a7ed45a0bb4d3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Gateway search_logs for 'pricing' found 9 matching lines in 1 pattern: same TypeError in app/pricing.py line 41 from 12:13:25 to 12:14:45.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "pricing",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:17:25.011565Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\search_logs-9d628465af981a8c.json",
+   "raw_hash": "9d628465af981a8cc149951e20bb52720c9e399a1e9459c4d36dd1017a78eb2e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Gateway search_logs for 'TypeError' found 9 matching lines in 1 pattern: same TypeError in app/pricing.py line 41 from 12:13:25 to 12:14:45.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "TypeError",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:17:26.475925Z",
+   "data_start": "2026-10-11T12:11:00Z",
+   "data_end": "2026-10-11T12:14:46Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-036\\r2\\raw\\search_logs-c07071d8222b5f1d.json",
+   "raw_hash": "c07071d8222b5f1d62c3be3513447920da3a23db4de0ee78052fc67df8105e6c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications lost its redis dependency at 07:50:10, causing the 5xx surge and triggering downstream errors in orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders may be experiencing a secondary issue (e.g., postgres or downstream call failures) that began at 07:50:25 and contributed to its own error rate increase.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway's error rate rise at 07:50:40 is likely a downstream symptom of orders and notifications failing, not an independent root cause.",
+  "created_by": "supervisor"
+ }
+]

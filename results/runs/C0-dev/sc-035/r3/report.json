@@ -1,0 +1,235 @@
+{
+  "investigation_id": "C0-sc-035-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "gateway",
+    "cause_type": "code_change",
+    "description": "The gateway release d-461 at 05:21:03 added discount code handling in checkout.py that reads request.json['discount_code'], causing a TypeError in app/pricing.py line 41 and 5xx errors starting at 05:21:10.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "gateway",
+      "cause_type": "code_change",
+      "description": "The gateway release d-461 at 05:21:03 added discount code handling in checkout.py that reads request.json['discount_code'], causing a TypeError in app/pricing.py line 41 and 5xx errors starting at 05:21:10.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "Orders database queries could be slow, but db_query_p95 and db_pool_in_use show no sustained departure from normal.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "Payments depends on a bank external API, but error_rate is normal and no dependency_up issues are seen.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 5.0,
+    "combined": 0.8481776927230634
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-6fabd1d2",
+    "idempotency_key": "693349f8e5749912",
+    "action": "rollback",
+    "target": "gateway",
+    "params": {
+      "to_deploy": "d-6dd"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-461",
+      "previous_deploy_id": "d-6dd",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:04:32.756243Z",
+    "expires_at": "2026-12-05T07:19:32.756243Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The gateway error rate spiked at 05:21:10 to 0.139, just after the gateway release d-461 at 05:21:03. The commit diff added discount_code handling in checkout.py, and error logs show a TypeError in app/pricing.py line 41. No downstream service shows anomalies, confirming the root cause is a code change in the gateway.",
+  "timeline": [
+    {
+      "t": 2.731,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 5.134,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 5.581,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 6.823,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.332,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.607,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.962,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.38,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.933,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.43,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.756,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.126,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.454,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.974,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.303,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.602,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 13.956,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 15.531,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 16.218,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 16.701,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 18.553,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 18.554,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 18.554,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 18.554,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 18.554,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    }
+  ],
+  "outcome": null
+}

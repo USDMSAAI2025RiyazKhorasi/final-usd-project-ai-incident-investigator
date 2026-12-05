@@ -1,0 +1,142 @@
+{
+  "investigation_id": "C0-sc-064-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The payments service deployed a commit that rotated bank API credentials to an expired token (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway starting at 16:29:25 UTC.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The payments service deployed a commit that rotated bank API credentials to an expired token (vault://bank/token/v6), causing 401 Unauthorized errors from the bank gateway starting at 16:29:25 UTC.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "config_change",
+      "description": "The same deploy changed a configuration value (bank_token_ref), which is a config change that broke the service by pointing to an invalid secret.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.7992830359649205
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-8e7b6b11",
+    "idempotency_key": "50a3684ee46a434c",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-e1f"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-1b7",
+      "previous_deploy_id": "d-e1f",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:58:16.482943Z",
+    "expires_at": "2026-12-05T09:13:16.482943Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The payments service began returning 5xx errors at 16:29:25 UTC due to a credential failure after a deploy at 16:29:17 UTC changed the bank API token reference to an expired version (vault://bank/token/v6). The alert on payments is a direct symptom of this root cause. Gateway and orders errors are secondary effects from calling the failing payments service.",
+  "timeline": [
+    {
+      "t": 0.599,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.804,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.985,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.437,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.741,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.256,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.632,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 5.259,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 5.259,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 5.259,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 5.259,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    }
+  ],
+  "outcome": null
+}

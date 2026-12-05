@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The absence of explicit memory or GC log lines in the ALL+ log set does not rule out a memory leak, as the leak may be occurring in a non-logged code path or the logs may be at a level that omits such details, but this remains a significant gap that must be closed before accepting a code_change root"
+ }
+]

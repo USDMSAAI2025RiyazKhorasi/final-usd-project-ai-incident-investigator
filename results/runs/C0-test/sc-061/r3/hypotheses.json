@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service started returning 401 Unauthorized errors to the bank API after a credential rotation deploy at 19:27:13 UTC because the new credentials were not accepted.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be failing because payments is down, but the root issue is the bank API credential rejection in payments.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway errors are a downstream symptom of the payments failure, not the root cause.",
+  "created_by": "single"
+ }
+]

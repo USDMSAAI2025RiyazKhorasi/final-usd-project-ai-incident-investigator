@@ -1,0 +1,291 @@
+{
+  "investigation_id": "C0-sc-053-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "resource_exhaustion",
+    "description": "orders memory rose from 175 MB to 502 MB starting at 11:28:50 due to internal memory pressure, with no corresponding CPU, request rate, or database load increase.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "orders memory rose from 175 MB to 502 MB starting at 11:28:50 due to internal memory pressure, with no corresponding CPU, request rate, or database load increase.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "the orders release d-85b at 09:27:00 could have introduced a memory leak via the logging change, though the commit is small and no other metrics support this.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders depends on payments, inventory, and notifications, but dependency_up is 1.00 and no other service anomalies were observed, making this unlikely.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": null,
+    "evidence_margin": -1.0,
+    "combined": 0.40214845845567576
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9"
+  ],
+  "open_contradictions": [
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e4",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e5",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e6",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e7",
+      "resolved_by_critic": null
+    },
+    {
+      "hypothesis_id": "h1",
+      "evidence_id": "e8",
+      "resolved_by_critic": null
+    }
+  ],
+  "proposed_action": {
+    "id": "act-b3f774ac",
+    "idempotency_key": "13dff172978499b7",
+    "action": "restart",
+    "target": "orders",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9"
+    ],
+    "preconditions": {
+      "deploy_id": "d-85b",
+      "previous_deploy_id": "d-576",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:30:06.030193Z",
+    "expires_at": "2026-12-05T07:45:06.030193Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The orders service experienced a memory spike from 175 MB to 502 MB starting at 11:28:50, with corresponding latency increase and memory pressure warnings in logs. No other metrics (CPU, request rate, database pool, query latency, dependency status) are elevated, and no other services show anomalies. The only recent deploy to orders was a minor logging change at 09:27:00, which is unlikely to cause this. The root cause is resource exhaustion (memory) within the orders service itself.",
+  "timeline": [
+    {
+      "t": 0.774,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.941,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.324,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.576,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 2.012,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 2.749,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.07,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.36,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.657,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.915,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.493,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.233,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 5.861,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.499,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 7.173,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 8.321,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 9.519,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 10.534,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 10.829,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 11.965,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 15.26,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    }
+  ],
+  "outcome": null
+}

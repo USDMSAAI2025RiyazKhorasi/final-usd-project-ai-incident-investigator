@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments p95 latency spiked to 1.94s and CPU rose to 0.914 cores at 13:31:15 due to resource exhaustion, while its dependencies remained healthy.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could be slow because payments (a dependency it calls) became slow, but payments itself is the root cause since its dependency_up is 1.00 and the latency started in payments before orders.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway latency and error rate rose after orders, but gateway depends on nothing external and is only a symptom of orders/payments issues.",
+  "created_by": "single"
+ }
+]

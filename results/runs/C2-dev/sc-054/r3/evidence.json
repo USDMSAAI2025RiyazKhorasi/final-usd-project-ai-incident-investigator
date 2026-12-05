@@ -1,0 +1,570 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 'memory pressure: heap at 422MB, pause 854ms' first seen at 18:22:05 and last at 18:23:50, which is after the reported memory rise at 18:19:05 and latency rise at 18:21:00.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:14.768918Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-5083aa54e8634ea9.json",
+   "raw_hash": "5083aa54e8634ea971d44af98171b896801421f4ec0f8d1b03c06a659ecebe91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['21']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No OOM or 'out of memory' log lines were found in orders between 18:15:00 and 18:23:51 UTC, contradicting the claim of a memory leak or sudden memory growth starting at 18:19:05.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:14.768918Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-5083aa54e8634ea9.json",
+   "raw_hash": "5083aa54e8634ea971d44af98171b896801421f4ec0f8d1b03c06a659ecebe91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['out of memory', '51']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No slow query or database performance related log lines were found in orders, contradicting the hypothesis that postgres queries slowed down and caused increased memory pressure and latency.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:14.768918Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-5083aa54e8634ea9.json",
+   "raw_hash": "5083aa54e8634ea971d44af98171b896801421f4ec0f8d1b03c06a659ecebe91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show memory pressure and a 500 error in the orders service, which is consistent with the hypothesis that slow postgres queries caused increased memory pressure and latency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only log at exactly 18:19:05 is a deprecated header warning, not a code change indicator, and no OOM or slow query evidence supports a code change causing memory leak or inefficient query path at that time.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:14.768918Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-5083aa54e8634ea9.json",
+   "raw_hash": "5083aa54e8634ea971d44af98171b896801421f4ec0f8d1b03c06a659ecebe91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show memory pressure in the orders service starting at 18:22:05 UTC, which is consistent with a code change introducing a memory leak or inefficient query path as hypothesized.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows orders is called by gateway and calls payments, inventory, and notifications, so orders is on the critical call path and could be the root cause of downstream symptoms.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ALL",
+    "query": "OOM|out of memory|memory limit|slow query|pg_stat_statements|query time|timeout|connection pool|leak"
+   },
+   "called_at": "2026-12-05T08:38:14.280096Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-bb320052bf80b6d5.json",
+   "raw_hash": "bb320052bf80b6d54bf3534148f6568ee9a00fcf56bed87d232630af1fc8c4ca",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for memory-related terms in the orders service logs returned zero matches, which directly contradicts the hypothesis of a memory leak or sudden memory growth in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders memory departed from normal (up) at 18:19:05 with normal 231 and now 480, max 480, min 227.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:38:19.774950Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\query_metrics-588e72beac09c19d.json",
+   "raw_hash": "588e72beac09c19dc58730fa20a57d6f1cfc4ec6265c4a1f4520769a0ac443a9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The memory metric for the orders service shows a clear upward trend from a normal value of 231 MB to 480 MB, with a detected departure at 18:19:05 UTC, directly supporting the resource_exhaustion hypothesis.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders latency_p95 departed from normal (up) at 18:21:00 with normal 0.073 and now 0.170, max 0.181, min 0.066.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:38:20.076112Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\query_metrics-2ad380917b769662.json",
+   "raw_hash": "2ad380917b76966228d839ef57999e5847263bc4ce027b6562bc4d56fcdd885c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The p95 latency in the orders service shows a clear upward trend starting around 18:15 and significantly elevated by 18:23, which is consistent with the described memory growth and high latency timeline in the hypothesis.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments memory showed no sustained departure from normal (normal 207, now 217, max 221, min 199).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:38:20.326457Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\query_metrics-6f60fb6497ecb7ac.json",
+   "raw_hash": "6f60fb6497ecb7ac545485fefbb0ca3014549f13b6ca14f2285172d9685ae59e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows memory usage for the payments service, not the orders service, and does not indicate any resource exhaustion in orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "The only orders release in the last 72 hours was at 2026-10-14 15:15:00 orders release d-ea8 (commit c972058552), which is before the 18:19:05 UTC incident start.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:38:24.921949Z",
+   "data_start": "2026-10-13T18:23:51Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\list_deploys-bb582e86dbbbc359.json",
+   "raw_hash": "bb582e86dbbbc359036453f8f4c6238ee41dc0f6f4cafd0c250e557cfe9ce053",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['18', '19']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "Commit c972058552 changed only requirements.txt (+6 -6), a dependency bump that could have introduced a memory leak or query regression.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "c972058552"
+   },
+   "called_at": "2026-12-05T08:38:25.264075Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\get_commit_diff-a658a3f075d67004.json",
+   "raw_hash": "a658a3f075d6700471f8c1a39b2589b8a1b1b25239a0efecffae9c9abb070a6e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff only shows a dependency bump in requirements.txt and does not indicate a code change that introduced a memory leak or inefficient query path in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "No configuration change in orders is present in the recent releases; the only change is a requirements.txt dependency bump at 2026-10-14 15:15:00 UTC.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:38:24.921949Z",
+   "data_start": "2026-10-13T18:23:51Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\list_deploys-bb582e86dbbbc359.json",
+   "raw_hash": "bb582e86dbbbc359036453f8f4c6238ee41dc0f6f4cafd0c250e557cfe9ce053",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The deploy data shows a dependency bump at 15:15, which is before the incident and does not directly confirm a configuration change at 18:19:05 as the root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders memory went up at 18:19:05 UTC (normal 231, now 480), and orders latency_p95 went up at 18:21:00 UTC (normal 0.073, now 0.170).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:38:32.095609Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\scan_anomalies-85524b6abf72d751.json",
+   "raw_hash": "85524b6abf72d751dfaa9057952f28811f9c30412871f85a0e824ed96a7e6313",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a memory increase in the orders service starting at 18:19:05 UTC and elevated p95 latency by 18:21:00 UTC, which directly aligns with the resource_exhaustion hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments memory shows no sustained departure from normal (normal 207, now 217, max 221, min 199).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:38:32.605990Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\query_metrics-6f60fb6497ecb7ac.json",
+   "raw_hash": "6f60fb6497ecb7ac545485fefbb0ca3014549f13b6ca14f2285172d9685ae59e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows memory usage for the payments service, not the orders service, and does not indicate any resource exhaustion in orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls payments, inventory, and notifications and depends on postgres, but no OOM or memory-related log lines were found in orders at WARN level around 18:19:05 UTC.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:38:34.038885Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['18', '19', '05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "A combined ALL-level search for 'OOM slow query config change memory leak cache miss' in orders returned no log lines.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ALL",
+    "query": "OOM slow query config change memory leak cache miss"
+   },
+   "called_at": "2026-12-05T08:38:34.518450Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-626e8e8bb9369bdd.json",
+   "raw_hash": "626e8e8bb9369bdd702608146d85c1071046f1d94e3fcf58ec57859ba5d14029",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned no log lines or patterns, so it provides no information to support or contradict the hypothesis of a memory leak in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "A WARN-level search for 'OOM' in orders returned no log lines.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "OOM",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:38:35.028417Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-6d58926c83461506.json",
+   "raw_hash": "6d58926c83461506b8beb023835c8f1a2f07ea853f035850d567d3519267d836",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The absence of OOM warnings in the orders service logs does not rule out a memory leak, as memory exhaustion can occur without explicit OOM log entries.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The orders log output at 18:19:05 UTC contains only a WARN about a deprecated header X-Client-Id and no memory-related or OOM log lines, with the first memory pressure warning appearing at 18:22:05 UTC.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ALL",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:37.227212Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-6effc0576d94e2e4.json",
+   "raw_hash": "6effc0576d94e2e44b1a3fab86865619a61ebb1e9d3747bd2f28d3066c44ee6a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show a memory pressure warning starting at 18:22:05 UTC with heap at 422MB and an 854ms pause, which directly supports the resource_exhaustion hypothesis in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "There are no slow query or database performance log lines in the orders output around 18:19:05 UTC; the only database-related information is the static dependency on postgres in the service graph.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ALL",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:37.227212Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-6effc0576d94e2e4.json",
+   "raw_hash": "6effc0576d94e2e44b1a3fab86865619a61ebb1e9d3747bd2f28d3066c44ee6a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show normal order request response times until around 18:19, after which there are warnings for memory pressure, cache miss ratio, and a deprecated header, which aligns with the hypothesis that slowed postgres queries caused increased memory pressure and latency in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The orders log output at 18:19:05 UTC shows no code change or memory leak indicators, only a deprecated header warning and later cache miss and memory pressure warnings at 18:19:50 and 18:22:05.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ALL",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:37.227212Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-6effc0576d94e2e4.json",
+   "raw_hash": "6effc0576d94e2e44b1a3fab86865619a61ebb1e9d3747bd2f28d3066c44ee6a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The log data shows normal order request responses and a few unrelated warnings (deprecated header, cache miss), but does not provide direct evidence of a code change causing a memory leak or inefficient query path at 18:19:05 UTC.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "logs",
+  "hypothesis_id": "h4",
+  "claimed": "supports",
+  "summary": "The orders log output shows a WARN at 18:19:05 for deprecated header X-Client-Id and a WARN at 18:19:50 for cache miss ratio above 20%, which aligns with the config_change hypothesis timing and cache miss description.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "ALL",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:38:37.227212Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\search_logs-6effc0576d94e2e4.json",
+   "raw_hash": "6effc0576d94e2e44b1a3fab86865619a61ebb1e9d3747bd2f28d3066c44ee6a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a deprecated header warning at 18:19:05 and a cache miss ratio above 20% at 18:19:50 in the orders service, which aligns with the hypothesis that a config change at 18:19:05 caused the subsequent cache and memory pressure.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e21",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders depends on postgres and is called by gateway, but there is no evidence in the logs that orders is the root cause of a resource exhaustion event at 18:19:05 UTC.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:38:38.198502Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-054\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['18', '19', '05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications cannot connect to its redis dependency (redis:6379), causing a connection refused error and high 5xx rate starting at 00:57:40 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "orders release d-373 at 2026-10-12 19:56:00 with 'fix: handle empty cart' could have introduced a bug that triggers notifications failures.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "notifications",
+  "cause_type": "config_change",
+  "description": "the notifications release d-075 at 2026-10-12 22:56:00 might have changed connection settings, though the commit only touched logging.",
+  "created_by": "single"
+ }
+]

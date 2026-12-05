@@ -1,0 +1,105 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders error_rate went up at 07:02:25 (normal 0.002, now 0.353)",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T06:37:08.103221Z",
+   "data_start": "2026-10-01T07:01:00Z",
+   "data_end": "2026-10-01T07:03:36Z",
+   "raw_ref": "results\\gate1\\runs\\C0-train\\sc-001\\r1\\raw\\scan_anomalies-b0b232cf44aabb3d.json",
+   "raw_hash": "b0b232cf44aabb3d15ac41d805ed9518a3588184263c5fca62f0ae1b62db2894",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logged \"request to payments failed: timeout after 50ms\" 10 times from 07:02:30",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T06:37:08.122673Z",
+   "data_start": "2026-10-01T07:01:00Z",
+   "data_end": "2026-10-01T07:03:36Z",
+   "raw_ref": "results\\gate1\\runs\\C0-train\\sc-001\\r1\\raw\\search_logs-25fada826b30017d.json",
+   "raw_hash": "25fada826b30017d0427d64814b123e0b1a9ec9e1f717da822227ce0ae5282df",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "release d-81a on orders at 07:02:15: config: tune outbound timeouts for payments",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 1
+   },
+   "called_at": "2026-12-05T06:37:08.138248Z",
+   "data_start": "2026-10-01T06:03:36Z",
+   "data_end": "2026-10-01T07:03:36Z",
+   "raw_ref": "results\\gate1\\runs\\C0-train\\sc-001\\r1\\raw\\list_deploys-0428a528bc062069.json",
+   "raw_hash": "0428a528bc062069a332a903482942cf57fff2c2e75dcb60c7d49a1a8ec63684",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders error_rate normal 0.002, now 0.353, departed at 07:02:25",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T06:37:08.140772Z",
+   "data_start": "2026-10-01T07:01:00Z",
+   "data_end": "2026-10-01T07:03:36Z",
+   "raw_ref": "results\\gate1\\runs\\C0-train\\sc-001\\r1\\raw\\query_metrics-e03f7530359b476c.json",
+   "raw_hash": "e03f7530359b476cb63460c2142ef6ccad16cad8ffdcd9ff436d563d6e619a04",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

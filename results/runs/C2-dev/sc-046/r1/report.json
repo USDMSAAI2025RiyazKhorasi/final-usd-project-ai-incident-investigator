@@ -1,0 +1,299 @@
+{
+  "investigation_id": "C2-sc-046-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "resource_exhaustion",
+    "description": "Inventory ran out of a resource (e.g., database connections or memory), causing its error rate to spike at 10:43:30 and slowing down orders and the downstream call path to payments.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "resource_exhaustion",
+      "description": "Inventory ran out of a resource (e.g., database connections or memory), causing its error rate to spike at 10:43:30 and slowing down orders and the downstream call path to payments.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "Orders' database (postgres) became slow after inventory started failing, causing its own latency and error rate to rise and propagating slowness to gateway and payments.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "Payments' external bank dependency became unavailable or slow, directly causing its p95 latency spike and CPU increase.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.85,
+    "self_consistency": 1.0,
+    "evidence_margin": 2.0,
+    "combined": 0.7956237794647689
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e3",
+    "e12"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-b7d83eea",
+    "idempotency_key": "e0bad6d014160397",
+    "action": "restart",
+    "target": "inventory",
+    "params": {},
+    "evidence_ids": [
+      "e3",
+      "e12"
+    ],
+    "preconditions": {
+      "deploy_id": "d-3ad",
+      "previous_deploy_id": "d-1ea",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T08:27:27.907788Z",
+    "expires_at": "2026-12-05T08:42:27.907788Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "Inventory's error_rate spike at 10:43:30 is the earliest anomaly and directly precedes the payments latency_p95 spike at 10:43:35, while the resource exhaustion claim is supported by the error rate departure and the call graph propagation. h2 is contradicted by the timeline because orders only failed after inventory, and h3 is contradicted because payments latency rose before any reported CPU increase and after inventory already failed.",
+  "timeline": [
+    {
+      "t": 0.006,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.007,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.021,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.329,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.64,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 1.96,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.387,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.032,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.052,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 4.318,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 4.591,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 5.024,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 5.449,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.928,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.24,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.48,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e3"
+    },
+    {
+      "t": 7.812,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 8.15,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 8.462,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 8.698,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 9.282,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 9.541,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 9.825,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 10.852,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e7"
+    },
+    {
+      "t": 10.87,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e8"
+    },
+    {
+      "t": 11.154,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 11.458,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 12.179,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 12.687,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 12.988,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 13.73,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 14.712,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e11"
+    },
+    {
+      "t": 14.957,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e12"
+    },
+    {
+      "t": 15.215,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e13"
+    },
+    {
+      "t": 16.551,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e14"
+    },
+    {
+      "t": 16.888,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e15"
+    },
+    {
+      "t": 17.367,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

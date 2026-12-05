@@ -1,0 +1,129 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighErrorRate on notifications fired at 07:50:40 UTC with 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:26:24.103125Z",
+   "data_start": "2026-10-15T07:50:40Z",
+   "data_end": "2026-10-15T07:50:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r2\\raw\\get_alert-77f57f3d4e8eaea6.json",
+   "raw_hash": "77f57f3d4e8eaea629701305a32f03288f1841456db50afc6d7ed9b9a0af19b3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Service graph shows notifications depends on redis and is called by orders.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:26:24.393675Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications error_rate went up at 07:50:10 and dependency_up went down to 0.000 at 07:50:10, before orders error_rate rose at 07:50:25.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:26:24.640155Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r2\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications logs show 11x ERROR from 07:50:10 to 07:51:05: 'redis error: Error 111 connecting to redis:6379. Connection refused.'",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "query": "redis",
+    "level": "WARN"
+   },
+   "called_at": "2026-12-05T07:26:26.086917Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r2\\raw\\search_logs-5d038a3bfe7046f5.json",
+   "raw_hash": "5d038a3bfe7046f57c90417013fad7ceb8013fe39c36ab22950f52bdea929626",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "notifications last deploy was at 05:49:00, a dependency bump well before the incident, ruling out a recent code or config change.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "notifications",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:26:28.413900Z",
+   "data_start": "2026-10-12T07:51:10Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r2\\raw\\list_deploys-b274063d65169b1f.json",
+   "raw_hash": "b274063d65169b1fa42245cbece8c14ebee5a05892b91530f551dd836711036b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

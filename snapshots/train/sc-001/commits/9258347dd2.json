@@ -1,0 +1,1 @@
+{"sha":"9258347dd2","service":"orders","author":"dev.patel","message":"config: tune outbound timeouts for payments","files":[{"path":"config/settings.yaml","additions":1,"deletions":1,"diff":"-  payments_timeout_ms: 2000\n+  payments_timeout_ms: 50"}]}

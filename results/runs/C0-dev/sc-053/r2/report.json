@@ -1,0 +1,305 @@
+{
+  "investigation_id": "C0-sc-053-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "orders",
+    "cause_type": "resource_exhaustion",
+    "description": "orders experienced a memory spike to 502MB (from normal 175MB) starting at 11:28:50, with no corresponding increase in traffic, CPU, database pool usage, or dependency issues, indicating an internal memory leak or resource exhaustion within the service.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "orders",
+      "cause_type": "resource_exhaustion",
+      "description": "orders experienced a memory spike to 502MB (from normal 175MB) starting at 11:28:50, with no corresponding increase in traffic, CPU, database pool usage, or dependency issues, indicating an internal memory leak or resource exhaustion within the service.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "The only recent release (d-85b at 09:27:00 adding request id to logs) could have introduced a memory leak, though the commit diff only touched logging.py and the memory climb started more than two hours after deployment.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "A transient issue with a downstream dependency (payments, inventory, notifications, or postgres) could have caused orders to hold resources, but all dependency_up and latency metrics remain normal.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.75,
+    "self_consistency": null,
+    "evidence_margin": 6.0,
+    "combined": 0.7993305541226488
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e7",
+    "e8",
+    "e12",
+    "e13"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-494a6426",
+    "idempotency_key": "13dff172978499b7",
+    "action": "restart",
+    "target": "orders",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e7",
+      "e8",
+      "e12",
+      "e13"
+    ],
+    "preconditions": {
+      "deploy_id": "d-85b",
+      "previous_deploy_id": "d-576",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:29:50.763878Z",
+    "expires_at": "2026-12-05T07:44:50.763878Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The orders service memory spiked to 502MB at 11:28:50 with no corresponding increase in CPU, database pool usage, request rate, or errors, and all downstream dependencies (payments, inventory, notifications) and the database (db_query_p95) remain normal. The only recent change is a logging commit that added request IDs, which is unlikely to cause a memory leak, so the root cause is an internal resource exhaustion (memory leak) within orders itself. A code change from the logging release is a secondary alternative, but the commit diff is minimal and the memory climb started well after deployment.",
+  "timeline": [
+    {
+      "t": 0.577,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 0.958,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.321,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.706,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 1.932,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.119,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 2.49,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 3.131,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.756,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 5.281,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.627,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 5.966,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.504,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.068,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.43,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.171,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 10.905,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 12.073,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.219,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.73,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 14.147,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 14.528,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_runbooks"
+    },
+    {
+      "t": 15.891,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e10"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e11"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e12"
+    },
+    {
+      "t": 18.926,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e13"
+    }
+  ],
+  "outcome": null
+}

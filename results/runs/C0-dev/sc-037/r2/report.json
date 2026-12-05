@@ -1,0 +1,231 @@
+{
+  "investigation_id": "C0-sc-037-r2",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "gateway",
+    "cause_type": "code_change",
+    "description": "The gateway release d-c50 at 19:18:37 added a direct dictionary key access for discount_code in checkout.py, causing 500 errors when the field is absent.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "gateway",
+      "cause_type": "code_change",
+      "description": "The gateway release d-c50 at 19:18:37 added a direct dictionary key access for discount_code in checkout.py, causing 500 errors when the field is absent.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders depends on postgres and could be slow, but its error_rate and latency_p95 remained normal.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "config_change",
+      "description": "A configuration change in a release broke the service, but the only recent change was a code commit.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 3.0,
+    "combined": 0.8333334693582165
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-40bbc36e",
+    "idempotency_key": "132981de26518020",
+    "action": "rollback",
+    "target": "gateway",
+    "params": {
+      "to_deploy": "d-ce0"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3"
+    ],
+    "preconditions": {
+      "deploy_id": "d-c50",
+      "previous_deploy_id": "d-ce0",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:18:08.202839Z",
+    "expires_at": "2026-12-05T07:33:08.202839Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The gateway error_rate spiked at 19:18:45 UTC immediately after release d-c50 at 19:18:37. The commit added a direct key access for discount_code in checkout.py, which causes 500 errors when the field is missing. All downstream services and gateway resource metrics remained normal, ruling out dependency or resource issues.",
+  "timeline": [
+    {
+      "t": 1.612,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 2.836,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.994,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 4.405,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 5.809,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.034,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.416,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.668,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.115,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 10.503,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 11.767,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 12.114,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 13.418,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 14.689,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 16.026,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 16.329,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 17.648,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 19.209,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 22.709,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 22.709,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 22.709,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 22.709,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 22.709,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 22.709,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 22.709,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    }
+  ],
+  "outcome": null
+}

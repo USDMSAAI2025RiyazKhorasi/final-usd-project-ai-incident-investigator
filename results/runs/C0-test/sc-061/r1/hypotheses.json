@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "A recent deploy rotated the bank API token to an expired v6 version, causing 401 Unauthorized errors and cascading 5xx failures.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders could be seen as the source since its error rate rose first, but its logs only show generic 500s and it depends on payments which is the actual failure point.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate rose first at 19:27:05, but this is just propagation from orders which in turn failed due to payments.",
+  "created_by": "single"
+ }
+]

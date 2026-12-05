@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications could not connect to its redis dependency at redis:6379 starting at 14:07:30, causing dependency_up to drop to 0.000 and error_rate to spike to 0.451.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "orders was deployed at 11:06:00 with a dependency bump, but this is well before the incident and there is no direct evidence linking it to the redis connection failure.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error_rate rose at 14:07:45, but this is after notifications failed and is a downstream symptom of notifications being unavailable.",
+  "created_by": "single"
+ }
+]

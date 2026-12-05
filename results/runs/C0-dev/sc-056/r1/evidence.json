@@ -1,0 +1,161 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 08:53:00 orders db_pool_in_use went up to 20.00 (normal 4.39), before gateway and orders error_rate and latency_p95 spikes at 08:53:45.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:31:20.308674Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r1\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use is at max 20.00 with min 2.95, confirming the pool is fully exhausted.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:31:21.572637Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r1\\raw\\query_metrics-f2daec57996ddea1.json",
+   "raw_hash": "f2daec57996ddea119a26ff572dbc4ad98643084219456c24f0c515bddcadd2c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 6x ERROR 'could not acquire connection: pool timeout after 30000ms (size=20)' from 08:53:45 to 08:54:15.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:31:22.368413Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r1\\raw\\search_logs-8d36806389568de5.json",
+   "raw_hash": "8d36806389568de5f06a061abb7974680fa36ebc8a4b28665bd4c91b952078d4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 is normal at 0.020s (normal 0.024), ruling out database performance as the cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:31:25.180932Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r1\\raw\\query_metrics-f1837097ba9d7772.json",
+   "raw_hash": "f1837097ba9d77724087ed634e7d92f02195f37ff39f645ce6e9b81285fc542f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders memory is normal at 198MB (normal 196), ruling out general memory exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:31:26.600521Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r1\\raw\\query_metrics-d2f0bb91d6acb887.json",
+   "raw_hash": "d2f0bb91d6acb88700b88f20f48d00bdced6613e7ab0b6fc496fb28ee5d6974e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The only recent orders release in 72 hours is d-f30 at 2026-10-15 01:51:00 (commit 9431a6beac), which is the only code change that could explain the new behavior.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:31:24.668907Z",
+   "data_start": "2026-10-14T08:54:27Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r1\\raw\\list_deploys-992868a017de1ee1.json",
+   "raw_hash": "992868a017de1ee1da2b6f5a7e0652de4df78bc202a587489cab7d298ebcf682",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

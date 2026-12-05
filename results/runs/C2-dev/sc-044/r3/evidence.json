@@ -1,0 +1,832 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory logs show 7x WARN first 20:11:00 last 20:14:10 background job compaction running; CPU above 80%, and 1x WARN first 20:13:25 last 20:13:25 config reload skipped: no changes",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T08:49:16.192648Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\search_logs-05360eb0adc76c2f.json",
+   "raw_hash": "05360eb0adc76c2f4142c45965febe67b963570a209286549b0e276c0827ea5c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a background job compaction running with CPU above 80% in the inventory service starting at 20:11:00, which directly supports the resource_exhaustion hypothesis for inventory.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 2x ERROR first 20:14:20 last 20:14:25 gave up on payments after upstream timeout, consistent with orders slowing down due to inventory",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:49:16.587361Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\search_logs-e0aaaeccbe39d0a2.json",
+   "raw_hash": "e0aaaeccbe39d0a280ac2756c4dd860a2695a165d41001e5785bf206242f2f30",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The orders logs show normal response times until 20:14:20 when two errors about giving up on payments after upstream timeout appear, which is consistent with the hypothesis that orders slowed down due to inventory issues, but the data does not directly show the inventory resource exhaustion or the s",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory logs contain no database connection errors, slow query logs, or timeout patterns in the 20:10:00 to 20:14:30 window",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T08:49:16.192648Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\search_logs-05360eb0adc76c2f.json",
+   "raw_hash": "05360eb0adc76c2f4142c45965febe67b963570a209286549b0e276c0827ea5c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data is from the inventory service, which is not on the call path to the orders service's database or the alerting service described in the hypothesis, and shows no database performance issues.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders logs contain no database connection errors, slow query logs, or timeout patterns in the 20:10:00 to 20:14:30 window; only an error at 20:14:20 about upstream timeout to payments",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:49:16.587361Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\search_logs-e0aaaeccbe39d0a2.json",
+   "raw_hash": "e0aaaeccbe39d0a280ac2756c4dd860a2695a165d41001e5785bf206242f2f30",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders logs show latency rising from ~36-50ms to 65-68ms by 20:08:10 and a clear error spike at 20:14:20 with 'gave up on payments after upstream timeout', which is consistent with a database performance degradation in orders causing downstream propagation to payments and gateway.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for inventory with query 'connection timeout slow query' returned no ALL+ log lines matching those terms",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "ALL",
+    "query": "connection timeout slow query"
+   },
+   "called_at": "2026-12-05T08:49:15.920887Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\search_logs-02557d29b3f79d53.json",
+   "raw_hash": "02557d29b3f79d5302e6d3c031a701001bf6e59ce1079cdde85ce6288280bbbb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matched lines for the inventory service, so it provides no information about whether inventory experienced resource exhaustion or any other issue.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "search_logs for orders with query 'postgres db connection' returned no ALL+ log lines matching those terms",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "postgres db connection",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:49:17.231850Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\search_logs-9fb87aaa2f0c3219.json",
+   "raw_hash": "9fb87aaa2f0c321907ea9e51760df341dfa621be1ad8c227084119f3c8b28ffb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search for 'postgres db connection' in the orders service returned zero matched lines, providing no information about database performance or query slowdowns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory cpu departed from normal (up) at 20:10:55 with normal 0.335 and now 0.811, and orders latency_p95 departed from normal (up) at 20:11:10 with normal 0.074 and now 1.43, which is after the inventory CPU spike.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:22.450273Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory CPU spiking at 20:10:55, followed by latency increases in orders and payments and an error rate in orders, which is consistent with the hypothesis that inventory resource exhaustion caused downstream slowdowns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders error_rate departed from normal (up) at 20:14:20 with normal 0.002 and now 0.097, which is after the inventory CPU spike at 20:10:55 and after orders latency_p95 rose at 20:11:10.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:22.450273Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory CPU spiking at 20:10:55, followed by latency increases in orders and payments, which aligns with the hypothesis that inventory resource exhaustion caused downstream slowdowns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory cpu (cores) normal 0.335 now 0.811 max 0.879 min 0.264 departed from normal (up) at 20:10:55.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:49:22.982327Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-b35111837bd07790.json",
+   "raw_hash": "b35111837bd077908fc4c2dbd09d84062d7a6b07bcfa4229f71e46ca52bec4b6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw CPU data for inventory shows a clear upward spike from normal levels (0.335) to 0.809 at 20:14:20, with a departed_at timestamp of 20:10:55 indicating the anomaly started then, directly supporting the resource_exhaustion hypothesis.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e10",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders latency_p95 (s) normal 0.074 now 1.43 max 1.45 min 0.064 departed from normal (up) at 20:11:10.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:49:24.805995Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-f7b40fb1ca23b9fa.json",
+   "raw_hash": "f7b40fb1ca23b9fa521813b2fa40466470b0d365af17e23142bbeae330a5c7dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders latency spike at 20:14 aligns with the hypothesis that orders slowed down due to the inventory service resource exhaustion around 20:10:55, making it a downstream symptom consistent with the proposed root cause.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e11",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders error_rate (ratio) normal 0.002 now 0.097 max 0.100 min 0.000 departed from normal (up) at 20:14:20.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T08:49:26.090770Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-3764f217a887f448.json",
+   "raw_hash": "3764f217a887f448a8942d4ccf492858c751d91048e0c21b92fac5ac27350ae1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders error rate spike starting at 20:14:20 is consistent with the hypothesis that orders slowed down due to a downstream inventory resource exhaustion event.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e12",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "payments latency_p95 departed from normal (up) at 20:11:05 with normal 0.162 and now 1.72, but payments cpu did not depart until 20:13:30 with normal 0.335 and now 0.781, and there is no bank dependency_up metric showing a departure, so the bank is not confirmed as the primary driver.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:22.450273Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows payments p95 latency jumping to 1.72s at 20:11:05 and payments CPU rising at 20:13:30, which aligns with the hypothesis that the bank dependency became slow or unavailable.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The payments latency_p95 jump at 20:11:05 occurred before payments cpu rose at 20:13:30, and without a corresponding dependency_up anomaly for bank, the internal resource exhaustion in payments is a more likely explanation for the later CPU rise than a bank dependency failure.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:22.450273Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows payments latency_p95 jumping to 1.72 at 20:11:05 and payments CPU rising at 20:13:30, which aligns with the hypothesis that the bank dependency became slow or unavailable.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls both payments and inventory, but inventory calls no other service and depends on postgres, so inventory CPU spike at 20:10:55 would not directly cause orders to slow down through a call path that also involves payments.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:49:30.751210Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['20', '10', '55']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only inventory release in the last 72 hours is d-03c at 2026-10-11 12:08:00 with commit b3c0ba0521, which only adds request id to logs in app/logging.py and is unlikely to cause a CPU spike at 20:10:55.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:49:30.990423Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\list_deploys-20678bf5e27b9e20.json",
+   "raw_hash": "20678bf5e27b9e2082ab9e7b3fa9493da7f452771dbd56510a3f5d47432ef248",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['55']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The diff for commit b3c0ba0521 in app/logging.py is a small feat: add request id to logs change with +14 -3 lines, which cannot explain a CPU spike at 20:10:55.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "b3c0ba0521"
+   },
+   "called_at": "2026-12-05T08:49:31.273551Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\get_commit_diff-cbfecd44f635473e.json",
+   "raw_hash": "cbfecd44f635473e97afebf56354ff54c15593c9821c898ff6ac5b63e7233e7d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['20', '10', '55']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is d-457 at 2026-10-11 19:08:00 with commit 7d26a7537f, a chore: bump dependencies change, which does not directly affect bank client behavior or p95 latency to bank.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:49:31.518452Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\list_deploys-6271353218d948e1.json",
+   "raw_hash": "6271353218d948e1fc14d2904b395a7fe41e4217691ea69d4429c842ff0776b7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The orders service deploy data is unrelated to the payments service dependency on bank, as it involves a different service and a routine dependency bump with no connection to the observed latency or CPU anomaly.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph shows payments calls no other service and depends on bank, but the graph does not show any dependency on an external bank service beyond the abstract 'bank' dependency, and no bank release was listed for the last 72 hours.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:49:30.751210Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['72']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only inventory release in the last 72 hours is d-03c at 2026-10-11 12:08:00, which is unrelated to orders database performance at 20:11:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:49:30.990423Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\list_deploys-20678bf5e27b9e20.json",
+   "raw_hash": "20678bf5e27b9e2082ab9e7b3fa9493da7f452771dbd56510a3f5d47432ef248",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows a deploy in the inventory service with a log formatting change, which has no connection to the orders service database performance or the postgres query slowdown described in the hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours is d-457 at 2026-10-11 19:08:00 with commit 7d26a7537f, a chore: bump dependencies change, which is unlikely to cause a postgres query slowdown at 20:11:10.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:49:31.518452Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\list_deploys-6271353218d948e1.json",
+   "raw_hash": "6271353218d948e1fc14d2904b395a7fe41e4217691ea69d4429c842ff0776b7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows a routine dependency bump at 19:08, which is before the incident and does not indicate any database performance issue or query slowdown in orders.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e21",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders error_rate departed from normal (up) at 20:14:20, not immediately after the inventory CPU spike at 20:10:55.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T08:49:36.073494Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-3764f217a887f448.json",
+   "raw_hash": "3764f217a887f448a8942d4ccf492858c751d91048e0c21b92fac5ac27350ae1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders error_rate spike at 20:14:20 is consistent with the hypothesis that orders slowed down due to a downstream inventory issue, since orders calls inventory and the error spike occurs after the reported inventory CPU spike at 20:10:55.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e22",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "orders error_rate departed from normal (up) at 20:14:20, which is after the orders latency_p95 departure at 20:11:10 but still consistent with a database performance issue.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T08:49:36.073494Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-3764f217a887f448.json",
+   "raw_hash": "3764f217a887f448a8942d4ccf492858c751d91048e0c21b92fac5ac27350ae1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The error rate data for the orders service shows a clear spike to 0.100 at 20:14:20, which aligns with the hypothesis that orders experienced a performance issue around the reported time.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e23",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 departed from normal (up) at 20:11:10, which is 15 seconds after the inventory CPU spike at 20:10:55, not immediately after.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:49:36.316100Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-f7b40fb1ca23b9fa.json",
+   "raw_hash": "f7b40fb1ca23b9fa521813b2fa40466470b0d365af17e23142bbeae330a5c7dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service latency spike at 20:14 aligns with the hypothesis that orders slowed down due to its dependency on the inventory service, making it consistent with the proposed root cause and downstream symptom pattern.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e24",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The lead asked for orders latency_p95 between 20:10:55 and 20:11:10 to confirm immediate slowing after inventory CPU spike, but the only data point is the departure at 20:11:10, so no immediate spike is confirmed.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:49:36.316100Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-f7b40fb1ca23b9fa.json",
+   "raw_hash": "f7b40fb1ca23b9fa521813b2fa40466470b0d365af17e23142bbeae330a5c7dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service latency spike at 20:14 aligns with the hypothesis that orders slowed down due to its dependency on the inventory service, making it consistent with the proposed root cause and downstream symptom pattern.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e25",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "orders latency_p95 departed from normal (up) at 20:11:10, matching the h3 claim that orders latency rose at 20:11:10.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:49:36.316100Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\query_metrics-f7b40fb1ca23b9fa.json",
+   "raw_hash": "f7b40fb1ca23b9fa521813b2fa40466470b0d365af17e23142bbeae330a5c7dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The latency_p95 metric for the orders service shows a clear upward deviation from its normal baseline of 0.074s to 1.45s starting at 20:11:10, which aligns with the hypothesis of a database performance issue in orders.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e26",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "scan_anomalies shows inventory cpu went up at 20:10:55, but orders latency_p95 did not depart from normal until 20:11:10 (normal 0.074, now 1.43), with a 15-second gap, so orders did not slow immediately after the inventory CPU spike.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:42.469542Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['15']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e27",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "scan_anomalies shows payments latency_p95 went up at 20:11:05 (normal 0.162, now 1.72), which is before orders latency_p95 at 20:11:10, contradicting the claim that inventory slowdown caused orders to slow down which then made payments appear high-latency as a downstream symptom.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:42.469542Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory CPU spiking at 20:10:55, followed by latency increases in orders and payments, which aligns with the hypothesis that inventory resource exhaustion caused downstream slowdowns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e28",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "scan_anomalies shows payments latency_p95 went up at 20:11:05 with a concurrent CPU rise at 20:13:30, but there is no evidence of a dependency_unavailable in payments (bank) at that time; the departure is a latency spike, not an availability failure.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:42.469542Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows payments latency_p95 jumping to 1.72 at 20:11:05 and payments CPU rising at 20:13:30, which aligns with the hypothesis that the bank dependency became slow or unavailable.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e29",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "scan_anomalies shows orders latency_p95 went up at 20:11:10 (normal 0.074, now 1.43) and orders error_rate went up at 20:14:20 (normal 0.002, now 0.097), which is consistent with a database_performance issue in orders depending on postgres.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:42.469542Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows orders latency rising at 20:11:10 and orders error rate spiking at 20:14:20, which aligns with the hypothesis of a database performance issue in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e30",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 20:10:55 inventory cpu went up to 0.811 (normal 0.335), and at 20:11:05 payments latency_p95 went up to 1.72 (normal 0.162), which is after the inventory CPU spike but before orders latency rose at 20:11:10.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:47.128933Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory CPU spiking at 20:10:55, followed by latency increases in orders and payments, which aligns with the hypothesis that inventory resource exhaustion caused downstream slowdowns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e31",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "At 20:11:05 payments latency_p95 went up to 1.72 (normal 0.162), which is before the orders latency_p95 rise at 20:11:10 to 1.43 (normal 0.074), so payments latency rose before orders latency, contradicting the claim that bank dependency caused the initial payments latency jump.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:47.128933Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows payments latency_p95 jumped to 1.72 at 20:11:05 and payments CPU rose at 20:13:30, which is consistent with the bank dependency becoming slow or unavailable.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e32",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "At 20:11:10 orders latency_p95 went up to 1.43 (normal 0.074), which is after payments latency_p95 already rose to 1.72 at 20:11:05, and no error_rate departure for orders is recorded in the 20:10:55 to 20:11:10 window, contradicting the claim that orders database performance was the initial root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:49:47.128933Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows orders latency_p95 rose at 20:11:10 and its error rate spiked at 20:14:20, matching the hypothesis timeline and indicating a performance degradation in orders that could stem from database performance issues.",
+  "precedes_symptom": null
+ }
+]

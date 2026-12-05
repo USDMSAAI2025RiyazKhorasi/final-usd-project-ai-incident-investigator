@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' postgres queries slowed down starting before 19:18:45, causing downstream timeouts that propagated to gateway and produced the high 5xx rate.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders ran out of a resource it owns (e.g., DB connections or memory) before 19:18:45, making it unresponsive to gateway and causing the observed error spike.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could not reach its postgres dependency before 19:18:45, leading to cascading failures that reached gateway.",
+  "created_by": "supervisor"
+ }
+]

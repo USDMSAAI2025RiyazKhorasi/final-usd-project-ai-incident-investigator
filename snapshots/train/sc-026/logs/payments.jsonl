@@ -1,0 +1,168 @@
+{"ts": "2026-10-08T14:08:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 81ms", "trace_id": "e380a0ce43165171"}
+{"ts": "2026-10-08T14:08:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 131ms", "trace_id": "ee2acd536317fdd2"}
+{"ts": "2026-10-08T14:08:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 138ms", "trace_id": "4ecbd2e52abcc179"}
+{"ts": "2026-10-08T14:08:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 81ms", "trace_id": "711424fefc4cb282"}
+{"ts": "2026-10-08T14:08:15.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "a2c872adc2a32d4f"}
+{"ts": "2026-10-08T14:08:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 78ms", "trace_id": "9242110baf26bdb9"}
+{"ts": "2026-10-08T14:08:20.150Z", "service": "payments", "level": "WARN", "message": "slow request to /health took 702ms", "trace_id": "2e4d7da5455a3657"}
+{"ts": "2026-10-08T14:08:20.300Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "40dbfe422c957895"}
+{"ts": "2026-10-08T14:08:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 140ms", "trace_id": "023fa8b890db2484"}
+{"ts": "2026-10-08T14:08:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 141ms", "trace_id": "d96e5ebfe915265a"}
+{"ts": "2026-10-08T14:08:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 111ms", "trace_id": "0598ac7efda6bea3"}
+{"ts": "2026-10-08T14:08:40.000Z", "service": "payments", "level": "ERROR", "message": "POST /refund 500 113ms", "trace_id": "f40d5a49822168d9"}
+{"ts": "2026-10-08T14:08:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 102ms", "trace_id": "71a04a837391d4c6"}
+{"ts": "2026-10-08T14:08:45.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "34f93577dfc80c76"}
+{"ts": "2026-10-08T14:08:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 124ms", "trace_id": "3699faec7d4a2de4"}
+{"ts": "2026-10-08T14:08:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 63ms", "trace_id": "32c3b7125a5ee3c3"}
+{"ts": "2026-10-08T14:08:55.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "bc8461b34f6068d0"}
+{"ts": "2026-10-08T14:09:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 90ms", "trace_id": "fb0b7ac198a1a637"}
+{"ts": "2026-10-08T14:09:00.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "7fc3634085585971"}
+{"ts": "2026-10-08T14:09:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 99ms", "trace_id": "d0ffd7105bbf9593"}
+{"ts": "2026-10-08T14:09:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 55ms", "trace_id": "00c943b7d064fcd4"}
+{"ts": "2026-10-08T14:09:10.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "bdd166a10ffd6319"}
+{"ts": "2026-10-08T14:09:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 124ms", "trace_id": "8f52c325d940bfd6"}
+{"ts": "2026-10-08T14:09:15.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "4573dc8d8f7fc50c"}
+{"ts": "2026-10-08T14:09:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 111ms", "trace_id": "6ee568311a40ab4b"}
+{"ts": "2026-10-08T14:09:20.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "5e28d5955b79eeb5"}
+{"ts": "2026-10-08T14:09:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 91ms", "trace_id": "0cd9cab041dd524a"}
+{"ts": "2026-10-08T14:09:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 83ms", "trace_id": "bbc307d6c2af6d80"}
+{"ts": "2026-10-08T14:09:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 92ms", "trace_id": "69894c7147203ca0"}
+{"ts": "2026-10-08T14:09:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 71ms", "trace_id": "d11febb8aa22ec2e"}
+{"ts": "2026-10-08T14:09:40.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "c0fe18dc70358f59"}
+{"ts": "2026-10-08T14:09:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 53ms", "trace_id": "9cf90e54507d5c15"}
+{"ts": "2026-10-08T14:09:45.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "efb07aebbf45fe02"}
+{"ts": "2026-10-08T14:09:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 128ms", "trace_id": "163a52a6fe749625"}
+{"ts": "2026-10-08T14:09:50.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "2cbdce2e19c1c1d9"}
+{"ts": "2026-10-08T14:09:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 133ms", "trace_id": "ef9b1d4a5e1b6b48"}
+{"ts": "2026-10-08T14:10:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 90ms", "trace_id": "5a97b8263d79be8d"}
+{"ts": "2026-10-08T14:10:00.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "63720273fe961317"}
+{"ts": "2026-10-08T14:10:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 141ms", "trace_id": "04cd22cb07b7f65b"}
+{"ts": "2026-10-08T14:10:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 82ms", "trace_id": "369b463a2a8e4926"}
+{"ts": "2026-10-08T14:10:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 91ms", "trace_id": "2f91a59ef8c436ab"}
+{"ts": "2026-10-08T14:10:15.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "4c2d8c9ad05b417d"}
+{"ts": "2026-10-08T14:10:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 78ms", "trace_id": "73dbf8939b55cf60"}
+{"ts": "2026-10-08T14:10:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 92ms", "trace_id": "d12189f21d1b79db"}
+{"ts": "2026-10-08T14:10:25.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "0be05efec902e4e9"}
+{"ts": "2026-10-08T14:10:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 112ms", "trace_id": "399b9af8852db116"}
+{"ts": "2026-10-08T14:10:30.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "48d8edd52281bb68"}
+{"ts": "2026-10-08T14:10:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 71ms", "trace_id": "2db37e073951dd0c"}
+{"ts": "2026-10-08T14:10:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 135ms", "trace_id": "a284637f6f75dfde"}
+{"ts": "2026-10-08T14:10:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 138ms", "trace_id": "6b6a422350999b18"}
+{"ts": "2026-10-08T14:10:45.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "5cf883a958b9f7f9"}
+{"ts": "2026-10-08T14:10:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 54ms", "trace_id": "0e3885cd57610aa6"}
+{"ts": "2026-10-08T14:10:50.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "1f424dc9be8ef7c9"}
+{"ts": "2026-10-08T14:10:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 124ms", "trace_id": "6756c00746d82f68"}
+{"ts": "2026-10-08T14:11:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 150ms", "trace_id": "6d5a5f50d03919ff"}
+{"ts": "2026-10-08T14:11:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 67ms", "trace_id": "3608bf46ba6aad01"}
+{"ts": "2026-10-08T14:11:05.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "5b54072261c1cac6"}
+{"ts": "2026-10-08T14:11:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 109ms", "trace_id": "58ca9747ef8dd06b"}
+{"ts": "2026-10-08T14:11:10.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "7f51962763f8635e"}
+{"ts": "2026-10-08T14:11:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 102ms", "trace_id": "776d54fb156bb7e4"}
+{"ts": "2026-10-08T14:11:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 65ms", "trace_id": "7ca185a44f54a48b"}
+{"ts": "2026-10-08T14:11:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 98ms", "trace_id": "15d7598640146bf1"}
+{"ts": "2026-10-08T14:11:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 136ms", "trace_id": "eeaec696ec73afac"}
+{"ts": "2026-10-08T14:11:35.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 58ms", "trace_id": "31a24487bc8f7737"}
+{"ts": "2026-10-08T14:11:40.000Z", "service": "payments", "level": "ERROR", "message": "POST /charge 500 64ms", "trace_id": "3be4b535e0123cc9"}
+{"ts": "2026-10-08T14:11:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 95ms", "trace_id": "9029c32a43156aa2"}
+{"ts": "2026-10-08T14:11:45.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "8a847191018097bb"}
+{"ts": "2026-10-08T14:11:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 116ms", "trace_id": "67dde294e4aca827"}
+{"ts": "2026-10-08T14:11:50.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "573dce9e83efa0c9"}
+{"ts": "2026-10-08T14:11:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 63ms", "trace_id": "ab373800210a103a"}
+{"ts": "2026-10-08T14:11:55.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "956534fe268a82fb"}
+{"ts": "2026-10-08T14:12:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 79ms", "trace_id": "fe69109552377d41"}
+{"ts": "2026-10-08T14:12:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 160ms", "trace_id": "5f540bdca4753154"}
+{"ts": "2026-10-08T14:12:05.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "025ad5f18cb662b0"}
+{"ts": "2026-10-08T14:12:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 58ms", "trace_id": "6369e4f3511993eb"}
+{"ts": "2026-10-08T14:12:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 106ms", "trace_id": "8dac98c221f52430"}
+{"ts": "2026-10-08T14:12:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 53ms", "trace_id": "b0b78ff775262029"}
+{"ts": "2026-10-08T14:12:20.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "0db3992c16619ef7"}
+{"ts": "2026-10-08T14:12:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 65ms", "trace_id": "8019e4cc15091176"}
+{"ts": "2026-10-08T14:12:25.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "a4da1d090cc4c331"}
+{"ts": "2026-10-08T14:12:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 115ms", "trace_id": "de67975e96b1a42e"}
+{"ts": "2026-10-08T14:12:30.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "a550cf191cfffcb0"}
+{"ts": "2026-10-08T14:12:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 137ms", "trace_id": "ae1361f77f149d3c"}
+{"ts": "2026-10-08T14:12:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 76ms", "trace_id": "89bbfc738efa0330"}
+{"ts": "2026-10-08T14:12:40.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "b40f988141241c4f"}
+{"ts": "2026-10-08T14:12:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 68ms", "trace_id": "ee9e50571f0a08f0"}
+{"ts": "2026-10-08T14:12:45.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "e92cfd976f5b2afe"}
+{"ts": "2026-10-08T14:12:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 86ms", "trace_id": "f7f9f184d6a8eff7"}
+{"ts": "2026-10-08T14:12:50.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "31ec04005cfb39db"}
+{"ts": "2026-10-08T14:12:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 109ms", "trace_id": "c862b3c67ddd0cab"}
+{"ts": "2026-10-08T14:12:55.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "4f3633d8c30118a0"}
+{"ts": "2026-10-08T14:13:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 150ms", "trace_id": "ceaabf4c78fbd9b0"}
+{"ts": "2026-10-08T14:13:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 115ms", "trace_id": "d506f74ee137e872"}
+{"ts": "2026-10-08T14:13:05.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "184dbc563634b12b"}
+{"ts": "2026-10-08T14:13:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 85ms", "trace_id": "4907a449b9e1191f"}
+{"ts": "2026-10-08T14:13:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 71ms", "trace_id": "313401dcbed9aca5"}
+{"ts": "2026-10-08T14:13:15.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "18a67a2cee11fe5a"}
+{"ts": "2026-10-08T14:13:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 146ms", "trace_id": "7fb77dfe8516aad2"}
+{"ts": "2026-10-08T14:13:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 74ms", "trace_id": "62eef35ae48a9d29"}
+{"ts": "2026-10-08T14:13:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 105ms", "trace_id": "bf7cf4ea73c28950"}
+{"ts": "2026-10-08T14:13:30.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "63077f8418f0fdcc"}
+{"ts": "2026-10-08T14:13:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 143ms", "trace_id": "bce855b5bd68be7b"}
+{"ts": "2026-10-08T14:13:35.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "a667aa823db16f27"}
+{"ts": "2026-10-08T14:13:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 74ms", "trace_id": "fd017f565cbd3197"}
+{"ts": "2026-10-08T14:13:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 118ms", "trace_id": "58f5809510827d56"}
+{"ts": "2026-10-08T14:13:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 112ms", "trace_id": "573b68a325646823"}
+{"ts": "2026-10-08T14:13:50.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "007670e416cd117a"}
+{"ts": "2026-10-08T14:13:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 78ms", "trace_id": "6122dcc09aa08269"}
+{"ts": "2026-10-08T14:14:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 58ms", "trace_id": "45d2e573774e4ad3"}
+{"ts": "2026-10-08T14:14:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 128ms", "trace_id": "136176c911b88559"}
+{"ts": "2026-10-08T14:14:05.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "34e9e1f6eac249e7"}
+{"ts": "2026-10-08T14:14:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 123ms", "trace_id": "81bbb3ab99af8168"}
+{"ts": "2026-10-08T14:14:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 77ms", "trace_id": "01ace887c0307626"}
+{"ts": "2026-10-08T14:14:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 63ms", "trace_id": "38b71b27c2ebeb4f"}
+{"ts": "2026-10-08T14:14:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 149ms", "trace_id": "ac3d1919c7d9d423"}
+{"ts": "2026-10-08T14:14:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 78ms", "trace_id": "9068cb22ea36eee9"}
+{"ts": "2026-10-08T14:14:30.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "854d01c71c9f0dc1"}
+{"ts": "2026-10-08T14:14:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 79ms", "trace_id": "fad8f3db655797f6"}
+{"ts": "2026-10-08T14:14:35.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "31d12996a457488f"}
+{"ts": "2026-10-08T14:14:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 67ms", "trace_id": "155316fd1abadf26"}
+{"ts": "2026-10-08T14:14:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 82ms", "trace_id": "24e9ec2c2b73c988"}
+{"ts": "2026-10-08T14:14:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 66ms", "trace_id": "73a864eb15aed6c2"}
+{"ts": "2026-10-08T14:14:50.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "a43136eb1eb92a89"}
+{"ts": "2026-10-08T14:14:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 97ms", "trace_id": "ef80662305784b02"}
+{"ts": "2026-10-08T14:14:55.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "01e73d904a79573e"}
+{"ts": "2026-10-08T14:15:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 84ms", "trace_id": "7e8b4bb15ac2be18"}
+{"ts": "2026-10-08T14:15:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 90ms", "trace_id": "470dea655a6c6961"}
+{"ts": "2026-10-08T14:15:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 123ms", "trace_id": "43cfc36060bd5420"}
+{"ts": "2026-10-08T14:15:10.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "62490cb3555caa8c"}
+{"ts": "2026-10-08T14:15:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 85ms", "trace_id": "2f77af58d3e8eaec"}
+{"ts": "2026-10-08T14:15:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 112ms", "trace_id": "63348999f1bc86ca"}
+{"ts": "2026-10-08T14:15:20.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "9c4883dce33da34b"}
+{"ts": "2026-10-08T14:15:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 118ms", "trace_id": "29315c3dd50f8f90"}
+{"ts": "2026-10-08T14:15:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 70ms", "trace_id": "fcbfb9635b37a86a"}
+{"ts": "2026-10-08T14:15:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 77ms", "trace_id": "6ce09d015d1e9bf2"}
+{"ts": "2026-10-08T14:15:35.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "9653313596f466ef"}
+{"ts": "2026-10-08T14:15:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 109ms", "trace_id": "298777258ad55f4b"}
+{"ts": "2026-10-08T14:15:40.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "de89a4456782b430"}
+{"ts": "2026-10-08T14:15:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 81ms", "trace_id": "2287a2f3b1aec58f"}
+{"ts": "2026-10-08T14:15:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 103ms", "trace_id": "70bdc54d727fc5a7"}
+{"ts": "2026-10-08T14:15:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 104ms", "trace_id": "44528b2f69a4dee9"}
+{"ts": "2026-10-08T14:15:55.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "253c8386d6253722"}
+{"ts": "2026-10-08T14:16:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 91ms", "trace_id": "6bb345cd5792028b"}
+{"ts": "2026-10-08T14:16:00.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "1340d7feebd2b4d1"}
+{"ts": "2026-10-08T14:16:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 88ms", "trace_id": "814053b01a920b41"}
+{"ts": "2026-10-08T14:16:05.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "9fafbd06e59e41b9"}
+{"ts": "2026-10-08T14:16:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 82ms", "trace_id": "c1c99fa2ae750999"}
+{"ts": "2026-10-08T14:16:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 89ms", "trace_id": "84da54047ebab68d"}
+{"ts": "2026-10-08T14:16:15.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "10f31ade56f41289"}
+{"ts": "2026-10-08T14:16:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 66ms", "trace_id": "068b2d739a4b90e6"}
+{"ts": "2026-10-08T14:16:20.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "31e1fbb156cad268"}
+{"ts": "2026-10-08T14:16:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 97ms", "trace_id": "bbdf159ec7e1228e"}
+{"ts": "2026-10-08T14:16:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 70ms", "trace_id": "ea9e1e34538b8953"}
+{"ts": "2026-10-08T14:16:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 96ms", "trace_id": "33376e876de3ed21"}
+{"ts": "2026-10-08T14:16:35.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "51b2d8f23b410a60"}
+{"ts": "2026-10-08T14:16:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 113ms", "trace_id": "526a5f1ffed0527c"}
+{"ts": "2026-10-08T14:16:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 123ms", "trace_id": "f009f083fd465a06"}
+{"ts": "2026-10-08T14:16:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 107ms", "trace_id": "1f1f24293516cd0a"}
+{"ts": "2026-10-08T14:16:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 122ms", "trace_id": "456df463270f41e2"}
+{"ts": "2026-10-08T14:17:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 78ms", "trace_id": "582b95e8198a94f4"}
+{"ts": "2026-10-08T14:17:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 133ms", "trace_id": "eb88a0f2e7d27a5c"}
+{"ts": "2026-10-08T14:17:05.150Z", "service": "payments", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "743fbaa1aed6555a"}
+{"ts": "2026-10-08T14:17:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 131ms", "trace_id": "48f59b253f01df7e"}
+{"ts": "2026-10-08T14:17:10.150Z", "service": "payments", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "c1d452970011b1ca"}
+{"ts": "2026-10-08T14:17:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 136ms", "trace_id": "a61a27c5359760e3"}
+{"ts": "2026-10-08T14:17:15.150Z", "service": "payments", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "41d64a5bd949bdb8"}
+{"ts": "2026-10-08T14:17:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 107ms", "trace_id": "5be0e8c94ebf2e2b"}
+{"ts": "2026-10-08T14:17:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 137ms", "trace_id": "1ed2c3151e7cfc38"}

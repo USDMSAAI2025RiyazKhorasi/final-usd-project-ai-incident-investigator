@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments could not reach the bank, causing 5xx errors and a spike in its error rate starting at 09:06:05.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders began failing because it could not reach payments after 09:06:10, propagating the error rate increase observed in orders.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose at 09:06:30 because it could not reach orders after orders started failing due to payments being unavailable.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments began failing at 09:06:10 because its bank token expired, causing 401 Unauthorized errors; this propagated to orders and then gateway",
+  "created_by": "logs"
+ }
+]

@@ -1,0 +1,120 @@
+{"ts": "2026-10-23T11:22:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 109ms", "trace_id": "0161386150da6b3d"}
+{"ts": "2026-10-23T11:22:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 64ms", "trace_id": "f99f6085d805341e"}
+{"ts": "2026-10-23T11:22:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 59ms", "trace_id": "73d24c36642c9318"}
+{"ts": "2026-10-23T11:22:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 66ms", "trace_id": "b6703191b5c403f8"}
+{"ts": "2026-10-23T11:22:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 72ms", "trace_id": "e02aa6bc84f51dbf"}
+{"ts": "2026-10-23T11:22:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 54ms", "trace_id": "be839bbef2fbe175"}
+{"ts": "2026-10-23T11:22:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 50ms", "trace_id": "e776f94db97d175d"}
+{"ts": "2026-10-23T11:22:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 99ms", "trace_id": "2e12c09264d3411a"}
+{"ts": "2026-10-23T11:22:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 97ms", "trace_id": "f93d8aa4f44fec3b"}
+{"ts": "2026-10-23T11:22:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 48ms", "trace_id": "e50bf612c5789090"}
+{"ts": "2026-10-23T11:22:45.150Z", "service": "gateway", "level": "WARN", "message": "GC pause 321ms", "trace_id": "b337a6f83868f79c"}
+{"ts": "2026-10-23T11:22:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 94ms", "trace_id": "cbcce04792ace405"}
+{"ts": "2026-10-23T11:22:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 94ms", "trace_id": "3412c089e04233f0"}
+{"ts": "2026-10-23T11:23:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 102ms", "trace_id": "9c17416b4067091e"}
+{"ts": "2026-10-23T11:23:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 76ms", "trace_id": "f2080d6739953b18"}
+{"ts": "2026-10-23T11:23:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 91ms", "trace_id": "9e9a52053f2e9b68"}
+{"ts": "2026-10-23T11:23:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 54ms", "trace_id": "2adba5cb2d50ee67"}
+{"ts": "2026-10-23T11:23:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 65ms", "trace_id": "7a1bbc0db991f240"}
+{"ts": "2026-10-23T11:23:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 80ms", "trace_id": "a290a97f11b73d5a"}
+{"ts": "2026-10-23T11:23:25.150Z", "service": "gateway", "level": "WARN", "message": "slow request to /health took 774ms", "trace_id": "a37efe4a98ad6693"}
+{"ts": "2026-10-23T11:23:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 71ms", "trace_id": "4bac8c58e5c9c5fd"}
+{"ts": "2026-10-23T11:23:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 68ms", "trace_id": "ab27c0c663945fa4"}
+{"ts": "2026-10-23T11:23:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 92ms", "trace_id": "99900a1178eb908b"}
+{"ts": "2026-10-23T11:23:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 87ms", "trace_id": "2c2b1129ec47ffbd"}
+{"ts": "2026-10-23T11:23:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 63ms", "trace_id": "439a285591354f72"}
+{"ts": "2026-10-23T11:23:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 61ms", "trace_id": "6da119488fe34f60"}
+{"ts": "2026-10-23T11:24:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 59ms", "trace_id": "07b019078bcccbf4"}
+{"ts": "2026-10-23T11:24:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 81ms", "trace_id": "1c8b0af39af4d858"}
+{"ts": "2026-10-23T11:24:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 66ms", "trace_id": "62228ca074807a1d"}
+{"ts": "2026-10-23T11:24:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 131ms", "trace_id": "2668b6db1b470280"}
+{"ts": "2026-10-23T11:24:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 116ms", "trace_id": "1aea6a2144f28a5f"}
+{"ts": "2026-10-23T11:24:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 88ms", "trace_id": "658a3057720f6d3d"}
+{"ts": "2026-10-23T11:24:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 48ms", "trace_id": "a70d15f69771301e"}
+{"ts": "2026-10-23T11:24:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 61ms", "trace_id": "0dc972ac47e8f987"}
+{"ts": "2026-10-23T11:24:35.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "b9bf8846172073ab"}
+{"ts": "2026-10-23T11:24:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 105ms", "trace_id": "ebb0054c5dd21bac"}
+{"ts": "2026-10-23T11:24:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 90ms", "trace_id": "4d971b4126d46feb"}
+{"ts": "2026-10-23T11:24:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 71ms", "trace_id": "d88292d4f129fc59"}
+{"ts": "2026-10-23T11:24:50.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "89ac6b33622c56e6"}
+{"ts": "2026-10-23T11:24:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 66ms", "trace_id": "005644cc4dfc6c01"}
+{"ts": "2026-10-23T11:25:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 78ms", "trace_id": "cd0b9249b1140226"}
+{"ts": "2026-10-23T11:25:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 71ms", "trace_id": "7e94d9011e1c2a1a"}
+{"ts": "2026-10-23T11:25:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 66ms", "trace_id": "c51fd9534d9420a4"}
+{"ts": "2026-10-23T11:25:10.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "2f45bf37165d917a"}
+{"ts": "2026-10-23T11:25:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 89ms", "trace_id": "646ef023604920c2"}
+{"ts": "2026-10-23T11:25:15.150Z", "service": "gateway", "level": "WARN", "message": "GC pause 714ms", "trace_id": "f76dc8ab309b2e17"}
+{"ts": "2026-10-23T11:25:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 66ms", "trace_id": "8cf6b2171d66c83a"}
+{"ts": "2026-10-23T11:25:20.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "577f4f5dbb7aafc6"}
+{"ts": "2026-10-23T11:25:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 86ms", "trace_id": "c854b698e69988f3"}
+{"ts": "2026-10-23T11:25:25.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "836ec7123aa4e865"}
+{"ts": "2026-10-23T11:25:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 71ms", "trace_id": "cef33bea6d0d33be"}
+{"ts": "2026-10-23T11:25:30.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "4c1d1240498068e7"}
+{"ts": "2026-10-23T11:25:35.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 54ms", "trace_id": "f47b2eda31b07ea9"}
+{"ts": "2026-10-23T11:25:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 94ms", "trace_id": "2f95d194838cc5a5"}
+{"ts": "2026-10-23T11:25:40.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "de4d525471e003bd"}
+{"ts": "2026-10-23T11:25:45.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 99ms", "trace_id": "a963e61c62ff1d15"}
+{"ts": "2026-10-23T11:25:45.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "a7d507ad2cb46e46"}
+{"ts": "2026-10-23T11:25:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 85ms", "trace_id": "dd79ccc867d75f22"}
+{"ts": "2026-10-23T11:25:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 50ms", "trace_id": "9e875ad409553fb8"}
+{"ts": "2026-10-23T11:26:00.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 94ms", "trace_id": "905b2f5e6c6f7f21"}
+{"ts": "2026-10-23T11:26:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 100ms", "trace_id": "8a7a1372f9f94731"}
+{"ts": "2026-10-23T11:26:05.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "22617e135152e460"}
+{"ts": "2026-10-23T11:26:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 57ms", "trace_id": "22c1d712f66f2e7d"}
+{"ts": "2026-10-23T11:26:10.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "fe059690b2b6a65e"}
+{"ts": "2026-10-23T11:26:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 60ms", "trace_id": "bac53b5f788cd108"}
+{"ts": "2026-10-23T11:26:15.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "8265c82155d0aca2"}
+{"ts": "2026-10-23T11:26:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 58ms", "trace_id": "f211a3579bb785b2"}
+{"ts": "2026-10-23T11:26:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 88ms", "trace_id": "4f98423309a7b6ce"}
+{"ts": "2026-10-23T11:26:25.150Z", "service": "gateway", "level": "WARN", "message": "GC pause 312ms", "trace_id": "f8049cc4fa5608d7"}
+{"ts": "2026-10-23T11:26:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 98ms", "trace_id": "25efb8142d3cde0a"}
+{"ts": "2026-10-23T11:26:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 73ms", "trace_id": "eff68cba2457ce49"}
+{"ts": "2026-10-23T11:26:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 53ms", "trace_id": "786a2a71823187c1"}
+{"ts": "2026-10-23T11:26:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 80ms", "trace_id": "e04b5e015636f16d"}
+{"ts": "2026-10-23T11:26:45.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "87e7a0ebbb314cc9"}
+{"ts": "2026-10-23T11:26:50.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 65ms", "trace_id": "0a03ec8a14a53ad5"}
+{"ts": "2026-10-23T11:26:55.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 49ms", "trace_id": "c5f3e2c7e0804b71"}
+{"ts": "2026-10-23T11:26:55.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "3846f5ac4f98f341"}
+{"ts": "2026-10-23T11:27:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 85ms", "trace_id": "4754abe79700903a"}
+{"ts": "2026-10-23T11:27:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 100ms", "trace_id": "909c11428543dac2"}
+{"ts": "2026-10-23T11:27:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 65ms", "trace_id": "2b83c2f6f78415a1"}
+{"ts": "2026-10-23T11:27:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 75ms", "trace_id": "e72d6dc5d03fcc5c"}
+{"ts": "2026-10-23T11:27:15.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "7bbcd7f306635252"}
+{"ts": "2026-10-23T11:27:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 95ms", "trace_id": "7ffabecb1c59247a"}
+{"ts": "2026-10-23T11:27:25.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 100ms", "trace_id": "54808e408d8e9b06"}
+{"ts": "2026-10-23T11:27:25.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "f4fad746f70a44bd"}
+{"ts": "2026-10-23T11:27:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 87ms", "trace_id": "7826839934033558"}
+{"ts": "2026-10-23T11:27:30.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "4081ee59ecf7c5a9"}
+{"ts": "2026-10-23T11:27:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 92ms", "trace_id": "b51759607d84a2c6"}
+{"ts": "2026-10-23T11:27:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 83ms", "trace_id": "e2de7889faeb0750"}
+{"ts": "2026-10-23T11:27:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 65ms", "trace_id": "526f30f9a05422b3"}
+{"ts": "2026-10-23T11:27:45.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "619f6b663c5f1639"}
+{"ts": "2026-10-23T11:27:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 63ms", "trace_id": "49b0f3b56cfa6ac7"}
+{"ts": "2026-10-23T11:27:55.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 57ms", "trace_id": "4e4cb2118dee4dec"}
+{"ts": "2026-10-23T11:28:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 45ms", "trace_id": "c5960d4bd0834d51"}
+{"ts": "2026-10-23T11:28:00.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "c9040f1468ed156b"}
+{"ts": "2026-10-23T11:28:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 78ms", "trace_id": "94565aecd8f0b959"}
+{"ts": "2026-10-23T11:28:05.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "423e8daf5f79430d"}
+{"ts": "2026-10-23T11:28:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 104ms", "trace_id": "29afc1c6a55486be"}
+{"ts": "2026-10-23T11:28:10.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "0b9c907f87910749"}
+{"ts": "2026-10-23T11:28:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 53ms", "trace_id": "ab06ce4f78a5fee3"}
+{"ts": "2026-10-23T11:28:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 79ms", "trace_id": "b7391c7092cc58c1"}
+{"ts": "2026-10-23T11:28:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 65ms", "trace_id": "9b64540b4986e324"}
+{"ts": "2026-10-23T11:28:25.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "d31b3c83f9b9cdd6"}
+{"ts": "2026-10-23T11:28:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 47ms", "trace_id": "9dd3d0d841096ecc"}
+{"ts": "2026-10-23T11:28:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 129ms", "trace_id": "e8b5a9fef8d981fe"}
+{"ts": "2026-10-23T11:28:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 109ms", "trace_id": "d36486a56034b827"}
+{"ts": "2026-10-23T11:28:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 65ms", "trace_id": "a65ba510e347087b"}
+{"ts": "2026-10-23T11:28:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 107ms", "trace_id": "ac60a8e9704643f0"}
+{"ts": "2026-10-23T11:28:50.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "3c25d7e59cf82974"}
+{"ts": "2026-10-23T11:28:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 108ms", "trace_id": "9bf9b65889b3bfaf"}
+{"ts": "2026-10-23T11:29:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 96ms", "trace_id": "d12a10fa4b29c1b0"}
+{"ts": "2026-10-23T11:29:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 64ms", "trace_id": "8420dfc0965e758a"}
+{"ts": "2026-10-23T11:29:10.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 86ms", "trace_id": "a0c1ee05591a5a7d"}
+{"ts": "2026-10-23T11:29:10.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "43174890224019e5"}
+{"ts": "2026-10-23T11:29:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 47ms", "trace_id": "bac8dd3d9bf2952b"}
+{"ts": "2026-10-23T11:29:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 65ms", "trace_id": "275c8788d1e64000"}
+{"ts": "2026-10-23T11:29:25.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 52ms", "trace_id": "2a3d7f0888e28980"}
+{"ts": "2026-10-23T11:29:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 107ms", "trace_id": "c53ed6aff5a83124"}
+{"ts": "2026-10-23T11:29:30.150Z", "service": "gateway", "level": "WARN", "message": "call to orders failed with 503, retrying (attempt 2/3)", "trace_id": "6445e1c44f94aba4"}
+{"ts": "2026-10-23T11:29:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 70ms", "trace_id": "d92c1596de4437af"}

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory's background job compaction caused CPU exhaustion, cascading to orders and payments latency.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "Payments worker became CPU starved causing delayed heartbeats and high latency.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "Orders dependency bump release at 19:08:00 introduced a regression causing slowness and 500 errors.",
+  "created_by": "single"
+ }
+]

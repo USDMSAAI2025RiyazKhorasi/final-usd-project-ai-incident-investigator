@@ -1,0 +1,320 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications logs show 11x ERROR first 07:50:10 last 07:51:05: redis error: Error 111 connecting to redis:6379. Connection refused.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "level": "ERROR",
+    "query": "redis"
+   },
+   "called_at": "2026-12-05T08:31:03.678583Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\search_logs-318ca89e725533f5.json",
+   "raw_hash": "318ca89e725533f5074bf4008f6bf296d8bc3ce995559f50a7a4e267a6be9530",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw error logs from the notifications service show repeated 'Connection refused' errors to redis:6379 starting at 07:50:10, directly supporting the claim that notifications lost its redis dependency at that time.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for orders matching 'notifications', so orders does not show downstream call errors to notifications.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "notifications",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:31:04.079981Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\search_logs-2ca9a0187947ee35.json",
+   "raw_hash": "2ca9a0187947ee35206328c6d38ce9a6bfac2dae4ddba0621186c9897f002a4f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search for ERROR logs in the orders service matching 'notifications' returned zero results, which provides no information about whether the orders service is experiencing a dependency unavailability.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No ERROR+ log lines for gateway matching 'orders', so gateway does not show downstream call errors to orders.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "orders",
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T08:31:04.403680Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\search_logs-728057a331c7ab77.json",
+   "raw_hash": "728057a331c7ab77793bb63e98216d5bb793e0fc99269accfa95bb9ec8b3c345",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows zero error lines matching 'orders' in the gateway service, which provides no information about whether gateway's error rate rise is a downstream symptom of orders and notifications failing.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "orders logs show 3x ERROR first 07:50:45 last 07:51:10: POST /orders 500 76ms and 2x ERROR first 07:50:40 last 07:50:50: POST /orders/{id} 500 67ms, indicating orders had its own 500 errors starting at 07:50:40.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:31:04.797548Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\search_logs-23af1669e7575166.json",
+   "raw_hash": "23af1669e7575166ba074acd635e899534f8a663bf95980d4da102290460971f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The logs only show orders service returning 500 errors to its own API endpoints without indicating whether the cause is a missing dependency or an internal issue, so they do not confirm or deny a dependency_unavailable root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 07:50:10 notifications error_rate went up to 0.702 and dependency_up went down to 0.000, which directly supports h1 that notifications lost its redis dependency.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:31:09.485422Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows notifications' dependency_up dropped to 0.000 at 07:50:10 and its error_rate surged to 0.702 at the same time, followed by downstream error_rate increases in orders and gateway, matching the described dependency_unavailable root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "At 07:50:25 orders error_rate went up to 0.384, but c10 shows no resource or dependency departure for orders at that time, suggesting it is a downstream symptom rather than a secondary root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:31:09.485422Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data only shows error rate and dependency_up anomalies in notifications and orders starting at 07:50, with no information about whether the orders service itself is calling a downstream dependency that is unavailable.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications cpu was 0.142 now versus normal 0.154 with max 0.191, showing no resource exhaustion, which is consistent with a dependency_unavailable rather than resource_exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:31:09.919041Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\query_metrics-2375fda554aaad18.json",
+   "raw_hash": "2375fda554aaad1834e3c1f254ada2829a7037a749414c9c0f442fbd499f2fb5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The CPU metric for the notifications service shows normal, stable values around 0.15 cores with no spike or anomaly at the time of the reported dependency loss.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications memory was 185 now versus normal 184 with max 194, showing no resource exhaustion, which is consistent with a dependency_unavailable rather than resource_exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:31:11.350906Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\query_metrics-d47b813c61c8f236.json",
+   "raw_hash": "d47b813c61c8f2360f4b1ccb67cc7bf8f57d3609b703dd04eede297ce71f312d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The memory metric for the notifications service shows normal, stable values around 184-194 MB with no anomalies at 07:50:10, which does not support or contradict a hypothesis about losing a Redis dependency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows notifications depends on redis and is called by orders, confirming that a redis dependency loss in notifications would cause downstream errors in orders and gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:31:15.147822Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The service graph shows that orders calls notifications, and the dependencies list confirms notifications depends on redis, which is consistent with the hypothesis that notifications lost its redis dependency and caused downstream errors in orders and gateway.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only notifications release in the last 72 hours was at 2026-10-13 05:49:00 (commit 21c0cb885e), which is a dependency bump in requirements.txt and occurred well before the 07:50:10 incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "notifications",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:31:15.426371Z",
+   "data_start": "2026-10-12T07:51:10Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\list_deploys-b274063d65169b1f.json",
+   "raw_hash": "b274063d65169b1fa42245cbece8c14ebee5a05892b91530f551dd836711036b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['07', '50']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours was at 2026-10-13 05:49:00 (commit fb985a6312), which is a log feature and occurred well before the 07:50:25 incident window.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:31:15.724409Z",
+   "data_start": "2026-10-12T07:51:10Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\list_deploys-39bed3d86ec4be4a.json",
+   "raw_hash": "39bed3d86ec4be4aced07f6d874e99440a4d059525a267f4b842f3b4698e255b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['07', '50', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit diff for 21c0cb885e only changes requirements.txt with a dependency bump and contains no code or config changes related to redis connectivity or error handling.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "21c0cb885e"
+   },
+   "called_at": "2026-12-05T08:31:17.098935Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-049\\r3\\raw\\get_commit_diff-29692abdf3643f8a.json",
+   "raw_hash": "29692abdf3643f8aa005de2ca6ffcf72abd83345f60639f36a6ecfd8479a6a9a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff only shows a dependency version bump in requirements.txt and does not indicate that the Redis dependency became unavailable at 07:50:10.",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,135 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed from normal (up) at 16:27:15, the earliest anomaly, before orders and gateway.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:20:15.680143Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r3\\raw\\scan_anomalies-00c3e9fa3608ae0b.json",
+   "raw_hash": "00c3e9fa3608ae0b5b5fb16b0f7aa03e959d3be2268bc0cae6b038c07d8ea783",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics showed payments cpu departed from normal (up) at 16:28:00, after latency but indicating resource pressure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:20:22.888453Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r3\\raw\\query_metrics-d678f7bdcc381cbc.json",
+   "raw_hash": "d678f7bdcc381cbc8d8e3f782b8fdb1bd53b9e5885285112a1b02083b380a661",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "list_deploys for payments showed the only recent release was on 2026-10-10, more than 72 hours before the incident, ruling out a code_change.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:20:19.243660Z",
+   "data_start": "2026-10-09T16:30:17Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r3\\raw\\list_deploys-8c3426d602d5ca3c.json",
+   "raw_hash": "8c3426d602d5ca3c6ea1c713493c3f95dd599f9ce5509c5d0c296c7996700a3a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for payments with query 'error' returned no ALL+ log lines, suggesting no obvious error pattern but not ruling out silent dependency slowness.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "ALL",
+    "query": "error"
+   },
+   "called_at": "2026-12-05T07:20:28.682690Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r3\\raw\\search_logs-b012005ea22a3ec7.json",
+   "raw_hash": "b012005ea22a3ec78f49168f4af52cc73c73e331210fd5a78692f2fe83db80fe",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders db_query_p95 showed no sustained departure from normal (0.017 now vs 0.020 normal), weakening the database_performance alternative.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:20:24.655339Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r3\\raw\\query_metrics-1c1879d4688e1ea3.json",
+   "raw_hash": "1c1879d4688e1ea35059e431d2eb79edb114c473f57aad3e0dfbeb9e28827ef6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

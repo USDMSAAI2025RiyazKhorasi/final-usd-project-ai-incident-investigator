@@ -1,0 +1,234 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighLatency on orders fired at 08:53:57 UTC with p95 latency above 1s for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:31:29.551288Z",
+   "data_start": "2026-10-17T08:53:57Z",
+   "data_end": "2026-10-17T08:53:57Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\get_alert-03f270886978cc22.json",
+   "raw_hash": "03f270886978cc2271bb15e7f26846b536775e1f9967fe73ccde95be6f441a03",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 08:53:00 orders db_pool_in_use went up to 20.00 (normal 4.39), before the alert at 08:53:57.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:31:29.928119Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Service graph shows orders depends on postgres and calls payments, inventory, notifications; orders is the root service on the call path.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:31:30.266911Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use is now 20.00 with max 20.00 and min 2.95, departed at 08:53:00.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T07:31:31.292257Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\query_metrics-f2daec57996ddea1.json",
+   "raw_hash": "f2daec57996ddea119a26ff572dbc4ad98643084219456c24f0c515bddcadd2c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "There is a recent orders release d-f30 at 2026-10-15 01:51:00 with commit 9431a6beac by s.okafor.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:31:32.030498Z",
+   "data_start": "2026-10-14T08:54:27Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\list_deploys-ac6c731bf280c178.json",
+   "raw_hash": "ac6c731bf280c17887375d73cf445cb44ffed8723167d56320e65e0085eb7e80",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit 9431a6beac changed app/handlers/cart.py (+9 -2) with a fix for empty cart.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "9431a6beac"
+   },
+   "called_at": "2026-12-05T07:31:33.708490Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\get_commit_diff-ea90cb2f4639678f.json",
+   "raw_hash": "ea90cb2f4639678f32186baf523c812868b6afaeec86dbe841bce7f947818019",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Orders logs show 6x ERROR 'could not acquire connection: pool timeout after 30000ms (size=20)' from 08:53:45 to 08:54:15.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:31:35.686402Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\search_logs-8d36806389568de5.json",
+   "raw_hash": "8d36806389568de5f06a061abb7974680fa36ebc8a4b28665bd4c91b952078d4",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Runbook connection-pool-exhaustion#4 states likely cause is connections held too long or not returned to the pool (resource exhaustion).",
+  "provenance": {
+   "tool": "search_runbooks",
+   "args": {
+    "query": "database connection pool timeout orders"
+   },
+   "called_at": "2026-12-05T07:31:36.370831Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\search_runbooks-5ba820c67c21fda3.json",
+   "raw_hash": "5ba820c67c21fda3dc087bc926beb9dce2f429b8b275ba7d149d74fb687e1802",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Runbook service-orders#53 notes orders uses Postgres with a connection pool of 20.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "9431a6beac"
+   },
+   "called_at": "2026-12-05T07:31:36.936114Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-056\\r2\\raw\\get_commit_diff-ea90cb2f4639678f.json",
+   "raw_hash": "ea90cb2f4639678f32186baf523c812868b6afaeec86dbe841bce7f947818019",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "inventory's own database query p95 latency spiked to 1.81s due to a slow UPDATE stock query, causing downstream orders and gateway latency to rise.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could be affected by inventory being slow, but its own db_query_p95 remained normal (0.029), so it is not the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway latency rose after orders and inventory, and it has no external dependencies, so it is a downstream symptom.",
+  "created_by": "single"
+ }
+]

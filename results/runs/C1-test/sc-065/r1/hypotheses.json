@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service started failing with bank 401 Unauthorized at 23:50:55 because a recent release rotated the bank API credentials to an invalid vault path (vault://bank/token/v6).",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be considered failing because its dependencies (payments, inventory, notifications) are slow or erroring, but this is a downstream symptom, not the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway errors are caused by calling the failing orders service, making it a symptom rather than the root cause.",
+  "created_by": "single"
+ }
+]

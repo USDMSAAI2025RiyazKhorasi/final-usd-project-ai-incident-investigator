@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced a CPU spike at 16:28:00 and latency jump at 16:27:15, likely exhausting its own compute resources and causing downstream order and gateway errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders latency and error rate rose at 16:27:30 and 16:27:55 after payments slowed, suggesting orders is timing out or retrying against a degraded payments dependency.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway latency and error rate increased at 16:27:50 and 16:28:15 as a downstream effect of orders becoming slow and erroring, not as an independent root cause.",
+  "created_by": "supervisor"
+ }
+]

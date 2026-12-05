@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is failing because its downstream dependency (bank) is unreachable or timing out, causing the 5xx surge.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose after payments because it calls payments and is now receiving errors/timeouts from it, making it a secondary symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose after orders because it calls orders and is now receiving errors/timeouts from it, making it a secondary symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments is failing because its bank API token expired, causing 401 Unauthorized errors on charge and refund requests starting at 09:06:10 UTC.",
+  "created_by": "logs"
+ }
+]

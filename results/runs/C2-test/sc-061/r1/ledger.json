@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e3",
+  "resolved_by_critic": "h3 is rejected because it incorrectly treats gateway as a downstream symptom of a payments dependency issue, but e3 shows no evidence of orders or payments failure, so gateway cannot be a downstream symptom of a non-existent payments dependency issue."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e8",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e9",
+  "resolved_by_critic": null
+ }
+]

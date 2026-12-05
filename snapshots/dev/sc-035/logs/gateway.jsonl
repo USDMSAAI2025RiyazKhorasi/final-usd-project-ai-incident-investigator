@@ -1,0 +1,116 @@
+{"ts": "2026-10-11T05:19:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 88ms", "trace_id": "0d2bacf7685d31f0"}
+{"ts": "2026-10-11T05:19:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 61ms", "trace_id": "887c744992238a97"}
+{"ts": "2026-10-11T05:19:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 115ms", "trace_id": "771255f8201724c1"}
+{"ts": "2026-10-11T05:19:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 78ms", "trace_id": "70bcf82da0dc9f44"}
+{"ts": "2026-10-11T05:19:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 92ms", "trace_id": "ded23de61e71824c"}
+{"ts": "2026-10-11T05:19:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 69ms", "trace_id": "ceb725f802d10039"}
+{"ts": "2026-10-11T05:19:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 124ms", "trace_id": "16e6f0c4b1d973c1"}
+{"ts": "2026-10-11T05:19:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 63ms", "trace_id": "e9703a8c45228a74"}
+{"ts": "2026-10-11T05:19:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 59ms", "trace_id": "98b6b511d5f6965e"}
+{"ts": "2026-10-11T05:19:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 104ms", "trace_id": "bf645f01c47231c8"}
+{"ts": "2026-10-11T05:19:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 83ms", "trace_id": "2ec09563b82ab45f"}
+{"ts": "2026-10-11T05:19:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 99ms", "trace_id": "0b994fa87473fe06"}
+{"ts": "2026-10-11T05:20:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 82ms", "trace_id": "db7cc34f948cc228"}
+{"ts": "2026-10-11T05:20:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 67ms", "trace_id": "2d58f0add62ae101"}
+{"ts": "2026-10-11T05:20:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 93ms", "trace_id": "ff09a28ebdf43ee0"}
+{"ts": "2026-10-11T05:20:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 97ms", "trace_id": "9a4ac67075efaf49"}
+{"ts": "2026-10-11T05:20:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 99ms", "trace_id": "59198e081f8285c8"}
+{"ts": "2026-10-11T05:20:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 44ms", "trace_id": "05c938ac71967b2b"}
+{"ts": "2026-10-11T05:20:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 83ms", "trace_id": "b2ea4dd70b9cf5ab"}
+{"ts": "2026-10-11T05:20:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 82ms", "trace_id": "87edb73d53def433"}
+{"ts": "2026-10-11T05:20:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 112ms", "trace_id": "7256b5b0bb8fe4bc"}
+{"ts": "2026-10-11T05:20:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 95ms", "trace_id": "8f06cc0e5d447abb"}
+{"ts": "2026-10-11T05:20:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 64ms", "trace_id": "25808e1cd726f709"}
+{"ts": "2026-10-11T05:20:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 71ms", "trace_id": "6e7aa277d6472125"}
+{"ts": "2026-10-11T05:21:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 85ms", "trace_id": "286a17e4b5a11ec2"}
+{"ts": "2026-10-11T05:21:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 94ms", "trace_id": "7c91604bfe2e469d"}
+{"ts": "2026-10-11T05:21:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 82ms", "trace_id": "c509b61b60f2f294"}
+{"ts": "2026-10-11T05:21:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 105ms", "trace_id": "ec5267c06cb40e13"}
+{"ts": "2026-10-11T05:21:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 99ms", "trace_id": "6d9288c8f7bf8580"}
+{"ts": "2026-10-11T05:21:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 103ms", "trace_id": "76c842816354e8a9"}
+{"ts": "2026-10-11T05:21:25.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "93e5b9db3213a9fd"}
+{"ts": "2026-10-11T05:21:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 116ms", "trace_id": "fb1ce378262c76ab"}
+{"ts": "2026-10-11T05:21:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 134ms", "trace_id": "5dd559d8afe9d16d"}
+{"ts": "2026-10-11T05:21:35.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "0993fbdd8ef71800"}
+{"ts": "2026-10-11T05:21:40.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 51ms", "trace_id": "5aa4b998c4da1994"}
+{"ts": "2026-10-11T05:21:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 123ms", "trace_id": "0b6d1febbecf7e8f"}
+{"ts": "2026-10-11T05:21:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 131ms", "trace_id": "fff19be37ac9560f"}
+{"ts": "2026-10-11T05:21:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 87ms", "trace_id": "3c0d6e5da24cc431"}
+{"ts": "2026-10-11T05:21:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "3e0e9de234219be3"}
+{"ts": "2026-10-11T05:22:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 99ms", "trace_id": "639a4ca39807d2c8"}
+{"ts": "2026-10-11T05:22:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 104ms", "trace_id": "259e42aa1151d346"}
+{"ts": "2026-10-11T05:22:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 85ms", "trace_id": "19141a80b287085b"}
+{"ts": "2026-10-11T05:22:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 111ms", "trace_id": "f4f378237abc9e8f"}
+{"ts": "2026-10-11T05:22:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 64ms", "trace_id": "eb2e3ce370540eeb"}
+{"ts": "2026-10-11T05:22:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 73ms", "trace_id": "86391a0f8371df59"}
+{"ts": "2026-10-11T05:22:30.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 73ms", "trace_id": "5f74313d8a170c30"}
+{"ts": "2026-10-11T05:22:30.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "d6d901905178e6b6"}
+{"ts": "2026-10-11T05:22:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 60ms", "trace_id": "68238faef5531f39"}
+{"ts": "2026-10-11T05:22:40.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 112ms", "trace_id": "001556811cf2ab92"}
+{"ts": "2026-10-11T05:22:40.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "ab3205a1ea9cb8ac"}
+{"ts": "2026-10-11T05:22:45.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 75ms", "trace_id": "c6479f6f41ca098c"}
+{"ts": "2026-10-11T05:22:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 131ms", "trace_id": "6067b081cc16a811"}
+{"ts": "2026-10-11T05:22:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 67ms", "trace_id": "4eaa3353f3d0de2e"}
+{"ts": "2026-10-11T05:23:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 78ms", "trace_id": "4d3e01624a47f8e2"}
+{"ts": "2026-10-11T05:23:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 114ms", "trace_id": "c2262bc3b5aa0a25"}
+{"ts": "2026-10-11T05:23:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 97ms", "trace_id": "1fd0e455192aba6d"}
+{"ts": "2026-10-11T05:23:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 55ms", "trace_id": "5765ec77c8bbbe0c"}
+{"ts": "2026-10-11T05:23:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "ce6822184004183d"}
+{"ts": "2026-10-11T05:23:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 84ms", "trace_id": "59e4faa4546c5a0c"}
+{"ts": "2026-10-11T05:23:20.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "e45b892481265a36"}
+{"ts": "2026-10-11T05:23:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 99ms", "trace_id": "59033329c147529b"}
+{"ts": "2026-10-11T05:23:25.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "45c546c2bc78392a"}
+{"ts": "2026-10-11T05:23:30.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 121ms", "trace_id": "ae1760b7e41aa364"}
+{"ts": "2026-10-11T05:23:30.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "7f012e636709dc03"}
+{"ts": "2026-10-11T05:23:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 110ms", "trace_id": "f70c22fac4834b26"}
+{"ts": "2026-10-11T05:23:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 75ms", "trace_id": "d67cd15624a77e7f"}
+{"ts": "2026-10-11T05:23:45.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 88ms", "trace_id": "597e19f47ac71cb3"}
+{"ts": "2026-10-11T05:23:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 91ms", "trace_id": "8b0203ef57977813"}
+{"ts": "2026-10-11T05:23:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 86ms", "trace_id": "71f48ec59b84ac63"}
+{"ts": "2026-10-11T05:23:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "ff66b0078e33bafd"}
+{"ts": "2026-10-11T05:24:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 122ms", "trace_id": "2123c0b280457c06"}
+{"ts": "2026-10-11T05:24:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 52ms", "trace_id": "6f57f944a5433e42"}
+{"ts": "2026-10-11T05:24:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 107ms", "trace_id": "ea567aef13efb7b8"}
+{"ts": "2026-10-11T05:24:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 76ms", "trace_id": "4f0126e7bd147ef6"}
+{"ts": "2026-10-11T05:24:15.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "a61c47a3b03e196a"}
+{"ts": "2026-10-11T05:24:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 83ms", "trace_id": "25d16562a70043c1"}
+{"ts": "2026-10-11T05:24:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 79ms", "trace_id": "4efb9557a9d5d770"}
+{"ts": "2026-10-11T05:24:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 133ms", "trace_id": "20ed316f2a497d52"}
+{"ts": "2026-10-11T05:24:30.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "c94f37270c0514b2"}
+{"ts": "2026-10-11T05:24:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 65ms", "trace_id": "12054c704a70be01"}
+{"ts": "2026-10-11T05:24:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 108ms", "trace_id": "ca0c23face3a5df7"}
+{"ts": "2026-10-11T05:24:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 76ms", "trace_id": "dd6076440fe2b41b"}
+{"ts": "2026-10-11T05:24:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 109ms", "trace_id": "39609c1d2b0664ae"}
+{"ts": "2026-10-11T05:24:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 64ms", "trace_id": "93de79d24aca966e"}
+{"ts": "2026-10-11T05:24:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "a863660fe839b98f"}
+{"ts": "2026-10-11T05:25:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 84ms", "trace_id": "3ceb238da53fe2d7"}
+{"ts": "2026-10-11T05:25:00.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "1ad2127907d04e50"}
+{"ts": "2026-10-11T05:25:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 103ms", "trace_id": "0d6ee2dbc6599876"}
+{"ts": "2026-10-11T05:25:05.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "68288cb83f23b7a1"}
+{"ts": "2026-10-11T05:25:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 118ms", "trace_id": "08dfb0bf4379d9bc"}
+{"ts": "2026-10-11T05:25:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "3d020b37cce48ee9"}
+{"ts": "2026-10-11T05:25:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 76ms", "trace_id": "6439d80f67ea0a4c"}
+{"ts": "2026-10-11T05:25:20.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 76ms", "trace_id": "3407a59021d483fd"}
+{"ts": "2026-10-11T05:25:20.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "109f47f01f43c700"}
+{"ts": "2026-10-11T05:25:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 86ms", "trace_id": "c0611692896cf2e8"}
+{"ts": "2026-10-11T05:25:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 115ms", "trace_id": "8619996578549315"}
+{"ts": "2026-10-11T05:25:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 120ms", "trace_id": "acbd10721a9dfc21"}
+{"ts": "2026-10-11T05:25:35.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "f155b5ab48dd44e4"}
+{"ts": "2026-10-11T05:25:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 104ms", "trace_id": "ec059517f0121727"}
+{"ts": "2026-10-11T05:25:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 69ms", "trace_id": "26e6229fd80d54ae"}
+{"ts": "2026-10-11T05:25:45.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "f7a2cbb02e90f777"}
+{"ts": "2026-10-11T05:25:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 49ms", "trace_id": "71c7c227c1d91c10"}
+{"ts": "2026-10-11T05:25:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 66ms", "trace_id": "f9ac9673de03e9af"}
+{"ts": "2026-10-11T05:25:55.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "8704511fc8a125fc"}
+{"ts": "2026-10-11T05:26:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 92ms", "trace_id": "604a7e8577a85dba"}
+{"ts": "2026-10-11T05:26:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 56ms", "trace_id": "8f8f7f9baae88ed3"}
+{"ts": "2026-10-11T05:26:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 59ms", "trace_id": "d475a16e67f82c49"}
+{"ts": "2026-10-11T05:26:10.150Z", "service": "gateway", "level": "ERROR", "message": "Traceback (most recent call last): File \"app/pricing.py\", line 41, in total TypeError: unsupported operand type(s)", "trace_id": "589e4ac3f33a6cda"}
+{"ts": "2026-10-11T05:26:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 119ms", "trace_id": "05a2f9d8dfda1fda"}
+{"ts": "2026-10-11T05:26:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 70ms", "trace_id": "6dde834f7e861c32"}
+{"ts": "2026-10-11T05:26:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 66ms", "trace_id": "72205c2419253ca6"}
+{"ts": "2026-10-11T05:26:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 133ms", "trace_id": "58b18f1abf5796c1"}
+{"ts": "2026-10-11T05:26:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 75ms", "trace_id": "03f8da8648b4fe75"}
+{"ts": "2026-10-11T05:26:40.000Z", "service": "gateway", "level": "ERROR", "message": "POST /cart 500 92ms", "trace_id": "cf7ca30f1e34a031"}
+{"ts": "2026-10-11T05:26:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 124ms", "trace_id": "580cb7772b682df3"}
+{"ts": "2026-10-11T05:26:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 117ms", "trace_id": "4be58090e21df2b7"}

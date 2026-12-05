@@ -1,0 +1,51 @@
+{
+ "config": {
+  "id": "A2",
+  "description": "C2 with structural validation only",
+  "architecture": "multi",
+  "critic": true,
+  "structural_checks": true,
+  "semantic_verifier": false,
+  "runbook_search": true,
+  "gate": true,
+  "runs_per_case": 1,
+  "model": "sarvam-105b",
+  "temperature": 0.0,
+  "caps": {
+   "tool_calls": 25,
+   "tokens": 150000,
+   "wall_seconds": 300
+  },
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "split": "test",
+ "runs": 1,
+ "snapshots": "snapshots",
+ "provider": "sarvam",
+ "model": "sarvam-105b",
+ "policy_gate": {
+  "signal": "combined",
+  "threshold": 0.7529,
+  "target_risk": 0.15,
+  "calibration": {
+   "features": [
+    "verbal",
+    "self_consistency",
+    "tanh(evidence_margin/2)"
+   ],
+   "coef": [
+    1.7945,
+    0.4846,
+    0.9987
+   ],
+   "intercept": -1.7461,
+   "fitted_on": "results\\runs\\C2-dev",
+   "n": 90
+  }
+ },
+ "frozen": true
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The absence of ERROR logs in payments is consistent with a resource exhaustion event that manifests as latency and CPU saturation rather than explicit error conditions, so it does not contradict the resource_exhaustion hypothesis."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e19",
+  "resolved_by_critic": "The memory metric shows only a minor transient fluctuation (164 to 167, max 171, min 157) with no sustained departure from normal, so the resource_exhaustion hypothesis is not fully supported by memory data and requires further clarification on the actual resource that was exhausted."
+ }
+]

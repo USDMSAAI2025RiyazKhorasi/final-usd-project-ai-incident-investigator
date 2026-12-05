@@ -1,0 +1,181 @@
+{
+  "investigation_id": "C0-sc-060-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "database_performance",
+    "description": "Inventory's database queries became slow starting at 12:19:10, with db_query_p95 spiking to 1.82s and slow query warnings for an UPDATE stock statement appearing at 12:19:20.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "database_performance",
+      "description": "Inventory's database queries became slow starting at 12:19:10, with db_query_p95 spiking to 1.82s and slow query warnings for an UPDATE stock statement appearing at 12:19:20.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "database_performance",
+      "description": "Orders latency spiked at 12:19:30 due to calling the slow inventory service, but this is a downstream symptom rather than the root cause.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "inventory",
+      "cause_type": "code_change",
+      "description": "The only recent deploy was a dependency bump on 2026-10-16, but the commit diff shows no functional changes, making this unlikely.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 5.0,
+    "combined": 0.8559561463182153
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-950c52fd",
+    "idempotency_key": "5057b35cad3869eb",
+    "action": "rollback",
+    "target": "inventory",
+    "params": {
+      "to_deploy": "d-80e"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": "d-686",
+      "previous_deploy_id": "d-80e",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:33:49.464179Z",
+    "expires_at": "2026-12-05T07:48:49.464179Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The earliest anomaly is in inventory at 12:19:10 where db_query_p95 rose to 1.82s and latency_p95 rose to 1.88s. Orders, which calls inventory, saw its latency_p95 spike 20 seconds later at 12:19:30. Inventory logs confirm slow query warnings for an UPDATE stock statement starting at 12:19:20. The db_pool_in_use was not exhausted, and dependency_up remained 1.00, so the root cause is database_performance in inventory.",
+  "timeline": [
+    {
+      "t": 0.612,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.116,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.805,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.3,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.825,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.341,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.967,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 4.46,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.007,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.692,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.27,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.77,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 7.77,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 7.77,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 7.77,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 7.77,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    }
+  ],
+  "outcome": null
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 Unauthorized error in the payments logs directly supports the dependency_unavailable root cause in h1 by showing the bank external API is rejecting credentials, which is a form of dependency unavailability."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e3",
+  "resolved_by_critic": "e3 is a verified contradiction for h3, not h1, and therefore does not need to be resolved for the accepted hypothesis h1."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e6",
+  "resolved_by_critic": "e6 is not a contradiction to h1; it confirms that orders and gateway errors are secondary effects of payments failing, so they cannot be the root cause and do not challenge the dependency_unavailable root cause in payments."
+ }
+]

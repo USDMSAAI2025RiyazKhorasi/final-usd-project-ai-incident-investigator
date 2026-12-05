@@ -1,0 +1,111 @@
+{"ts": "2026-10-19T09:05:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 44ms", "trace_id": "0172d584e1bb5196"}
+{"ts": "2026-10-19T09:05:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 77ms", "trace_id": "8ca91cf1e2a50259"}
+{"ts": "2026-10-19T09:05:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 68ms", "trace_id": "d5e915f71e136be3"}
+{"ts": "2026-10-19T09:05:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 57ms", "trace_id": "9328d1ab14d8dac2"}
+{"ts": "2026-10-19T09:05:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 34ms", "trace_id": "478415a33a88a4c7"}
+{"ts": "2026-10-19T09:05:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 39ms", "trace_id": "36b4155df6638b8b"}
+{"ts": "2026-10-19T09:05:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 67ms", "trace_id": "882a62376b2bdf79"}
+{"ts": "2026-10-19T09:05:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 60ms", "trace_id": "18998d9d3f3f0e22"}
+{"ts": "2026-10-19T09:05:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 76ms", "trace_id": "cded10b7aa502410"}
+{"ts": "2026-10-19T09:05:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 81ms", "trace_id": "9c1a72c7a794c33d"}
+{"ts": "2026-10-19T09:05:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 72ms", "trace_id": "d747d113688e1106"}
+{"ts": "2026-10-19T09:05:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 78ms", "trace_id": "af7faea5a9b1aa9b"}
+{"ts": "2026-10-19T09:06:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 37ms", "trace_id": "b59d7a65e859c534"}
+{"ts": "2026-10-19T09:06:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 48ms", "trace_id": "81999287ac78a982"}
+{"ts": "2026-10-19T09:06:10.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 79ms", "trace_id": "b8d1dec43a7fabf5"}
+{"ts": "2026-10-19T09:06:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 78ms", "trace_id": "bc893cdbd0d94795"}
+{"ts": "2026-10-19T09:06:20.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 60ms", "trace_id": "f099ba16db0c493e"}
+{"ts": "2026-10-19T09:06:20.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "aa56ffabe7f2aad3"}
+{"ts": "2026-10-19T09:06:25.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 39ms", "trace_id": "14818fe3a47c2771"}
+{"ts": "2026-10-19T09:06:30.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 59ms", "trace_id": "e01ae1421bcd95d1"}
+{"ts": "2026-10-19T09:06:30.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "0aa7dd1b8a8d324c"}
+{"ts": "2026-10-19T09:06:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 39ms", "trace_id": "aa1e1fd553a26856"}
+{"ts": "2026-10-19T09:06:40.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 35ms", "trace_id": "39765b536c53311d"}
+{"ts": "2026-10-19T09:06:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 43ms", "trace_id": "1852664888771a1c"}
+{"ts": "2026-10-19T09:06:45.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "ff531fb6f967b0e1"}
+{"ts": "2026-10-19T09:06:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 52ms", "trace_id": "0d417af494cf3971"}
+{"ts": "2026-10-19T09:06:55.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 38ms", "trace_id": "70c2975008eb5717"}
+{"ts": "2026-10-19T09:06:55.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "c42888f219849f93"}
+{"ts": "2026-10-19T09:07:00.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 89ms", "trace_id": "8098b09aaeaebe69"}
+{"ts": "2026-10-19T09:07:05.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 52ms", "trace_id": "05004aef864fc07a"}
+{"ts": "2026-10-19T09:07:05.150Z", "service": "orders", "level": "WARN", "message": "slow request to /health took 590ms", "trace_id": "e0dd490909095d28"}
+{"ts": "2026-10-19T09:07:05.300Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "c243b348e1dc3cf6"}
+{"ts": "2026-10-19T09:07:10.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 43ms", "trace_id": "ce9b7e7d4d76fe19"}
+{"ts": "2026-10-19T09:07:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 53ms", "trace_id": "f875174fb76b65de"}
+{"ts": "2026-10-19T09:07:20.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 47ms", "trace_id": "8e6e22ed9a3200a3"}
+{"ts": "2026-10-19T09:07:20.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "8c680c035e39f6ec"}
+{"ts": "2026-10-19T09:07:25.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 52ms", "trace_id": "cb12a2b307427c65"}
+{"ts": "2026-10-19T09:07:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 29ms", "trace_id": "c34e3fd003e5efb8"}
+{"ts": "2026-10-19T09:07:30.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "b074804798ee1b81"}
+{"ts": "2026-10-19T09:07:35.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 38ms", "trace_id": "3d33ba93f95d8949"}
+{"ts": "2026-10-19T09:07:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 56ms", "trace_id": "c8716225c1814d0f"}
+{"ts": "2026-10-19T09:07:40.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "9e2a87aa09fa0912"}
+{"ts": "2026-10-19T09:07:45.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 73ms", "trace_id": "56bfc1f667e8d1b9"}
+{"ts": "2026-10-19T09:07:45.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "c5669cca8f168c3e"}
+{"ts": "2026-10-19T09:07:50.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 91ms", "trace_id": "fa4320b96f6e8ce7"}
+{"ts": "2026-10-19T09:07:50.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "a0435899065b2ef5"}
+{"ts": "2026-10-19T09:07:55.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 53ms", "trace_id": "8e28600690320ed6"}
+{"ts": "2026-10-19T09:08:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 72ms", "trace_id": "8ed5f88d6bb5fb63"}
+{"ts": "2026-10-19T09:08:05.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 69ms", "trace_id": "d275c652e6055299"}
+{"ts": "2026-10-19T09:08:05.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "1d319f7e6bfe6d5f"}
+{"ts": "2026-10-19T09:08:10.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 52ms", "trace_id": "22d222dc9ee644ee"}
+{"ts": "2026-10-19T09:08:10.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "15e8024302ebb3ae"}
+{"ts": "2026-10-19T09:08:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 69ms", "trace_id": "307682c3b0b6c954"}
+{"ts": "2026-10-19T09:08:20.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 46ms", "trace_id": "747b61a0b2424804"}
+{"ts": "2026-10-19T09:08:20.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "51b98cf882570e2e"}
+{"ts": "2026-10-19T09:08:25.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 64ms", "trace_id": "28e3d206306d398f"}
+{"ts": "2026-10-19T09:08:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 90ms", "trace_id": "c044a792e2b0f531"}
+{"ts": "2026-10-19T09:08:30.150Z", "service": "orders", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "973723a37fd1eb28"}
+{"ts": "2026-10-19T09:08:35.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 76ms", "trace_id": "dde98684b51f2430"}
+{"ts": "2026-10-19T09:08:35.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "3259efad3f43ddbf"}
+{"ts": "2026-10-19T09:08:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 85ms", "trace_id": "95806fc1bdb5d137"}
+{"ts": "2026-10-19T09:08:45.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 44ms", "trace_id": "6fb7d9e8730fced0"}
+{"ts": "2026-10-19T09:08:45.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "95560d4f38b33729"}
+{"ts": "2026-10-19T09:08:50.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 50ms", "trace_id": "54fcbd89a3301012"}
+{"ts": "2026-10-19T09:08:55.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 35ms", "trace_id": "f1a36afed0a8d053"}
+{"ts": "2026-10-19T09:08:55.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "a5d7987f85e06999"}
+{"ts": "2026-10-19T09:09:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 53ms", "trace_id": "d37724859f913e22"}
+{"ts": "2026-10-19T09:09:05.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 66ms", "trace_id": "d3a4e2d598e8cc34"}
+{"ts": "2026-10-19T09:09:10.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 62ms", "trace_id": "fadd0e2f4c9f826b"}
+{"ts": "2026-10-19T09:09:10.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "80d74352b62fdb66"}
+{"ts": "2026-10-19T09:09:15.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 41ms", "trace_id": "2bbfdba7d8278b17"}
+{"ts": "2026-10-19T09:09:20.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 82ms", "trace_id": "6cb4f2956c363ef3"}
+{"ts": "2026-10-19T09:09:20.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "8253d4338ca35c8b"}
+{"ts": "2026-10-19T09:09:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 29ms", "trace_id": "3c96db3a5af86772"}
+{"ts": "2026-10-19T09:09:25.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "c8f7b43b941f3c90"}
+{"ts": "2026-10-19T09:09:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 42ms", "trace_id": "946e8f89ea89b1de"}
+{"ts": "2026-10-19T09:09:30.150Z", "service": "orders", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "0cf5f46dfce88e9a"}
+{"ts": "2026-10-19T09:09:35.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 49ms", "trace_id": "f7663790e6878d85"}
+{"ts": "2026-10-19T09:09:40.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 44ms", "trace_id": "af2fcdab8c4dae39"}
+{"ts": "2026-10-19T09:09:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 64ms", "trace_id": "8f8cebd3c01e7134"}
+{"ts": "2026-10-19T09:09:50.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 73ms", "trace_id": "595369cb2572cb16"}
+{"ts": "2026-10-19T09:09:55.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 37ms", "trace_id": "b579ff15b8874cd5"}
+{"ts": "2026-10-19T09:09:55.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "b25abe454287d7a0"}
+{"ts": "2026-10-19T09:10:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 52ms", "trace_id": "786341f5bb7e2f78"}
+{"ts": "2026-10-19T09:10:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 58ms", "trace_id": "6a5c20d5bfb8627a"}
+{"ts": "2026-10-19T09:10:05.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "bf3b742b8c0ade9d"}
+{"ts": "2026-10-19T09:10:10.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 82ms", "trace_id": "1e53979bf811b3c9"}
+{"ts": "2026-10-19T09:10:10.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "35840c957e71b51e"}
+{"ts": "2026-10-19T09:10:15.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 76ms", "trace_id": "d919474840cfd972"}
+{"ts": "2026-10-19T09:10:15.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "70680a3f285be0d3"}
+{"ts": "2026-10-19T09:10:20.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 52ms", "trace_id": "346f3f1a03324c3c"}
+{"ts": "2026-10-19T09:10:25.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 61ms", "trace_id": "fc7dd815d14e6f98"}
+{"ts": "2026-10-19T09:10:25.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "8400bbd39fc2eb71"}
+{"ts": "2026-10-19T09:10:30.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 70ms", "trace_id": "056f0905d4af1189"}
+{"ts": "2026-10-19T09:10:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 81ms", "trace_id": "ee392a5bb8525b22"}
+{"ts": "2026-10-19T09:10:40.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 69ms", "trace_id": "4b4395e4745428bd"}
+{"ts": "2026-10-19T09:10:45.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 50ms", "trace_id": "25466e52928cdbfd"}
+{"ts": "2026-10-19T09:10:50.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 59ms", "trace_id": "f204496e50e9f369"}
+{"ts": "2026-10-19T09:10:50.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "9aa46f691a479450"}
+{"ts": "2026-10-19T09:10:55.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 56ms", "trace_id": "a99a3ca8008925e6"}
+{"ts": "2026-10-19T09:10:55.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "5fd1e069a15da88a"}
+{"ts": "2026-10-19T09:11:00.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 55ms", "trace_id": "30529375d5e9843e"}
+{"ts": "2026-10-19T09:11:05.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 82ms", "trace_id": "a33540ad9f7bac5e"}
+{"ts": "2026-10-19T09:11:10.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 77ms", "trace_id": "e85d510c4c28b5ce"}
+{"ts": "2026-10-19T09:11:15.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders 500 57ms", "trace_id": "c994f8c2ffdb2246"}
+{"ts": "2026-10-19T09:11:20.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 66ms", "trace_id": "e3e7f38122ba3383"}
+{"ts": "2026-10-19T09:11:25.000Z", "service": "orders", "level": "ERROR", "message": "POST /orders/{id} 500 33ms", "trace_id": "97fe3b47d41d8405"}
+{"ts": "2026-10-19T09:11:25.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "3d87304ee5910735"}
+{"ts": "2026-10-19T09:11:30.000Z", "service": "orders", "level": "INFO", "message": "POST /orders/{id} 200 68ms", "trace_id": "a631ab13f36c5ce3"}
+{"ts": "2026-10-19T09:11:35.000Z", "service": "orders", "level": "INFO", "message": "POST /orders 200 61ms", "trace_id": "68367f83d90c5617"}
+{"ts": "2026-10-19T09:11:35.150Z", "service": "orders", "level": "WARN", "message": "retrying payments request after 5xx", "trace_id": "8c42abc4611e70ce"}

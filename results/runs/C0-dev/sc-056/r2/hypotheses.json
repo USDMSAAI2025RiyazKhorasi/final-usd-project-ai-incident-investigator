@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The recent orders release (commit 9431a6beac) modified app/handlers/cart.py and likely introduced a bug that holds database connections too long, exhausting the pool of 20 and causing p95 latency to spike.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service directly exhausted its database connection pool (db_pool_in_use reached 20, the max size), leading to pool timeout errors and high latency.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "A configuration change in the orders release (e.g., increased pool size or timeout settings) could have caused the pool to fill and time out.",
+  "created_by": "single"
+ }
+]

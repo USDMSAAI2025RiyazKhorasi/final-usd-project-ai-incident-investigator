@@ -1,0 +1,242 @@
+{
+  "projection_type": "linear extrapolation from frozen-test smoke; not a completed full test matrix",
+  "created_at_utc": "2026-12-05T09:21:39.115354+00:00",
+  "provider": "sarvam",
+  "test_split": {
+    "scenario_count": 60,
+    "planned_matrix_investigations": 780,
+    "fault_counts": {
+      "bad_config_deploy": 6,
+      "buggy_code_deploy": 6,
+      "cascading_failure": 6,
+      "cpu_saturation": 6,
+      "dependency_down": 6,
+      "disk_full": 6,
+      "expired_credential": 6,
+      "memory_leak": 6,
+      "pool_exhausted": 6,
+      "slow_query": 6
+    },
+    "smoke_scenario_ids": [
+      "sc-061",
+      "sc-062",
+      "sc-063",
+      "sc-064",
+      "sc-065"
+    ],
+    "smoke_fault_counts": {
+      "expired_credential": 5
+    },
+    "smoke_faults": [
+      {
+        "id": "sc-061",
+        "fault": "expired_credential",
+        "target": "payments",
+        "noise": "none",
+        "held_out_fault": true
+      },
+      {
+        "id": "sc-062",
+        "fault": "expired_credential",
+        "target": "payments",
+        "noise": "none",
+        "held_out_fault": true
+      },
+      {
+        "id": "sc-063",
+        "fault": "expired_credential",
+        "target": "payments",
+        "noise": "background_errors",
+        "held_out_fault": true
+      },
+      {
+        "id": "sc-064",
+        "fault": "expired_credential",
+        "target": "payments",
+        "noise": "unrelated_deploy",
+        "held_out_fault": true
+      },
+      {
+        "id": "sc-065",
+        "fault": "expired_credential",
+        "target": "payments",
+        "noise": "downstream_alert",
+        "held_out_fault": true
+      }
+    ]
+  },
+  "actual_smoke": {
+    "investigations": 65,
+    "cost_inr": 41.1753,
+    "errors": 0,
+    "capped": 0
+  },
+  "projection": {
+    "full_matrix_cost_inr": 494.1,
+    "additional_cost_after_smoke_inr": 452.93,
+    "full_matrix_investigations": 780,
+    "per_config": [
+      {
+        "config": "C0",
+        "observed_investigations": 15,
+        "planned_investigations": 180,
+        "observed_correct": 13,
+        "observed_joint_accuracy": 0.8666666666666667,
+        "observed_answered": 15,
+        "observed_answer_rate": 1.0,
+        "observed_cost_inr": 5.7379,
+        "mean_observed_cost_per_investigation_inr": 0.3825,
+        "naive_projected_correct_count": 156.0,
+        "naive_projected_answered_count": 180.0,
+        "projected_total_cost_inr": 68.86,
+        "projected_additional_cost_inr": 63.12,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "C2",
+        "observed_investigations": 15,
+        "planned_investigations": 180,
+        "observed_correct": 8,
+        "observed_joint_accuracy": 0.5333333333333333,
+        "observed_answered": 6,
+        "observed_answer_rate": 0.4,
+        "observed_cost_inr": 11.3476,
+        "mean_observed_cost_per_investigation_inr": 0.7565,
+        "naive_projected_correct_count": 96.0,
+        "naive_projected_answered_count": 72.0,
+        "projected_total_cost_inr": 136.17,
+        "projected_additional_cost_inr": 124.82,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "C1",
+        "observed_investigations": 5,
+        "planned_investigations": 60,
+        "observed_correct": 5,
+        "observed_joint_accuracy": 1.0,
+        "observed_answered": 5,
+        "observed_answer_rate": 1.0,
+        "observed_cost_inr": 2.7056,
+        "mean_observed_cost_per_investigation_inr": 0.5411,
+        "naive_projected_correct_count": 60.0,
+        "naive_projected_answered_count": 60.0,
+        "projected_total_cost_inr": 32.47,
+        "projected_additional_cost_inr": 29.76,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "A1",
+        "observed_investigations": 5,
+        "planned_investigations": 60,
+        "observed_correct": 3,
+        "observed_joint_accuracy": 0.6,
+        "observed_answered": 0,
+        "observed_answer_rate": 0.0,
+        "observed_cost_inr": 2.5423,
+        "mean_observed_cost_per_investigation_inr": 0.5085,
+        "naive_projected_correct_count": 36.0,
+        "naive_projected_answered_count": 0.0,
+        "projected_total_cost_inr": 30.51,
+        "projected_additional_cost_inr": 27.97,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "A2",
+        "observed_investigations": 5,
+        "planned_investigations": 60,
+        "observed_correct": 3,
+        "observed_joint_accuracy": 0.6,
+        "observed_answered": 2,
+        "observed_answer_rate": 0.4,
+        "observed_cost_inr": 3.692,
+        "mean_observed_cost_per_investigation_inr": 0.7384,
+        "naive_projected_correct_count": 36.0,
+        "naive_projected_answered_count": 24.0,
+        "projected_total_cost_inr": 44.3,
+        "projected_additional_cost_inr": 40.61,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "A3",
+        "observed_investigations": 5,
+        "planned_investigations": 60,
+        "observed_correct": 1,
+        "observed_joint_accuracy": 0.2,
+        "observed_answered": 3,
+        "observed_answer_rate": 0.6,
+        "observed_cost_inr": 3.5359,
+        "mean_observed_cost_per_investigation_inr": 0.7072,
+        "naive_projected_correct_count": 12.0,
+        "naive_projected_answered_count": 36.0,
+        "projected_total_cost_inr": 42.43,
+        "projected_additional_cost_inr": 38.89,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "A4",
+        "observed_investigations": 5,
+        "planned_investigations": 60,
+        "observed_correct": 4,
+        "observed_joint_accuracy": 0.8,
+        "observed_answered": 1,
+        "observed_answer_rate": 0.2,
+        "observed_cost_inr": 3.5064,
+        "mean_observed_cost_per_investigation_inr": 0.7013,
+        "naive_projected_correct_count": 48.0,
+        "naive_projected_answered_count": 12.0,
+        "projected_total_cost_inr": 42.08,
+        "projected_additional_cost_inr": 38.57,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "A5",
+        "observed_investigations": 5,
+        "planned_investigations": 60,
+        "observed_correct": 4,
+        "observed_joint_accuracy": 0.8,
+        "observed_answered": 5,
+        "observed_answer_rate": 1.0,
+        "observed_cost_inr": 3.8888,
+        "mean_observed_cost_per_investigation_inr": 0.7778,
+        "naive_projected_correct_count": 48.0,
+        "naive_projected_answered_count": 60.0,
+        "projected_total_cost_inr": 46.67,
+        "projected_additional_cost_inr": 42.78,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      },
+      {
+        "config": "A6",
+        "observed_investigations": 5,
+        "planned_investigations": 60,
+        "observed_correct": 1,
+        "observed_joint_accuracy": 0.2,
+        "observed_answered": 2,
+        "observed_answer_rate": 0.4,
+        "observed_cost_inr": 4.2188,
+        "mean_observed_cost_per_investigation_inr": 0.8438,
+        "naive_projected_correct_count": 12.0,
+        "naive_projected_answered_count": 24.0,
+        "projected_total_cost_inr": 50.63,
+        "projected_additional_cost_inr": 46.41,
+        "smoke_errors": 0,
+        "smoke_capped": 0
+      }
+    ],
+    "accuracy_and_answer_counts_are_naive_only": true
+  },
+  "limitations": [
+    "The five smoke scenarios are all expired_credential on payments, while the 60-case test split has six cases for each of ten fault types.",
+    "Therefore accuracy, answer-rate, and cost projections are not representative estimates for the full split; projected counts are arithmetic extrapolations only.",
+    "No confidence interval is reported because the smoke covers only one fault family.",
+    "The full 780-investigation matrix was not run and must not be reported as observed results.",
+    "No additional LLM calls were made to produce this projection."
+  ]
+}

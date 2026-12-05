@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced a CPU spike starting at 03:54:35, which likely caused its p95 latency to rise and then propagate to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments depends on the bank; a bank connectivity or response issue starting around 03:54:15 could explain the latency and CPU increase.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "database_performance",
+  "description": "payments may be suffering from slow database queries or connection pool exhaustion against its own database, though the service map shows it depends on the bank rather than postgres.",
+  "created_by": "supervisor"
+ }
+]

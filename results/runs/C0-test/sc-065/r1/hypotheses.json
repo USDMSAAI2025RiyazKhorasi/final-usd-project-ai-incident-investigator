@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "A release at 23:50:47 rotated the bank API token reference to an invalid vault path (v6), causing the bank to reject all payment requests with 401 Unauthorized.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could be seen as failing because it calls payments, but the actual root cause is the payments credential failure.",
+  "created_by": "single"
+ }
+]

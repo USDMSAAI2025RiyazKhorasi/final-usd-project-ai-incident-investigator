@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is experiencing a high error rate because its dependency on the bank is unreachable or timing out.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "database_performance",
+  "description": "payments' own database queries (or its postgres dependency if it uses one) became slow, causing 5xx errors and cascading to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments ran out of a resource it owns (e.g., memory or connections), leading to elevated 5xx errors starting at 02:26:45.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments' credentials for the bank external API were rejected (401 Unauthorized), causing 5xx errors that started at 02:26:45 and cascaded to orders and gateway",
+  "created_by": "logs"
+ }
+]

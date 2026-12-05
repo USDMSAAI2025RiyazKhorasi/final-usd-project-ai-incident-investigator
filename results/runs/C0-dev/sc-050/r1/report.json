@@ -1,0 +1,165 @@
+{
+  "investigation_id": "C0-sc-050-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "notifications",
+    "cause_type": "dependency_unavailable",
+    "description": "notifications could not connect to its redis dependency starting at 14:07:30 UTC because redis:6379 returned Connection refused, causing its error rate to spike to 0.451 and triggering downstream errors in gateway and orders.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "notifications",
+      "cause_type": "dependency_unavailable",
+      "description": "notifications could not connect to its redis dependency starting at 14:07:30 UTC because redis:6379 returned Connection refused, causing its error rate to spike to 0.451 and triggering downstream errors in gateway and orders.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "orders might be failing because a recent code change in notifications broke the call path, but the deploy timestamp (12:06) predates the incident and logs point to redis connection failure instead.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "redis",
+      "cause_type": "resource_exhaustion",
+      "description": "redis itself may be out of memory or CPU, but redis is not in the monitored service list and no metrics were queried for it; the direct evidence is the connection refused error in notifications.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.95,
+    "self_consistency": null,
+    "evidence_margin": 4.0,
+    "combined": 0.852122083037913
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-dfa3a615",
+    "idempotency_key": "728068d6c326d878",
+    "action": "restart",
+    "target": "redis",
+    "params": {},
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "preconditions": {
+      "deploy_id": "d-291",
+      "previous_deploy_id": "d-e1c",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:26:58.989756Z",
+    "expires_at": "2026-12-05T07:41:58.989756Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The notifications service depends on redis, and at 14:07:30 UTC its dependency_up dropped to 0.000 with logs showing 'could not connect to redis:6379: Connection refused'. This caused notifications error_rate to spike to 0.451, which then propagated to gateway and orders as downstream symptoms. The only recent deploy to notifications was at 12:06, ruling out a code or config change in notifications as the trigger.",
+  "timeline": [
+    {
+      "t": 0.65,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.851,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.177,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.623,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.263,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.892,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.509,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.71,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 6.634,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 9.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 9.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 9.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 9.005,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    }
+  ],
+  "outcome": null
+}

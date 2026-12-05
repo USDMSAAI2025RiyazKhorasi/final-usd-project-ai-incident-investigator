@@ -1,0 +1,156 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed notifications error_rate went up at 07:50:10 (normal 0.002, now 0.702) and dependency_up went down at 07:50:10 (normal 1.00, now 0.000), the earliest departure.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:26:10.842401Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r1\\raw\\scan_anomalies-6b8c261f1eed43b1.json",
+   "raw_hash": "6b8c261f1eed43b1a92747d374504d014e39bdc4afea46e668677eb7e2ac82e6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for notifications dependency_up returned normal 1.00, now 0.000, departed down at 07:50:10.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:26:11.247865Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r1\\raw\\query_metrics-64d186b7383fb529.json",
+   "raw_hash": "64d186b7383fb5297d24705b55e396c6db03787402329ca4299ecaffe50a4eb6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "list_deploys showed notifications release d-fd4 at 2026-10-13 05:49:00 with commit 21c0cb885e by m.chen was a chore: bump dependencies.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:26:14.494840Z",
+   "data_start": "2026-10-12T07:51:10Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r1\\raw\\list_deploys-d950bff7a997e349.json",
+   "raw_hash": "d950bff7a997e3494573ba6ab7d39da616d3954e43383f7606410e0374108bd2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "get_commit_diff for 21c0cb885e showed only requirements.txt (+6 -6), consistent with a dependency bump that could break redis connectivity.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "21c0cb885e"
+   },
+   "called_at": "2026-12-05T07:26:14.972428Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r1\\raw\\get_commit_diff-29692abdf3643f8a.json",
+   "raw_hash": "29692abdf3643f8aa005de2ca6ffcf72abd83345f60639f36a6ecfd8479a6a9a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_service_graph shows notifications calls no other service and depends on redis, confirming the dependency_up drop is a direct resource issue.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:26:10.519223Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders error_rate went up at 07:50:25 (normal 0.002, now 0.384), which is 15 seconds after notifications failed, indicating orders is a symptom, not the root cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:26:12.290414Z",
+   "data_start": "2026-10-15T07:49:00Z",
+   "data_end": "2026-10-15T07:51:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-049\\r1\\raw\\query_metrics-657c671bba363889.json",
+   "raw_hash": "657c671bba363889d419922f2fc318e88ccf9738d7eafbef7761044010e7f651",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

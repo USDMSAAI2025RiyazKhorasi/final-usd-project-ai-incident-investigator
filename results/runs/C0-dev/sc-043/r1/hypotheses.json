@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The payments service's most recent release (d-a46 at 11:29:00, commit 79d0670a3e by m.chen) bumped dependencies, which introduced a performance regression causing p95 latency to spike to 1.94s starting at 13:30:55.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The orders service's most recent release (d-614 at 11:29:00, commit 97ab835e77 by s.okafor) refactored the settings loader, which could have caused upstream timeout to payments at 13:32:40.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "The payments service's CPU rose to 0.914 cores at 13:31:15 and logs show 'request handler stalled 935ms waiting for CPU', suggesting CPU exhaustion as the direct cause of latency.",
+  "created_by": "single"
+ }
+]

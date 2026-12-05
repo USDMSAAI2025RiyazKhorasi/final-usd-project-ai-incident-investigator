@@ -1,0 +1,163 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed from normal (up to 1.94 from 0.150) at 13:30:55, the earliest in the call path to the alerting service.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:22:47.712895Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-043\\r3\\raw\\scan_anomalies-a26df7f6af3718b9.json",
+   "raw_hash": "a26df7f6af3718b9fcf103b2dea1f5b6848a78ba598bfacd9187267cd777fd72",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs on payments found a WARN line: 'request handler stalled 935ms waiting for CPU' first seen at 13:32:35 and last at 13:33:15.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T07:22:54.317977Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-043\\r3\\raw\\search_logs-320fe55ff9256c32.json",
+   "raw_hash": "320fe55ff9256c32a8cbcb6021f1d40099d8e0fb43dbe5743dd6339ba00737cb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "search_logs on orders found ERROR lines 'payments: upstream timeout (5s)' starting at 13:32:40, which is after the payments latency departure and thus a downstream symptom.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:22:55.201776Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-043\\r3\\raw\\search_logs-7aa80624733ab82c.json",
+   "raw_hash": "7aa80624733ab82cd82da2fc1983fee385b0d848b37a028793a60f45c6732965",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics on payments db_query_p95 showed no sustained departure (normal 0.023, now 0.024), ruling out database_performance as the cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:22:51.549044Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-043\\r3\\raw\\query_metrics-dae272ef3fd5868f.json",
+   "raw_hash": "dae272ef3fd5868f764d2a4c35d90f44b659d5780ae2a7ebda971cdc82afd44f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics on payments dependency_up showed no departure (normal 1.00, now 1.00), ruling out dependency_unavailable to the bank.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:22:48.905543Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-043\\r3\\raw\\query_metrics-978fd32522b74d4a.json",
+   "raw_hash": "978fd32522b74d4a5c77fc7d85c905cf1c7895f662cded531cd1e8dfef29a8f3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "query_metrics on orders latency_p95 departed at 13:31:05, which is after payments at 13:30:55, so orders is not the root cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:22:51.910302Z",
+   "data_start": "2026-10-13T13:29:00Z",
+   "data_end": "2026-10-13T13:33:24Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-043\\r3\\raw\\query_metrics-c2102e640ec030b0.json",
+   "raw_hash": "c2102e640ec030b02f112cb645d28615eddec3a555f15707074686b94255bfeb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

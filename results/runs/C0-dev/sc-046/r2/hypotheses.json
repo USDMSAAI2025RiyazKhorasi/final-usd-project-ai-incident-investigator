@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The payments service's recent code change in app/handlers/cart.py (release d-68a at 05:41:00) introduced a performance regression causing CPU saturation and p95 latency to spike to 1.92s starting at 10:43:35.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "High CPU (0.934) could indicate resource exhaustion, but memory and db_pool are normal and the only recent change is the code commit, making this less likely.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders latency rose after payments, but this is a symptom of payments being slow; orders itself has no independent dependency failure.",
+  "created_by": "single"
+ }
+]

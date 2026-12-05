@@ -1,0 +1,353 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory WARN logs show 5x slow query detected (71 ms): UPDATE stock SET reserved = reserved + $1 from first 22:43:20 to last 22:45:10",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:43:01.867827Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\search_logs-8a705513b0a5f7fc.json",
+   "raw_hash": "8a705513b0a5f7fc0ecb0a35915c2fd3dcbe4e00c38e2110bbdade4df10bb941",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a sequence of slow query warnings in the inventory service starting at 22:43:20 with increasing latency for the same UPDATE stock query, directly supporting the database_performance hypothesis.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory WARN logs show no connection pool exhaustion or resource exhaustion warnings, only a slow query and a deprecated header warning at 22:43:50",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T08:43:01.867827Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\search_logs-8a705513b0a5f7fc.json",
+   "raw_hash": "8a705513b0a5f7fc0ecb0a35915c2fd3dcbe4e00c38e2110bbdade4df10bb941",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a sequence of progressively slower UPDATE stock queries in the inventory service starting at 22:43:20, which is consistent with resource exhaustion such as database connection or CPU saturation.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders WARN logs show only a cache miss ratio above 20% at 22:42:50 and no database error, slow query, or resource-related warnings in the 22:42:00 to 22:45:00 window",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:43:02.629925Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\search_logs-eb6a621f96b79611.json",
+   "raw_hash": "eb6a621f96b79611cb00d65173719f2dbe208b06fa18297aa3866b2d2373f942",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['00', '45', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory ALL-level logs contain no connection pool exhausted, slow query, timeout, or error messages matching the search terms",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "connection pool OR connection pool exhausted OR slow query OR timeout OR error",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T08:43:02.324743Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\search_logs-7f6c8aaf8bb748a9.json",
+   "raw_hash": "7f6c8aaf8bb748a96400ecb516882d70c28f393b455dfeb6833e8687a6b7a026",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for connection pool exhaustion, slow queries, timeouts, and errors in the inventory service returned zero matched lines, which directly contradicts the claim that inventory exhausted a resource at 22:43:20.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders ALL-level logs contain no connection pool exhausted, slow query, timeout, error, or resource messages matching the search terms",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "connection pool OR connection pool exhausted OR slow query OR timeout OR error OR resource",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:43:03.145361Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\search_logs-b0fae5324bc0e976.json",
+   "raw_hash": "b0fae5324bc0e97678a332c5a09d7c7dbd98812ac669c4f174aab5ecee686dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matched lines, so the raw data provides no information about whether orders service database performance was the root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 22:43:20 inventory latency_p95 went up to 1.42 (normal 0.057) and db_query_p95 went up to 1.81 (normal 0.012), which supports the database_performance in inventory hypothesis.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:43:08.144410Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\scan_anomalies-ce052b4c98700de6.json",
+   "raw_hash": "ce052b4c98700de62807af7199433833a66d188890b88e71d886d765230693b6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows inventory's db_query_p95 latency increased at 22:43:20, followed by orders and gateway latency increases seconds later, consistent with a database performance issue propagating through the call path.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "At 22:43:20 inventory db_pool_in_use was 2.86 with max 4.33 and no sustained departure from normal, contradicting resource_exhaustion in inventory.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:43:09.496370Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\query_metrics-86f15ddf17399940.json",
+   "raw_hash": "86f15ddf173999404da9fc0b48e13cb83e509a1cb25426fcef571406597e472e",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The db_pool_in_use metric for inventory only reached a maximum of 4.33 connections, which is well within normal range and far too low to indicate resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "At 22:43:20 inventory cpu was 0.170 with max 0.231 and no sustained departure from normal, contradicting resource_exhaustion in inventory.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:43:10.382825Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\query_metrics-6fbd9f4f52c4ffd2.json",
+   "raw_hash": "6fbd9f4f52c4ffd254d229e17197fadd30c53fc45939357676ee730cd80ba7ab",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The CPU metric for the inventory service shows only normal fluctuations between 0.139 and 0.231 cores with no spike or exhaustion around 22:43:20.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "At 22:43:20 inventory memory was 218 with max 226 and no sustained departure from normal, contradicting resource_exhaustion in inventory.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T08:43:11.035630Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\query_metrics-446142620fcb323a.json",
+   "raw_hash": "446142620fcb323a3dbcfd47ede4316a8d6e449a23cd09f6a81c36883c524cde",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The memory metric for inventory shows stable values around 212 MB with no spike or exhaustion at 22:43:20, so it does not support a resource exhaustion root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The inventory release d-221 at 2026-10-15 14:42:00 is more than 8 hours before the incident at 22:42:00 and only changes app/handlers/cart.py with a +9 -2 diff, so it cannot explain the database performance degradation at 22:42:20.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:43:13.595257Z",
+   "data_start": "2026-10-14T22:45:29Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\list_deploys-33f1e0b8814ec6f5.json",
+   "raw_hash": "33f1e0b8814ec6f506d5518fda5bcd1e7ad9618d2f8973e59e7c223fbfa038f9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['8']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The orders release d-477 at 2026-10-15 18:42:00 is more than 4 hours before the incident at 22:42:00 and only changes app/settings.py with a +22 -18 diff, so it cannot explain the database performance degradation at 22:42:25.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:43:14.244946Z",
+   "data_start": "2026-10-14T22:45:29Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\list_deploys-301e5d373b68d26d.json",
+   "raw_hash": "301e5d373b68d26d9b9bc25b6ee3b0e14b402f10e40d70f228daf5aa24090bb6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['22', '22', '22']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit f6b7217039 diff shows only app/handlers/cart.py with +9 -2 changes, which is a small cart fix unlikely to cause database performance issues.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "f6b7217039"
+   },
+   "called_at": "2026-12-05T08:43:14.711561Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\get_commit_diff-56056bd50452c357.json",
+   "raw_hash": "56056bd50452c357385566fa76f43d1d2a5f577abf8dd5ef1768c0540a0e185a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff shows a code change in the inventory service that is unrelated to database performance or query latency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit 77fa00c9fd diff shows only app/settings.py with +22 -18 changes, a settings loader refactor unlikely to cause database performance issues at 22:42:00.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "77fa00c9fd"
+   },
+   "called_at": "2026-12-05T08:43:15.107805Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-058\\r2\\raw\\get_commit_diff-fca5ad09e77d030d.json",
+   "raw_hash": "fca5ad09e77d030d62a95083587d3ce4f838ac0c41f4e1707b625c5a3be550ab",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['42']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

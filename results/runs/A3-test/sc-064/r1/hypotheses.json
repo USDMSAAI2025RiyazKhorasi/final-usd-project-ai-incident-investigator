@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments could not reach the bank API, causing its 5xx rate to spike at 16:29:25.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "database_performance",
+  "description": "payments' own database queries slowed down, leading to 5xx errors and cascading to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "a recent config change in payments (e.g., bank timeout or retry settings) caused it to fail and propagate errors upstream.",
+  "created_by": "supervisor"
+ }
+]

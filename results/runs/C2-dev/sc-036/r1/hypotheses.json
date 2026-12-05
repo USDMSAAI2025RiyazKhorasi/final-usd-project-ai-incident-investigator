@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' postgres queries slowed down, causing downstream timeouts and 5xx errors in gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders exhausted a resource it owns (e.g., DB connections or memory), leading to request failures that propagate to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could not reach one of its dependencies (postgres, notifications/redis, or payments/bank), causing cascading errors to gateway.",
+  "created_by": "supervisor"
+ }
+]

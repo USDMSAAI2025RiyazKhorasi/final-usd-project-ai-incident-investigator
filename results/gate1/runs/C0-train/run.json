@@ -1,0 +1,51 @@
+{
+ "config": {
+  "id": "C0",
+  "description": "Single ReAct agent, all tools (baseline)",
+  "architecture": "single",
+  "critic": false,
+  "structural_checks": false,
+  "semantic_verifier": false,
+  "runbook_search": true,
+  "gate": false,
+  "runs_per_case": 3,
+  "model": "offline-heuristic-v1",
+  "temperature": 0.0,
+  "caps": {
+   "tool_calls": 25,
+   "tokens": 150000,
+   "wall_seconds": 300
+  },
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "split": "train",
+ "runs": 1,
+ "snapshots": "snapshots",
+ "provider": "offline",
+ "model": "offline-heuristic-v1",
+ "policy_gate": {
+  "signal": "combined",
+  "threshold": 0.7151,
+  "target_risk": 0.15,
+  "calibration": {
+   "features": [
+    "verbal",
+    "self_consistency",
+    "tanh(evidence_margin/2)"
+   ],
+   "coef": [
+    1.4625,
+    0.5949,
+    1.3618
+   ],
+   "intercept": -1.516,
+   "fitted_on": "results\\runs\\sarvam-study\\C2-dev",
+   "n": 88
+  }
+ },
+ "frozen": false
+}

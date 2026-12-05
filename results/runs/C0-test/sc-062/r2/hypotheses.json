@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The most recent payments release rotated bank API credentials to an older vault path (v6 instead of v7), causing the bank to reject requests with 401 Unauthorized starting at 02:26:45 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The config change in release d-1ef that updated the bank_token_ref to vault://bank/token/v6 broke the service by pointing to an invalid credential version.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be seen as failing because it calls payments, but its errors are a downstream symptom of the payments credential failure, not an independent root cause.",
+  "created_by": "single"
+ }
+]

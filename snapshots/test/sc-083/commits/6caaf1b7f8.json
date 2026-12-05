@@ -1,0 +1,1 @@
+{"sha":"6caaf1b7f8","service":"inventory","author":"r.iyer","message":"feat: apply discount codes at checkout","files":[{"path":"app/handlers/checkout.py","additions":31,"deletions":4,"diff":"+    code = request.json['discount_code']"}]}

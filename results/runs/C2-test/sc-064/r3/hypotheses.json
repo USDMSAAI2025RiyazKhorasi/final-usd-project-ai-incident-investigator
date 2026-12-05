@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unavailable, causing payments to return 5xx errors and triggering the HighErrorRate alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls the failing payments service, making it a downstream symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate increased as a downstream effect of orders failing, not as an independent root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service began failing with 401 Unauthorized from the bank gateway at 16:29:25 due to an expired token, causing downstream orders retries and the HighErrorRate alert.",
+  "created_by": "logs"
+ }
+]

@@ -1,0 +1,340 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 7x ERROR at first 05:02:55 last 05:03:35 with pattern 'inventory: upstream timeout (5s)'",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "timeout",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:44:14.205162Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\search_logs-2ac82ec905d88ff9.json",
+   "raw_hash": "2ac82ec905d88ff9cc742da2fad7fe3431fce72caffc465e8ad16e3a8b643e45",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The orders service logs show repeated inventory upstream timeouts starting at 05:02:55, which is consistent with the hypothesis that slow inventory database queries caused orders to slow down and error.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "inventory logs from 05:01:00 to 05:03:00 show no WARN+ lines matching 'connection pool|timeout|OOM|exhausted|database connection'",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": "connection pool|timeout|OOM|exhausted|database connection"
+   },
+   "called_at": "2026-12-05T08:44:11.949827Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\search_logs-4b3b2afb17298d84.json",
+   "raw_hash": "4b3b2afb17298d845f8734b9341ba916de0c6650679af9f5ef1c6e877ffe475d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '01', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "inventory logs from 05:01:00 to 05:03:00 show no WARN+ lines matching 'timeout'",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "timeout",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T08:44:13.786656Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\search_logs-083349a14e96e40c.json",
+   "raw_hash": "083349a14e96e40c880663766e3fd88d7d8dc1f2b88f8a937dcd0f0a8fef9626",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '01', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "service graph shows orders calls inventory and notifications, and inventory depends on postgres, so orders errors are downstream of inventory",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:44:11.448051Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call and dependency relationships and provides no information about whether the orders service is experiencing timeouts or errors from inventory or notifications.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory latency_p95 and db_query_p95 both departed from normal (up) at 05:01:25 with values 1.87 and 1.82 respectively, while orders latency_p95 only departed at 05:01:35.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:44:17.392193Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\scan_anomalies-d59bf2669ff09e78.json",
+   "raw_hash": "d59bf2669ff09e78fff8668225297a207be1ed8dd6ff2b861d5295e5a315e67b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory's db_query_p95 and latency_p95 both spiked at 05:01:25, followed by orders latency at 05:01:35 and errors at 05:02:45, matching the described root-cause chain.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory db_query_p95 shows normal 0.023, now 1.82, max 1.82, min 0.019, confirming a database query latency spike at 05:01:25.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:44:18.040158Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\query_metrics-979b8659ac4de6ca.json",
+   "raw_hash": "979b8659ac4de6ca33e9439790ca1ec638863cb35785334dec85269f065debb9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows inventory's postgres p95 query latency spiked from ~0.02s to 1.82s around 05:03:30, which is consistent with the hypothesis of database_performance in the inventory service.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory latency_p95 shows normal 0.052, now 1.87, max 1.88, min 0.044, confirming the service-level latency spike at 05:01:25.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T08:44:18.713492Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\query_metrics-1da34bdd2d136b59.json",
+   "raw_hash": "1da34bdd2d136b5917d1839cae237d41df6533e151460f7221877102b5d88a79",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The latency_p95 metric for the inventory service shows a significant increase from normal (~0.05s) to ~1.87s starting around 05:01:25, directly supporting the hypothesis of slow database queries in inventory.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "inventory error_rate never sustained a departure from normal (normal 0.002, now 0.002, max 0.004, min 0.000), and no resource metrics (cpu, memory, db_pool_in_use) were provided in the available observations to show exhaustion.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:44:17.392193Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\scan_anomalies-d59bf2669ff09e78.json",
+   "raw_hash": "d59bf2669ff09e78fff8668225297a207be1ed8dd6ff2b861d5295e5a315e67b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.004', '0.000']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders error_rate and latency_p95 departures occurred after inventory's 05:01:25 anomaly, making orders a downstream symptom rather than the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:44:17.392193Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\scan_anomalies-d59bf2669ff09e78.json",
+   "raw_hash": "d59bf2669ff09e78fff8668225297a207be1ed8dd6ff2b861d5295e5a315e67b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The data shows inventory experienced latency and database query anomalies starting at 05:01:25, which is earlier than the orders service latency increase at 05:01:35, supporting the hypothesis that inventory's issues are the root cause and orders' problems are a downstream symptom.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory had 1 release in the last 72 hours on 2026-10-16 04:00:00 (d-d85, commit 32a9db1b3e) which is just before the incident at 05:01:25",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:44:24.125317Z",
+   "data_start": "2026-10-15T05:03:41Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\list_deploys-050bce15213eeb2f.json",
+   "raw_hash": "050bce15213eeb2f10a99c323b1fc2654389959e403f6c5d1d89f57a9447b265",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '01', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders had 1 release in the last 72 hours on 2026-10-16 03:00:00 (d-6d2, commit c7754cb80f) which is before the incident and only adds request id to logs",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:44:24.395722Z",
+   "data_start": "2026-10-15T05:03:41Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\list_deploys-08618f80a1079308.json",
+   "raw_hash": "08618f80a1079308f815b94b017eca92a1ad070dcfd18fe5ed0c800df5f3c12f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data for the orders service only shows a log enhancement at 03:00:00, which is unrelated to the inventory database performance issue starting at 05:01:25.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "the inventory release d-d85 only changed requirements.txt with a dependency bump (+6 -6), which could introduce a database performance regression or resource exhaustion if a bumped dependency changed query behavior or connection pooling",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "32a9db1b3e"
+   },
+   "called_at": "2026-12-05T08:44:24.729603Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\get_commit_diff-6ff9505bafa4529a.json",
+   "raw_hash": "6ff9505bafa4529a5da3c64ef7f0fe441c9ab3a9f1e57d6a55d6f02973ecfda5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit only bumps dependencies in requirements.txt and does not indicate any database performance issue in the inventory service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "the service graph shows orders calls inventory and notifications, and inventory showed anomalies first at 05:01:25, so orders errors are a downstream symptom rather than the root cause",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:44:23.839183Z",
+   "data_start": "2026-10-18T05:00:00Z",
+   "data_end": "2026-10-18T05:03:41Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-059\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '01', '25']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

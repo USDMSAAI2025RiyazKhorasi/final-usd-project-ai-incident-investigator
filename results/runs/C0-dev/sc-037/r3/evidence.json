@@ -1,0 +1,107 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed gateway error_rate went up at 19:18:45 to 0.152 (normal 0.002).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:18:08.831022Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r3\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "list_deploys showed gateway release d-c50 at 2026-10-11 19:18:37 (commit 0ec0342a77) feat: apply discount codes at checkout just before the error spike.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:18:11.517030Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r3\\raw\\list_deploys-cd8676134bd50636.json",
+   "raw_hash": "cd8676134bd5063627deb2f21da29efa96db138a99dcfb1f33669f385b7ddf91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs found 11x ERROR for gateway with Traceback in app/pricing.py line 41 TypeError: unsupported operand type(s) from 19:19:05 to 19:20:05.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "service": "gateway",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:18:12.742813Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r3\\raw\\search_logs-0cfd25232c5512fe.json",
+   "raw_hash": "0cfd25232c5512fec80c34803c3b6be7d85ce67a9e48dd9d8a0a7773093cedb7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders error_rate showed normal 0.002 with max 0.003 and no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:18:09.722106Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r3\\raw\\query_metrics-445bbab61da75286.json",
+   "raw_hash": "445bbab61da752869ffc997833397f41fb085bb33f80ca1365ebd50d552c823a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

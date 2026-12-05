@@ -1,0 +1,223 @@
+{
+  "investigation_id": "C0-sc-058-r3",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "inventory",
+    "cause_type": "database_performance",
+    "description": "inventory's database query latency (db_query_p95) spiked to 1.81s at 22:43:20 while all other resources remained normal, causing orders latency to rise shortly after.",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "inventory",
+      "cause_type": "database_performance",
+      "description": "inventory's database query latency (db_query_p95) spiked to 1.81s at 22:43:20 while all other resources remained normal, causing orders latency to rise shortly after.",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "code_change",
+      "description": "orders p95 latency rose to 1.30s at 22:43:25, but its own db_query_p95 and error_rate stayed normal, indicating it is a symptom of inventory's slowness rather than a root cause.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "inventory",
+      "cause_type": "resource_exhaustion",
+      "description": "inventory could theoretically be out of memory or CPU, but cpu (0.170), memory (218 MB), and db_pool_in_use (2.86) all remained within normal ranges, contradicting this hypothesis.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": null,
+    "evidence_margin": 8.0,
+    "combined": 0.8503940051618728
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-33307edc",
+    "idempotency_key": "dee64b1de1ba4633",
+    "action": "rollback",
+    "target": "inventory",
+    "params": {
+      "to_deploy": "d-02f"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+    ],
+    "preconditions": {
+      "deploy_id": "d-221",
+      "previous_deploy_id": "d-02f",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T07:32:57.630997Z",
+    "expires_at": "2026-12-05T07:47:57.630997Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The earliest anomaly at 22:43:20 was in inventory, where db_query_p95 jumped to 1.81s while all resource metrics stayed normal. Because orders calls inventory (per the service graph), orders latency rose five seconds later. The alert on orders is therefore a symptom. The root cause is inventory's database performance degradation.",
+  "timeline": [
+    {
+      "t": 0.51,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 0.978,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.733,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.163,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.417,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.654,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.005,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.703,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.276,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 4.577,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 5.165,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.79,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e5"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e6"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e7"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e8"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e9"
+    },
+    {
+      "t": 8.569,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e10"
+    }
+  ],
+  "outcome": null
+}

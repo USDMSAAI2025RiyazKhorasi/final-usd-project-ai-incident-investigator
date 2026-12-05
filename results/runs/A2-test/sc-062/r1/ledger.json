@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 Unauthorized response indicates a credential failure rather than a general dependency unavailability, so h1 must be reclassified as a credential_failure in payments, but the release timing in e8 still needs to be reconciled with the exact failure time."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": "The dependency_up metric remaining at 1.00 is consistent with the dependency being reachable but rejecting the request with 401, so the dependency is not down and the error is an authentication issue."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e17",
+  "resolved_by_critic": "The 401 Unauthorized and 'credential rejected' wording in the payments logs directly contradicts a generic dependency_unavailable classification and instead points to a credential_failure, so h1 cannot be accepted without addressing this mismatch."
+ }
+]

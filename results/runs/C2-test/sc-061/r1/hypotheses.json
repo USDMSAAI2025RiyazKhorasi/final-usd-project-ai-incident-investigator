@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unavailable or slow starting around 19:27, causing payments to return 5xx and triggering the alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls payments, which is failing, and this upstream failure is the root cause of the observed order and gateway error spikes.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate increased because orders is failing due to the payments dependency issue, making gateway a downstream symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The bank API credential rotation in release d-2ab (commit bee472da4e) at 19:27 changed the token reference to v6, which may be rejected by the bank, causing payments to fail and downstream order/gateway errors.",
+  "created_by": "changes"
+ }
+]

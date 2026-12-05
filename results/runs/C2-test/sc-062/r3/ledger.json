@@ -1,0 +1,32 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 Unauthorized and credential rejected log entries directly support a credential_failure rather than a generic dependency_unavailable, and the runbook confirms this is a token/credentials issue."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "This runbook explicitly rules out bank API unreachability and points to expired or rejected tokens/credentials as the cause of 401 errors."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "e3 is a duplicate of e1 and e2, all showing the same 401 credential rejection, which directly contradicts h1's claim of a generic bank API dependency outage and instead points to a credential issue."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e6",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The only prior release was a credential rotation at 02:26:38, which aligns with the 02:26:45 failure and supports a credential_failure root cause."
+ }
+]

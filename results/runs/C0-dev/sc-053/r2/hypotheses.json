@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders experienced a memory spike to 502MB (from normal 175MB) starting at 11:28:50, with no corresponding increase in traffic, CPU, database pool usage, or dependency issues, indicating an internal memory leak or resource exhaustion within the service.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The only recent release (d-85b at 09:27:00 adding request id to logs) could have introduced a memory leak, though the commit diff only touched logging.py and the memory climb started more than two hours after deployment.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "A transient issue with a downstream dependency (payments, inventory, notifications, or postgres) could have caused orders to hold resources, but all dependency_up and latency metrics remain normal.",
+  "created_by": "single"
+ }
+]

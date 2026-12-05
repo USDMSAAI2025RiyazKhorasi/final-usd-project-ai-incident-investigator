@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service failed with 401 Unauthorized from the bank because a recent deploy rotated the bank API token to an expired version (vault://bank/token/v6 instead of v7).",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be seen as affected because it calls payments, but the root cause is the credential failure in payments, not orders itself.",
+  "created_by": "single"
+ }
+]

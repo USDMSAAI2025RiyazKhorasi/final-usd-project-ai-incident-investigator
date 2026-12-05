@@ -1,0 +1,188 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed at 10:43:35, the earliest among all services, before orders and gateway.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:24:37.985315Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r2\\raw\\scan_anomalies-efe619acd57c6156.json",
+   "raw_hash": "efe619acd57c6156b4e7c54e004c8155634ba5b55aac33d297a344a1c0c73871",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "list_deploys showed the most recent payments release d-68a at 2026-10-12 05:41:00 by dev.patel with commit c31f9e0431 changing app/handlers/cart.py.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:24:39.711373Z",
+   "data_start": "2026-10-11T10:46:04Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r2\\raw\\list_deploys-9a8a05c9d78ed198.json",
+   "raw_hash": "9a8a05c9d78ed198f5acfaa25481b1f0d077314e5c399627810230f095e85b64",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for payments latency_p95 showed normal 0.123 now 1.92, departed at 10:43:35.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:24:41.843374Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r2\\raw\\query_metrics-2a5ea1c9f68f5eff.json",
+   "raw_hash": "2a5ea1c9f68f5effccda6eca670d53930081ea88d3acb4e229b60ae5fcc63f4c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for payments dependency_up showed normal 1.00 with no departure, ruling out dependency unavailability.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:24:43.771107Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r2\\raw\\query_metrics-3680d62f08231aa3.json",
+   "raw_hash": "3680d62f08231aa3522761a57db776c545957ee1ff9010ce79e437d8e25dd86a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for payments db_query_p95 showed normal 0.017 with no sustained departure, ruling out database performance issues.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:24:43.473443Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r2\\raw\\query_metrics-528da7e743118afc.json",
+   "raw_hash": "528da7e743118afc5eb5bf9413be5b83614752bc2d8e455900aa2cb0c1cec10b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for payments at WARN level found 4x 'worker heartbeat delayed 735ms (CPU starved)' from 10:44:35 to 10:45:50.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:24:45.241399Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r2\\raw\\search_logs-1a485a1249a8a915.json",
+   "raw_hash": "1a485a1249a8a9153e7d585b3e0904cbf83267a649a91d0f6e18c83505a6e3d3",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for orders latency_p95 showed it departed at 10:43:55, after payments, confirming payments is upstream and the root cause.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:24:46.446843Z",
+   "data_start": "2026-10-14T10:41:00Z",
+   "data_end": "2026-10-14T10:46:04Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-046\\r2\\raw\\query_metrics-3a8134f5379a851a.json",
+   "raw_hash": "3a8134f5379a851a70c3722b30883ccdfe4f7a4ba23bbadb00e59c9604992e1a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

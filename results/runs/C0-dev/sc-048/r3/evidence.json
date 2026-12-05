@@ -1,0 +1,136 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed notifications dependency_up dropped to 0.000 at 00:57:40, while error_rate went up to 0.273.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:26:04.274195Z",
+   "data_start": "2026-10-15T00:56:00Z",
+   "data_end": "2026-10-15T00:58:50Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-048\\r3\\raw\\scan_anomalies-6cd1bf7c5675966b.json",
+   "raw_hash": "6cd1bf7c5675966bad061069112db5b6de0a0e78b6e1f1fa3e6549b5b4c072fa",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics confirmed notifications dependency_up is 0.000, departed at 00:57:40.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:26:04.654394Z",
+   "data_start": "2026-10-15T00:56:00Z",
+   "data_end": "2026-10-15T00:58:50Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-048\\r3\\raw\\query_metrics-afbe41b99092affe.json",
+   "raw_hash": "afbe41b99092affe72963fcefb60a5c16436e529e1c7214b1bc50809fdb67444",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs found 13x ERROR 'could not connect to redis:6379: Connection refused' from 00:57:40 to 00:58:45.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "query": "redis",
+    "level": "WARN"
+   },
+   "called_at": "2026-12-05T07:26:05.351890Z",
+   "data_start": "2026-10-15T00:56:00Z",
+   "data_end": "2026-10-15T00:58:50Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-048\\r3\\raw\\search_logs-87129600d519438c.json",
+   "raw_hash": "87129600d519438c2a07232fabafc7e8da1a6200a102611f945fec3df8e266c9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders logs show it is retrying notifications with 503 errors, indicating orders is a victim of notifications failure, not the root cause.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "notification",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:26:06.267828Z",
+   "data_start": "2026-10-15T00:56:00Z",
+   "data_end": "2026-10-15T00:58:50Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-048\\r3\\raw\\search_logs-6f35dc8cf632e076.json",
+   "raw_hash": "6f35dc8cf632e076571126f1b618749fce3138b1cdc8ee342180cee4e493cdcc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "query_metrics showed notifications cpu at 0.264 with no sustained departure, ruling out resource exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:26:06.979736Z",
+   "data_start": "2026-10-15T00:56:00Z",
+   "data_end": "2026-10-15T00:58:50Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-048\\r3\\raw\\query_metrics-db099ae8c5a3ee5f.json",
+   "raw_hash": "db099ae8c5a3ee5fb1cee018ab3f601289ea4241c4858c9d6d5cb4cf1e867d2d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

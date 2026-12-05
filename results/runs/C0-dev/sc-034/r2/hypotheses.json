@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The payments service had a config change that reduced bank_timeout_ms from 2000 to 50, causing timeouts to the bank dependency and a spike in 5xx errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be seen as affected because it calls payments, but its own error rate and latency are normal, so it is a symptom, not the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate increased but it is only a downstream symptom of the payments failure, with no independent anomaly.",
+  "created_by": "single"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service failed after a credential rotation changed the bank token reference to an expired v6 token, causing 401 Unauthorized errors from the bank gateway.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The commit that rotated bank API credentials introduced a bad token reference, but the direct failure mode is credential rejection rather than a logic bug.",
+  "created_by": "single"
+ }
+]

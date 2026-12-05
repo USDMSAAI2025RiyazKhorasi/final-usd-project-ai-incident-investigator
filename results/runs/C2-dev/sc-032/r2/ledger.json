@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The absence of database slow-query logs does not overturn a dependency-unavailable hypothesis because the error pattern and the config change point to an external bank timeout rather than an internal database performance issue."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The dependency_up metric being 1.00 does not overturn the hypothesis because the metric may reflect a health-check that does not capture the 50ms timeout observed in the logs, or the service may be marked up while individual calls are still failing."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e13",
+  "resolved_by_critic": "The dependency_up metric may report a healthy state at the metric interval while the actual call-level timeout (e1) still occurs due to the newly reduced 50 ms timeout, so the metric does not rule out a functional unavailability caused by the config change."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e18",
+  "resolved_by_critic": "e18 directly contradicts h1 by showing the bank was not actually unavailable; the timeout was caused by a config change reducing the bank timeout to 50 ms, so the root cause is a config_change rather than a true dependency_unavailable event."
+ }
+]

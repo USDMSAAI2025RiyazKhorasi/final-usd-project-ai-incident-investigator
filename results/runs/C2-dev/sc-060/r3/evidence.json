@@ -1,0 +1,639 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph from c4 shows orders calls inventory and inventory depends on postgres, which is consistent with h1, but no inventory log lines matching '12:19', 'connection', or 'timeout' were found in c5, c6, and c7.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:32.566354Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['12:19', 'connection', 'timeout']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The service graph from c4 shows inventory depends on postgres, which is consistent with h2, but no inventory log lines matching '12:19', 'connection', or 'timeout' were found in c5, c6, and c7.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:32.566354Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['12:19', 'connection', 'timeout']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph from c4 shows orders calls inventory, which is consistent with h3, but no orders log lines were searched due to call limit, and no inventory log lines matching relevant patterns were found in c5, c6, and c7.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:32.566354Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call relationships and does not contain any information about timeouts, errors, or availability of the inventory dependency at 12:19:30.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 12:19:10 inventory latency_p95 went up to 1.88 (normal 0.066) and db_query_p95 went up to 1.82 (normal 0.019), with orders latency_p95 following at 12:19:30 and gateway latency_p95 at 12:19:50.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:45:37.644786Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\scan_anomalies-411be37c4c82105d.json",
+   "raw_hash": "411be37c4c82105da8f53f062a78596e563b7bb381f659f0195199801c94e7da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory db_query_p95 latency spiking at 12:19:10, followed by inventory latency and then orders and gateway latency and error rate increasing in sequence, which directly supports the hypothesis that inventory database performance degradation caused the downstream impact.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The earliest anomaly is inventory at 12:19:10, not orders at 12:19:30, so orders cannot be the root cause.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:45:37.644786Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\scan_anomalies-411be37c4c82105d.json",
+   "raw_hash": "411be37c4c82105da8f53f062a78596e563b7bb381f659f0195199801c94e7da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows inventory latency and db_query_p95 increased at 12:19:10, followed by orders latency at 12:19:30 and gateway latency at 12:19:50, which is consistent with a dependency_unavailable in orders causing downstream propagation to gateway.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory db_query_p95 departed from normal (up) at 12:19:10 with value 1.82 (normal 0.019).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:45:38.149061Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\query_metrics-f9045b1bff189527.json",
+   "raw_hash": "f9045b1bff189527b86a506f46bf3445fd8760567a85ae2e2f8c556f892d749d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows inventory's db_query_p95 latency spiked from ~0.019s to 1.82s around 12:19:10, directly supporting the hypothesis that database performance degradation in inventory caused the incident.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "inventory db_pool_in_use remained near normal at 6.78 (normal 4.76) with no sustained departure, and the max was only 6.78, indicating no resource exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:45:38.683197Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\query_metrics-c006127e9090dd82.json",
+   "raw_hash": "c006127e9090dd8214c6f0032a1d76575beefcdc48c232ddb67d12e95312baf5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows a steady increase in db_pool_in_use from 4.68 to 6.78 connections in the inventory service around the hypothesized time, indicating resource exhaustion of database connections.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "inventory had only one release d-686 at 2026-10-16 09:17:00, which is a chore: bump dependencies with no query changes, and no releases occurred between 09:17:00 and 12:19:00",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:45:31.183114Z",
+   "data_start": "2026-10-18T12:21:10Z",
+   "data_end": "2026-10-18T12:21:10Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_alert-d0d53230640d3f3d.json",
+   "raw_hash": "d0d53230640d3f3d7c6d3345ff82ace4276f4e59543a7c0383f5864f6a87f7a9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['686', '16', '09']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "orders had only one release d-708 at 2026-10-16 05:17:00, which is a fix: handle empty cart in app/handlers/cart.py and is off the call path to the alerting service",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:31.183959Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['708', '2026', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "inventory had no code or config changes between 09:17:00 and 12:19:00 that could cause resource exhaustion",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:45:31.190129Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\scan_anomalies-411be37c4c82105d.json",
+   "raw_hash": "411be37c4c82105da8f53f062a78596e563b7bb381f659f0195199801c94e7da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['09']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders had no releases between 05:17:00 and 12:19:00, and the only change is a local cart handler fix unrelated to downstream inventory calls",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:32.566354Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '17', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "the inventory diff shows only requirements.txt (+6 -6), a dependency bump with no slow query or connection leak introduced",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "ALL",
+    "query": "12:19"
+   },
+   "called_at": "2026-12-05T08:45:32.970510Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\search_logs-81086880143acded.json",
+   "raw_hash": "81086880143acded957f05596f497a52a6f7d9f3ea05e83968ddd6d8a505cbd0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['6', '6']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "the orders diff shows only app/handlers/cart.py (+9 -2), a local cart fix with no resource exhaustion or dependency misconfiguration",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "ALL",
+    "query": "connection"
+   },
+   "called_at": "2026-12-05T08:45:34.538292Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\search_logs-35fa4210fba1f5c4.json",
+   "raw_hash": "35fa4210fba1f5c47478903f02cdeba3cb58397d815c3993f13021f36b19817b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['9', '2']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "the orders diff is a local cart handler change and does not affect calls to inventory or gateway propagation",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": "timeout"
+   },
+   "called_at": "2026-12-05T08:45:34.940057Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\search_logs-083349a14e96e40c.json",
+   "raw_hash": "083349a14e96e40c880663766e3fd88d7d8dc1f2b88f8a937dcd0f0a8fef9626",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows no warning logs matching 'timeout' in the inventory service, which provides no information about whether inventory was unavailable to the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "no new releases for inventory or orders occurred in the window 09:17:00 to 12:19:00 UTC, so no code or config change in these services can explain the 12:19:10 anomaly",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:37.427205Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['09', '17', '00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "no new releases for inventory or orders occurred in the window 05:17:00 to 12:19:00 UTC, so no code or config change in these services can explain the 12:19:10 anomaly",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:45:37.644786Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\scan_anomalies-411be37c4c82105d.json",
+   "raw_hash": "411be37c4c82105da8f53f062a78596e563b7bb381f659f0195199801c94e7da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e17",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "no new releases for inventory or orders occurred in the window 05:17:00 to 12:19:00 UTC, so no code or config change in these services can explain the 12:19:30 timeout propagation",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:45:38.149061Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\query_metrics-f9045b1bff189527.json",
+   "raw_hash": "f9045b1bff189527b86a506f46bf3445fd8760567a85ae2e2f8c556f892d749d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The data shows inventory's database query latency spiked at 12:21:30, which is after the hypothesized 12:19:30 start time, and the normal baseline is 0.019s, so the anomaly does not align with the proposed root cause timing for the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "the inventory commit 8b0dd90c96 is a chore: bump dependencies with no database query modifications",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_connections_active"
+   },
+   "called_at": "2026-12-05T08:45:38.413495Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\query_metrics-7edd50970250f23b.json",
+   "raw_hash": "7edd50970250f23bcf1d5cd12cdf9074de1abd6ce0f90aadc7e999b5ea150489",
+   "mode": "snapshot",
+   "ok": false
+  },
+  "call_id": "c11",
+  "structural": "invalid",
+  "structural_reason": "tool call failed or timed out",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "the inventory commit 8b0dd90c96 is a chore: bump dependencies with no resource exhaustion or connection leak introduced",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:45:38.683197Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\query_metrics-c006127e9090dd82.json",
+   "raw_hash": "c006127e9090dd8214c6f0032a1d76575beefcdc48c232ddb67d12e95312baf5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The db_pool_in_use metric for the inventory service shows a clear and sustained increase from the normal baseline of 4.76 to 6.78 connections around 12:19:10, directly supporting the resource_exhaustion hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "the orders commit 96d5f6de9e is a fix: handle empty cart in app/handlers/cart.py, which is off the call path to the alerting service and unrelated to inventory",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:45:42.885418Z",
+   "data_start": "2026-10-15T12:21:40Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\list_deploys-4ab014142d32a26d.json",
+   "raw_hash": "4ab014142d32a26d184fee48d1e94f81cb6d6108a96b6d10e427883c017003f9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows a routine dependency bump at 09:17 on the day before the incident, which does not address or inform the hypothesis about database performance degradation at 12:19:10.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e21",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "the orders commit 96d5f6de9e is a fix: handle empty cart in app/handlers/cart.py, which is off the call path to the alerting service and unrelated to resource exhaustion",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:45:44.165930Z",
+   "data_start": "2026-10-15T12:21:40Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\list_deploys-52cbd7dab5df9100.json",
+   "raw_hash": "52cbd7dab5df9100b42220f309f387b5ac4eeb749d4035c177d28bd9a59fbce9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows a deploy in the orders service, which is unrelated to a resource exhaustion issue in the inventory service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e22",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "the orders commit 96d5f6de9e is a fix: handle empty cart in app/handlers/cart.py, which is off the call path to the alerting service and unrelated to downstream dependency timeouts",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "8b0dd90c96"
+   },
+   "called_at": "2026-12-05T08:45:44.474077Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_commit_diff-603c0d637a108568.json",
+   "raw_hash": "603c0d637a10856841775d27aeabba2ac6f28a2e59e18b4dc7f07cd724297b61",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff only shows a dependency version bump in the inventory service's requirements.txt and does not indicate any unavailability, timeout, or error in the inventory service at the time of the incident.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e23",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "the orders diff is only app/handlers/cart.py (+9 -2), a local cart fix with no slow query or connection leak introduced",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "96d5f6de9e"
+   },
+   "called_at": "2026-12-05T08:45:44.703926Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r3\\raw\\get_commit_diff-853bb558f989e486.json",
+   "raw_hash": "853bb558f989e48668ca645ca173481f0c80aeac66d709118ff340bcebe4da81",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff shows a code change in the orders service to handle empty carts, which does not provide any information about inventory service database performance.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e24",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "the orders diff is only app/handlers/cart.py (+9 -2), a local cart fix with no resource exhaustion or dependency misconfiguration",
+  "provenance": {
+   "tool": "",
+   "args": {},
+   "called_at": "2026-12-05T08:45:47.149981Z",
+   "data_start": "2026-12-05T08:45:47.149981Z",
+   "data_end": "2026-12-05T08:45:47.149981Z",
+   "raw_ref": "",
+   "raw_hash": "",
+   "mode": "snapshot",
+   "ok": false
+  },
+  "call_id": null,
+  "structural": "invalid",
+  "structural_reason": "provenance incomplete",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e25",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "the orders diff is only app/handlers/cart.py (+9 -2), a local cart fix with no downstream dependency misconfiguration or timeout introduction",
+  "provenance": {
+   "tool": "",
+   "args": {},
+   "called_at": "2026-12-05T08:45:47.150034Z",
+   "data_start": "2026-12-05T08:45:47.150034Z",
+   "data_end": "2026-12-05T08:45:47.150034Z",
+   "raw_ref": "",
+   "raw_hash": "",
+   "mode": "snapshot",
+   "ok": false
+  },
+  "call_id": null,
+  "structural": "invalid",
+  "structural_reason": "provenance incomplete",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

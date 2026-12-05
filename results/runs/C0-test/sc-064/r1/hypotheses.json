@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service's bank API token was rotated to an expired version (vault://bank/token/v6) in a release at 16:29:17 UTC, causing 401 Unauthorized errors from the bank starting at 16:29:25 UTC.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The orders service's error rate rose at 16:29:30, but this is downstream of payments and its own metrics show no database or latency issues, making it a symptom rather than the root cause.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "config_change",
+  "description": "The gateway error rate rose at 16:29:30, but it is only affected because it calls orders which calls payments, and its own latency and error patterns are consistent with downstream failure.",
+  "created_by": "single"
+ }
+]

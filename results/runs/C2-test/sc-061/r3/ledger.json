@@ -1,0 +1,27 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The 401 Unauthorized errors are a direct consequence of the credential rotation in the payments release d-2ab, so they confirm a credential failure rather than contradicting it."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The bank API was reachable and returning 200 responses for charge and refund endpoints, which is consistent with a credential rejection (401) rather than a dependency being unavailable or timing out."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e20",
+  "resolved_by_critic": "e20 contradicts h3 by showing gateway is a downstream caller of orders and payments, so it cannot be the root cause; this is why h3 is rejected in favor of h4."
+ },
+ {
+  "hypothesis_id": "h5",
+  "evidence_id": "e22",
+  "resolved_by_critic": "e22 contradicts h5 by proving the gateway release predates the incident, so a gateway code change cannot explain the initial error spike at 19:27:05."
+ },
+ {
+  "hypothesis_id": "h5",
+  "evidence_id": "e23",
+  "resolved_by_critic": "e23 contradicts h5 by confirming the d-2ab release only changed payments config, not gateway code, so h5 is impossible."
+ }
+]

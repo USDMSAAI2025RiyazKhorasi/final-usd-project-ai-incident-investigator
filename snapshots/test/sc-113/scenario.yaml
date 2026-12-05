@@ -1,0 +1,24 @@
+id: sc-113
+family: pool_exhausted|orders|none
+split: test
+fault: pool_exhausted
+target: orders
+noise: none
+difficulty: easy
+intensity: medium
+onset_offset_s: 173
+alert_name: HighLatency
+alert_service: orders
+held_out_fault: false
+seed: 82552752
+ground_truth:
+  root_cause_service: orders
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:db_pool_in_use
+  - log:pool timeout
+  correct_fix:
+    action: scale
+    target: orders
+  relevant_runbooks:
+  - runbook:orders-pool_exhausted

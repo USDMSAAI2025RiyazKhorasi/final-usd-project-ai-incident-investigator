@@ -1,0 +1,23 @@
+id: sc-013
+family: cpu_saturation|inventory|downstream_alert
+split: train
+fault: cpu_saturation
+target: inventory
+noise: downstream_alert
+difficulty: hard
+intensity: medium
+onset_offset_s: 134
+alert_name: HighLatency
+alert_service: orders
+held_out_fault: false
+seed: 513715440
+ground_truth:
+  root_cause_service: inventory
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:process_cpu_seconds_total
+  correct_fix:
+    action: restart
+    target: inventory
+  relevant_runbooks:
+  - runbook:inventory-cpu_saturation

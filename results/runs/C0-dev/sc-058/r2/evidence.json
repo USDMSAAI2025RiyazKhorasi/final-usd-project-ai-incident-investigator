@@ -1,0 +1,132 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed inventory latency_p95 and db_query_p95 went up at 22:43:20, before orders at 22:43:25 and gateway at 22:43:35.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:32:40.669087Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-058\\r2\\raw\\scan_anomalies-ce052b4c98700de6.json",
+   "raw_hash": "ce052b4c98700de62807af7199433833a66d188890b88e71d886d765230693b6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for inventory db_query_p95 showed normal 0.012, now 1.81, departed at 22:43:20.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:32:41.673222Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-058\\r2\\raw\\query_metrics-baa4763c4800ecb0.json",
+   "raw_hash": "baa4763c4800ecb00e2b5b5f47bb43dc8df25856b66c609f1fa7c96e3e3f3762",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for inventory WARN with query 'slow' found 5x 'slow query detected (71 ms): UPDATE stock SET reserved = reserved + $1' from first 22:43:20 to last 22:45:10.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": "slow"
+   },
+   "called_at": "2026-12-05T07:32:45.379224Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-058\\r2\\raw\\search_logs-35a3cd6e67ba380a.json",
+   "raw_hash": "35a3cd6e67ba380a28d1c6fe2b84dd9f68f57b50d60e8bd0afdbee10ce616072",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_service_graph shows orders calls inventory, so inventory slowness propagates to orders and then gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:32:41.162090Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-058\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "query_metrics for orders latency_p95 showed 1.30 with departure at 22:43:25, but orders db_query_p95 was normal at 0.029, confirming orders is a downstream symptom.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:32:43.926556Z",
+   "data_start": "2026-10-17T22:42:00Z",
+   "data_end": "2026-10-17T22:45:29Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-058\\r2\\raw\\query_metrics-82133e5dd032ded1.json",
+   "raw_hash": "82133e5dd032ded142e79ca384a44609db72afadf5f1ae2ec433d082ea4f9c27",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

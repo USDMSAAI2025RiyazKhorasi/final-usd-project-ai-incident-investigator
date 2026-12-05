@@ -1,0 +1,133 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed from normal (up to 7.35) at 09:23:15, the earliest departure before orders at 09:23:35 and gateway at 09:23:40.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:18:57.811602Z",
+   "data_start": "2026-10-12T09:22:00Z",
+   "data_end": "2026-10-12T09:26:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-039\\r1\\raw\\scan_anomalies-c91658643061c5eb.json",
+   "raw_hash": "c91658643061c5eb6dedcb4eb32965de7ca4bd02f7938a689eb536190a2c9565",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics showed payments cpu departed from normal (up to 0.779) at 09:23:40, indicating resource saturation.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:19:00.601495Z",
+   "data_start": "2026-10-12T09:22:00Z",
+   "data_end": "2026-10-12T09:26:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-039\\r1\\raw\\query_metrics-86a22465244ced2a.json",
+   "raw_hash": "86a22465244ced2a35dad652814ede6c4d129dc123a4f371d77be66520edf512",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs for payments found a WARN at 09:23:40 stating 'request queue depth 203 exceeds limit 200', confirming queue backup due to overload.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T07:19:02.587925Z",
+   "data_start": "2026-10-12T09:22:00Z",
+   "data_end": "2026-10-12T09:26:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-039\\r1\\raw\\search_logs-81841595ddde98ab.json",
+   "raw_hash": "81841595ddde98ab42a91506bc893b76f4af64161209e213d54c7cb5e12ae5e5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "search_logs for orders found ERROR lines from 09:23:55 stating 'payments: upstream timeout (5s)', showing orders is a downstream victim of payments slowness.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:19:07.346359Z",
+   "data_start": "2026-10-12T09:22:00Z",
+   "data_end": "2026-10-12T09:26:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-039\\r1\\raw\\search_logs-e2f95fa31965b7f1.json",
+   "raw_hash": "e2f95fa31965b7f11a587f68fe4891b8c4c28fbf76608b8978e95c1564a025f9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_alert confirmed the gateway HighErrorRate alert fired at 09:25:39 UTC with 5xx ratio above 5%, which is consistent with downstream propagation from payments and orders failures.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:18:57.254143Z",
+   "data_start": "2026-10-12T09:25:39Z",
+   "data_end": "2026-10-12T09:25:39Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-039\\r1\\raw\\get_alert-b5ad898037deed8f.json",
+   "raw_hash": "b5ad898037deed8fe8d6405cf31d6a7462953649ae2eecaac9e8139b07dff0cc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "code change in gateway",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "next earliest anomaly",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "next earliest anomaly",
+  "created_by": "single"
+ }
+]

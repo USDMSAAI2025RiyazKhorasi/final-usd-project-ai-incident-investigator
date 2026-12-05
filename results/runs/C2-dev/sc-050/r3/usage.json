@@ -1,0 +1,41 @@
+{
+ "llm_calls": 32,
+ "tokens_in": 35450,
+ "tokens_out": 4268,
+ "tokens": 39718,
+ "tool_calls": 17,
+ "cost_usd": 0.0,
+ "cost_inr": 0.544216,
+ "cost_currency": "INR",
+ "latency_s": 20.437,
+ "by_role": {
+  "supervisor": {
+   "calls": 1,
+   "tokens": 1061
+  },
+  "specialist:logs": {
+   "calls": 6,
+   "tokens": 8056
+  },
+  "verifier": {
+   "calls": 10,
+   "tokens": 10274
+  },
+  "specialist:metrics": {
+   "calls": 6,
+   "tokens": 7948
+  },
+  "specialist:changes": {
+   "calls": 6,
+   "tokens": 7086
+  },
+  "critic": {
+   "calls": 3,
+   "tokens": 5293
+  }
+ },
+ "config": "C2",
+ "provider": "sarvam",
+ "model": "sarvam-105b",
+ "error": null
+}

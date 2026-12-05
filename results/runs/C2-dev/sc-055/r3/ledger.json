@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The absence of WARN+ log lines for 'connection pool' is not fatal because the metric e6 and the ERROR-level log e15 both confirm pool exhaustion at 01:55:55 and shortly after, and the runbook c17 explicitly documents this failure mode."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ }
+]

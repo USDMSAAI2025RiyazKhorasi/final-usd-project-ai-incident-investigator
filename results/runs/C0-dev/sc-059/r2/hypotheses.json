@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's db_query_p95 spiked to 1.82s at 05:01:25 due to a slow UPDATE stock query, causing orders latency to rise as a downstream symptom.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "code_change",
+  "description": "The 04:00:00 inventory release d-d85 (dependency bump in requirements.txt) may have introduced a driver or library change that caused the slow query.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "Orders could be suffering from resource exhaustion, but its metrics show normal CPU/memory and the latency spike followed inventory's anomaly.",
+  "created_by": "single"
+ }
+]

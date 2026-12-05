@@ -1,0 +1,311 @@
+{
+  "investigation_id": "A6-sc-061-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "dependency_unavailable",
+    "description": "The bank dependency became unavailable to payments, causing 5xx errors that then propagated to orders and gateway.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "dependency_unavailable",
+      "description": "The bank dependency became unavailable to payments, causing 5xx errors that then propagated to orders and gateway.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "payments",
+      "cause_type": "resource_exhaustion",
+      "description": "Payments ran out of a resource it owns (e.g., memory or database connections to its own store), causing 5xx errors and cascading failures upstream.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could not reach a dependent service (payments, inventory, or notifications), and the first failure in the chain is the root cause rather than payments itself.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.82,
+    "self_consistency": 1.0,
+    "evidence_margin": 2.0,
+    "combined": 0.7252378954055168
+  },
+  "gate_result": "needs_review",
+  "evidence_ids": [
+    "e3",
+    "e4",
+    "e6",
+    "e12"
+  ],
+  "open_contradictions": [],
+  "proposed_action": null,
+  "summary": "The payments logs show a direct 401 error spike from the bank API starting at 19:27:20, and the commit diff confirms a credential rotation to an older vault path in the same release, which explains the authentication failure. The earlier gateway and orders anomalies at 19:27:05 and 19:27:10 are explained by propagation from the initial payment failure, not an independent root cause.",
+  "timeline": [
+    {
+      "t": 0.01,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.011,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.02,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.466,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.061,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 2.462,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "list_deploys"
+    },
+    {
+      "t": 2.851,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 3.33,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 3.651,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.062,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.345,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 4.615,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 5.018,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "search_logs"
+    },
+    {
+      "t": 5.844,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "search_logs"
+    },
+    {
+      "t": 6.549,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "search_logs"
+    },
+    {
+      "t": 9.528,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e1"
+    },
+    {
+      "t": 9.855,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e2"
+    },
+    {
+      "t": 10.136,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e3"
+    },
+    {
+      "t": 10.414,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e4"
+    },
+    {
+      "t": 10.661,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e5"
+    },
+    {
+      "t": 11.04,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e6"
+    },
+    {
+      "t": 12.577,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 13.145,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 13.45,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 13.953,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "query_metrics"
+    },
+    {
+      "t": 14.853,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e7"
+    },
+    {
+      "t": 15.108,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e8"
+    },
+    {
+      "t": 15.382,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e9"
+    },
+    {
+      "t": 16.218,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 16.783,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 17.195,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "list_deploys"
+    },
+    {
+      "t": 17.53,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 18.728,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e10"
+    },
+    {
+      "t": 18.729,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e11"
+    },
+    {
+      "t": 18.965,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e12"
+    },
+    {
+      "t": 19.978,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 20.341,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 20.91,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 21.346,
+      "kind": "tool",
+      "agent": "investigator",
+      "what": "search_logs"
+    },
+    {
+      "t": 23.09,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e13"
+    },
+    {
+      "t": 23.458,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e14"
+    },
+    {
+      "t": 23.81,
+      "kind": "evidence",
+      "agent": "investigator",
+      "what": "e15"
+    },
+    {
+      "t": 25.291,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

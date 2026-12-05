@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The payments service could not reach its bank dependency, causing a surge in 5xx errors that then propagated to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "database_performance",
+  "description": "A slowdown in the payments service's own database or state store caused the error rate to spike, with the effect cascading to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "The payments service exhausted a local resource (e.g., memory or connections), leading to 5xx errors that propagated upstream to orders and gateway.",
+  "created_by": "supervisor"
+ }
+]

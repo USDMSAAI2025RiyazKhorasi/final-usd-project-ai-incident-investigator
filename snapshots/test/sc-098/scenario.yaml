@@ -1,0 +1,24 @@
+id: sc-098
+family: dependency_down|notifications|downstream_alert
+split: test
+fault: dependency_down
+target: notifications
+noise: downstream_alert
+difficulty: hard
+intensity: low
+onset_offset_s: 101
+alert_name: HighErrorRate
+alert_service: orders
+held_out_fault: false
+seed: 1509029085
+ground_truth:
+  root_cause_service: notifications
+  root_cause_type: dependency_unavailable
+  expected_evidence:
+  - log:Connection refused
+  - metric:dependency_up
+  correct_fix:
+    action: restart
+    target: redis
+  relevant_runbooks:
+  - runbook:notifications-dependency_down

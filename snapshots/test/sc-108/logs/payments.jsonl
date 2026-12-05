@@ -1,0 +1,160 @@
+{"ts": "2026-11-01T12:10:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 106ms", "trace_id": "0882ec3743983162"}
+{"ts": "2026-11-01T12:10:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 139ms", "trace_id": "f546ff6aec85ad8a"}
+{"ts": "2026-11-01T12:10:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 126ms", "trace_id": "3f837560f3302186"}
+{"ts": "2026-11-01T12:10:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 73ms", "trace_id": "a5714c04009522a2"}
+{"ts": "2026-11-01T12:10:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 121ms", "trace_id": "19cd1279d3fcca14"}
+{"ts": "2026-11-01T12:10:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 113ms", "trace_id": "b01074da64cec2ac"}
+{"ts": "2026-11-01T12:10:25.150Z", "service": "payments", "level": "WARN", "message": "cache miss ratio above 20% for 1m", "trace_id": "129cdccc218b1dd9"}
+{"ts": "2026-11-01T12:10:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 114ms", "trace_id": "5425073a721a6e62"}
+{"ts": "2026-11-01T12:10:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 71ms", "trace_id": "d1a28352461e9bb0"}
+{"ts": "2026-11-01T12:10:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 72ms", "trace_id": "101a701d6b5e8599"}
+{"ts": "2026-11-01T12:10:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 109ms", "trace_id": "024befbcca95ea3d"}
+{"ts": "2026-11-01T12:10:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 108ms", "trace_id": "6600496aada759c6"}
+{"ts": "2026-11-01T12:10:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 66ms", "trace_id": "aa0e511ddd6a0977"}
+{"ts": "2026-11-01T12:11:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 78ms", "trace_id": "a382608280039364"}
+{"ts": "2026-11-01T12:11:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 92ms", "trace_id": "9a87cbbaf9a159a0"}
+{"ts": "2026-11-01T12:11:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 80ms", "trace_id": "93ad848e9548e62d"}
+{"ts": "2026-11-01T12:11:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 72ms", "trace_id": "21a8daf28367a5b8"}
+{"ts": "2026-11-01T12:11:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 122ms", "trace_id": "c1da1943e4d8d7f9"}
+{"ts": "2026-11-01T12:11:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 141ms", "trace_id": "7fced96c1e8786b4"}
+{"ts": "2026-11-01T12:11:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 82ms", "trace_id": "45f347324e1c4119"}
+{"ts": "2026-11-01T12:11:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 141ms", "trace_id": "415127ac0e7f60ac"}
+{"ts": "2026-11-01T12:11:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 138ms", "trace_id": "bd8be90ea6536a87"}
+{"ts": "2026-11-01T12:11:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 442ms", "trace_id": "7970a7cf319e0428"}
+{"ts": "2026-11-01T12:11:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 290ms", "trace_id": "980b575d0ac8df8b"}
+{"ts": "2026-11-01T12:11:50.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 474ms", "trace_id": "076b0352030501f6"}
+{"ts": "2026-11-01T12:11:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 366ms", "trace_id": "5311b848c7844f20"}
+{"ts": "2026-11-01T12:12:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 269ms", "trace_id": "a73bf6375523bd96"}
+{"ts": "2026-11-01T12:12:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 507ms", "trace_id": "65e073cf8e202dd7"}
+{"ts": "2026-11-01T12:12:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 333ms", "trace_id": "1b5ae85248807463"}
+{"ts": "2026-11-01T12:12:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 290ms", "trace_id": "da06d3a9416a4693"}
+{"ts": "2026-11-01T12:12:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 350ms", "trace_id": "486ee00f798e37f8"}
+{"ts": "2026-11-01T12:12:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 565ms", "trace_id": "94890108f1c5dfd7"}
+{"ts": "2026-11-01T12:12:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 360ms", "trace_id": "7068b1a1003590d5"}
+{"ts": "2026-11-01T12:12:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 445ms", "trace_id": "e9952465de77c331"}
+{"ts": "2026-11-01T12:12:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 550ms", "trace_id": "851813ddbfa55776"}
+{"ts": "2026-11-01T12:12:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 363ms", "trace_id": "e3d864e4afbcad1a"}
+{"ts": "2026-11-01T12:12:45.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 579ms", "trace_id": "520bd90936930a14"}
+{"ts": "2026-11-01T12:12:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 503ms", "trace_id": "68717acf561c9d84"}
+{"ts": "2026-11-01T12:12:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 359ms", "trace_id": "b9d3636c6990cc11"}
+{"ts": "2026-11-01T12:13:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 546ms", "trace_id": "2b5c8e77fcd48398"}
+{"ts": "2026-11-01T12:13:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 413ms", "trace_id": "4617a4bae93a456d"}
+{"ts": "2026-11-01T12:13:05.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 576ms", "trace_id": "b3468d81c9a57ad3"}
+{"ts": "2026-11-01T12:13:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 547ms", "trace_id": "33e8007020082a4a"}
+{"ts": "2026-11-01T12:13:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 322ms", "trace_id": "cf9423994f2fbb1e"}
+{"ts": "2026-11-01T12:13:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 392ms", "trace_id": "943f9f08fc98d88f"}
+{"ts": "2026-11-01T12:13:20.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 410ms", "trace_id": "addabfbbad4bc3fb"}
+{"ts": "2026-11-01T12:13:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 432ms", "trace_id": "516aec8b206174b5"}
+{"ts": "2026-11-01T12:13:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 356ms", "trace_id": "ab793f9245abd86d"}
+{"ts": "2026-11-01T12:13:30.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 635ms", "trace_id": "9ddf95d8d5827f9c"}
+{"ts": "2026-11-01T12:13:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 441ms", "trace_id": "feff2e1327b3120c"}
+{"ts": "2026-11-01T12:13:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 333ms", "trace_id": "dfd665b5eb36c5b4"}
+{"ts": "2026-11-01T12:13:40.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 452ms", "trace_id": "a532887630776993"}
+{"ts": "2026-11-01T12:13:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 301ms", "trace_id": "3f73573eb6f22284"}
+{"ts": "2026-11-01T12:13:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 264ms", "trace_id": "aa20f4bb443ab05d"}
+{"ts": "2026-11-01T12:13:50.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 575ms", "trace_id": "c9b9f4d8ea847e1d"}
+{"ts": "2026-11-01T12:13:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 386ms", "trace_id": "4496b549829f9e5d"}
+{"ts": "2026-11-01T12:13:55.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 407ms", "trace_id": "21eb15639c49fa6f"}
+{"ts": "2026-11-01T12:14:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 244ms", "trace_id": "deca23f49a00611b"}
+{"ts": "2026-11-01T12:14:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 479ms", "trace_id": "8a0b658c6d5e627a"}
+{"ts": "2026-11-01T12:14:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 338ms", "trace_id": "7ac52ad963bed3eb"}
+{"ts": "2026-11-01T12:14:10.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 633ms", "trace_id": "5ddf04b207bfe4a0"}
+{"ts": "2026-11-01T12:14:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 587ms", "trace_id": "1e701341eaa7f104"}
+{"ts": "2026-11-01T12:14:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 409ms", "trace_id": "68332b9b86e7d04d"}
+{"ts": "2026-11-01T12:14:20.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 605ms", "trace_id": "b8344a5edffe6b5c"}
+{"ts": "2026-11-01T12:14:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 313ms", "trace_id": "c831485b459c783d"}
+{"ts": "2026-11-01T12:14:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 574ms", "trace_id": "f1816d8035e61b37"}
+{"ts": "2026-11-01T12:14:30.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 548ms", "trace_id": "5688c1c0888816f9"}
+{"ts": "2026-11-01T12:14:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 441ms", "trace_id": "cdde5e578227fbb8"}
+{"ts": "2026-11-01T12:14:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 561ms", "trace_id": "acd32e23dfad4f8e"}
+{"ts": "2026-11-01T12:14:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 549ms", "trace_id": "210bd9b9fe56f798"}
+{"ts": "2026-11-01T12:14:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 527ms", "trace_id": "fd372e4cbd14e6a7"}
+{"ts": "2026-11-01T12:14:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 256ms", "trace_id": "ec72ef071060eba4"}
+{"ts": "2026-11-01T12:14:55.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 414ms", "trace_id": "99adbee74d1a05e4"}
+{"ts": "2026-11-01T12:15:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 319ms", "trace_id": "0cce2f5f2a347da6"}
+{"ts": "2026-11-01T12:15:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 559ms", "trace_id": "ff78f82dbfa8ced8"}
+{"ts": "2026-11-01T12:15:05.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 699ms", "trace_id": "b06654d4c6dacf6b"}
+{"ts": "2026-11-01T12:15:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 416ms", "trace_id": "b04b9bb5c029450b"}
+{"ts": "2026-11-01T12:15:10.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 600ms", "trace_id": "61fc1cd156b202e2"}
+{"ts": "2026-11-01T12:15:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 243ms", "trace_id": "8c6fe5d552758959"}
+{"ts": "2026-11-01T12:15:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 576ms", "trace_id": "afd721f42d4f2431"}
+{"ts": "2026-11-01T12:15:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 322ms", "trace_id": "d7106e44e7d9b110"}
+{"ts": "2026-11-01T12:15:25.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 424ms", "trace_id": "5d98d47876f396b1"}
+{"ts": "2026-11-01T12:15:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 424ms", "trace_id": "89b74c3eaec14135"}
+{"ts": "2026-11-01T12:15:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 576ms", "trace_id": "a757210bee366879"}
+{"ts": "2026-11-01T12:15:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 364ms", "trace_id": "584f8e513ab0aaac"}
+{"ts": "2026-11-01T12:15:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 251ms", "trace_id": "ac801cb627434551"}
+{"ts": "2026-11-01T12:15:45.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 414ms", "trace_id": "6bc3a2a7b4a02f10"}
+{"ts": "2026-11-01T12:15:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 513ms", "trace_id": "f57d4af05c2fd38f"}
+{"ts": "2026-11-01T12:15:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 413ms", "trace_id": "ef64b2a41a1e1cd1"}
+{"ts": "2026-11-01T12:15:55.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 526ms", "trace_id": "4efc78f756de3993"}
+{"ts": "2026-11-01T12:16:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 327ms", "trace_id": "f3c82c42feb61cf1"}
+{"ts": "2026-11-01T12:16:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 507ms", "trace_id": "c05c841e6a89e31e"}
+{"ts": "2026-11-01T12:16:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 243ms", "trace_id": "3e3a540119a5037a"}
+{"ts": "2026-11-01T12:16:10.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 439ms", "trace_id": "48178743bd042831"}
+{"ts": "2026-11-01T12:16:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 380ms", "trace_id": "8b5027ba35111de1"}
+{"ts": "2026-11-01T12:16:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 325ms", "trace_id": "fff04e9c013cdcb8"}
+{"ts": "2026-11-01T12:16:20.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 645ms", "trace_id": "3bc71e101ee5b743"}
+{"ts": "2026-11-01T12:16:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 334ms", "trace_id": "7fd0a14432189137"}
+{"ts": "2026-11-01T12:16:25.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 664ms", "trace_id": "54fe28e9e7863151"}
+{"ts": "2026-11-01T12:16:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 454ms", "trace_id": "841f33fcbfadeb0c"}
+{"ts": "2026-11-01T12:16:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 483ms", "trace_id": "249d2e12a83b10a1"}
+{"ts": "2026-11-01T12:16:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 335ms", "trace_id": "844ba9f672d1a66b"}
+{"ts": "2026-11-01T12:16:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 436ms", "trace_id": "854c9f6df2fbcf8a"}
+{"ts": "2026-11-01T12:16:45.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 493ms", "trace_id": "e47ad15fe9804060"}
+{"ts": "2026-11-01T12:16:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 435ms", "trace_id": "8920083ef0ae10ce"}
+{"ts": "2026-11-01T12:16:50.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 467ms", "trace_id": "0dfe47c6ef8567f5"}
+{"ts": "2026-11-01T12:16:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 587ms", "trace_id": "bcd1b79c39d123e2"}
+{"ts": "2026-11-01T12:16:55.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 553ms", "trace_id": "cf48fb97ccc697fb"}
+{"ts": "2026-11-01T12:17:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 372ms", "trace_id": "a3ffaf02cddcff6d"}
+{"ts": "2026-11-01T12:17:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 532ms", "trace_id": "e1735aee4132d6bc"}
+{"ts": "2026-11-01T12:17:05.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 591ms", "trace_id": "f10862c9aba208fd"}
+{"ts": "2026-11-01T12:17:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 282ms", "trace_id": "821ba11aa4f3e4ea"}
+{"ts": "2026-11-01T12:17:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 545ms", "trace_id": "a87a0d220cb47a27"}
+{"ts": "2026-11-01T12:17:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 573ms", "trace_id": "d13319ac468cac20"}
+{"ts": "2026-11-01T12:17:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 359ms", "trace_id": "4d14438bbcdf34a1"}
+{"ts": "2026-11-01T12:17:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 496ms", "trace_id": "2091282c5b8b30ed"}
+{"ts": "2026-11-01T12:17:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 578ms", "trace_id": "5e4074b58f873677"}
+{"ts": "2026-11-01T12:17:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 566ms", "trace_id": "2a20340cd4b53da0"}
+{"ts": "2026-11-01T12:17:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 316ms", "trace_id": "7843c05e017cec52"}
+{"ts": "2026-11-01T12:17:45.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 679ms", "trace_id": "5e3d8689b4fd2dc8"}
+{"ts": "2026-11-01T12:17:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 509ms", "trace_id": "fe81b461c4d3c358"}
+{"ts": "2026-11-01T12:17:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 475ms", "trace_id": "c8cb781561628425"}
+{"ts": "2026-11-01T12:18:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 476ms", "trace_id": "05d2c7b6cbfffe50"}
+{"ts": "2026-11-01T12:18:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 271ms", "trace_id": "15aec8b1dd18f2ea"}
+{"ts": "2026-11-01T12:18:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 533ms", "trace_id": "e3de60cd6a89d048"}
+{"ts": "2026-11-01T12:18:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 351ms", "trace_id": "095202416014afc9"}
+{"ts": "2026-11-01T12:18:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 281ms", "trace_id": "cd63177e8afb5af0"}
+{"ts": "2026-11-01T12:18:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 269ms", "trace_id": "991eb1cdb8d0c314"}
+{"ts": "2026-11-01T12:18:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 531ms", "trace_id": "d2b26edf33d1e9e9"}
+{"ts": "2026-11-01T12:18:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 513ms", "trace_id": "b0a26bd462b56966"}
+{"ts": "2026-11-01T12:18:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 287ms", "trace_id": "8a2f799d288bd1b1"}
+{"ts": "2026-11-01T12:18:40.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 456ms", "trace_id": "b22711a4acc74ef4"}
+{"ts": "2026-11-01T12:18:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 503ms", "trace_id": "4df666929ad2e315"}
+{"ts": "2026-11-01T12:18:45.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 618ms", "trace_id": "87ff715e01e2a35c"}
+{"ts": "2026-11-01T12:18:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 536ms", "trace_id": "34e873f955da2af5"}
+{"ts": "2026-11-01T12:18:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 536ms", "trace_id": "45a2b92e53eaff13"}
+{"ts": "2026-11-01T12:19:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 581ms", "trace_id": "bb31d87098b0f9b0"}
+{"ts": "2026-11-01T12:19:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 464ms", "trace_id": "cef99b91b2824423"}
+{"ts": "2026-11-01T12:19:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 589ms", "trace_id": "f68fd25fc9bcb13d"}
+{"ts": "2026-11-01T12:19:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 290ms", "trace_id": "c46351022790a743"}
+{"ts": "2026-11-01T12:19:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 536ms", "trace_id": "734002367b351416"}
+{"ts": "2026-11-01T12:19:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 440ms", "trace_id": "9b99a37ef5b81fcf"}
+{"ts": "2026-11-01T12:19:25.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 461ms", "trace_id": "7aaf5cb39584e64c"}
+{"ts": "2026-11-01T12:19:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 570ms", "trace_id": "b2f3691ce73244ab"}
+{"ts": "2026-11-01T12:19:30.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 607ms", "trace_id": "afb83d5fa242d90f"}
+{"ts": "2026-11-01T12:19:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 473ms", "trace_id": "4d83cad6c70f2a60"}
+{"ts": "2026-11-01T12:19:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 300ms", "trace_id": "0a76bd4f89693b3d"}
+{"ts": "2026-11-01T12:19:40.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 673ms", "trace_id": "2baf1f75787dd958"}
+{"ts": "2026-11-01T12:19:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 567ms", "trace_id": "297a8b4c73cdedad"}
+{"ts": "2026-11-01T12:19:45.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 670ms", "trace_id": "3ff8053ab779cbab"}
+{"ts": "2026-11-01T12:19:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 305ms", "trace_id": "7148cd8339b8e73c"}
+{"ts": "2026-11-01T12:19:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 272ms", "trace_id": "e9be5fa7fa6b4f29"}
+{"ts": "2026-11-01T12:19:55.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 612ms", "trace_id": "ed1b359b32124d1e"}
+{"ts": "2026-11-01T12:20:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 485ms", "trace_id": "9e3658fb7a0e80ac"}
+{"ts": "2026-11-01T12:20:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 405ms", "trace_id": "683e0548548b3469"}
+{"ts": "2026-11-01T12:20:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 395ms", "trace_id": "03c5aa9cba598bb8"}
+{"ts": "2026-11-01T12:20:10.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 592ms", "trace_id": "50bcba0a3f255367"}
+{"ts": "2026-11-01T12:20:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 567ms", "trace_id": "72e8191dd997558c"}
+{"ts": "2026-11-01T12:20:15.150Z", "service": "payments", "level": "WARN", "message": "slow response from bank: 409ms", "trace_id": "1ebc3ab74d12d6ba"}
+{"ts": "2026-11-01T12:20:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 457ms", "trace_id": "a3d4b8ef3288f794"}

@@ -1,0 +1,165 @@
+{"ts": "2026-10-25T19:05:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 51ms", "trace_id": "bf418c57a805041d"}
+{"ts": "2026-10-25T19:05:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 43ms", "trace_id": "e1163bcb2cb335a5"}
+{"ts": "2026-10-25T19:05:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 24ms", "trace_id": "41f68a70f3b37221"}
+{"ts": "2026-10-25T19:05:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "68068193748da113"}
+{"ts": "2026-10-25T19:05:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 23ms", "trace_id": "f2d2adc4c10689b7"}
+{"ts": "2026-10-25T19:05:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 30ms", "trace_id": "4b89a7f68e8c5084"}
+{"ts": "2026-10-25T19:05:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 27ms", "trace_id": "5e5e6f86fb99851d"}
+{"ts": "2026-10-25T19:05:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 39ms", "trace_id": "f3b1ddec3e40bb66"}
+{"ts": "2026-10-25T19:05:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 48ms", "trace_id": "fe73ac95a5fb7d87"}
+{"ts": "2026-10-25T19:05:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 27ms", "trace_id": "2ac60cd8b83b3a9e"}
+{"ts": "2026-10-25T19:05:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 25ms", "trace_id": "67075d3e1eb18b90"}
+{"ts": "2026-10-25T19:05:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 22ms", "trace_id": "f764900314b36d4d"}
+{"ts": "2026-10-25T19:06:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 33ms", "trace_id": "2d8858eba8a49590"}
+{"ts": "2026-10-25T19:06:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 37ms", "trace_id": "c1716608f76de153"}
+{"ts": "2026-10-25T19:06:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 23ms", "trace_id": "b99796ee512a1e25"}
+{"ts": "2026-10-25T19:06:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "5ee4a60c32f5f409"}
+{"ts": "2026-10-25T19:06:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 45ms", "trace_id": "f8f3de9389837063"}
+{"ts": "2026-10-25T19:06:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 50ms", "trace_id": "d16a690ae3df77de"}
+{"ts": "2026-10-25T19:06:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 37ms", "trace_id": "61657b118038aac0"}
+{"ts": "2026-10-25T19:06:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 46ms", "trace_id": "16fda3c47d989314"}
+{"ts": "2026-10-25T19:06:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 51ms", "trace_id": "dc9434b1e3cce517"}
+{"ts": "2026-10-25T19:06:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 45ms", "trace_id": "30264fb40cbe3303"}
+{"ts": "2026-10-25T19:06:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 230ms", "trace_id": "4ced242c24815436"}
+{"ts": "2026-10-25T19:06:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 263ms", "trace_id": "e21c5e3f4ad50b69"}
+{"ts": "2026-10-25T19:07:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 322ms", "trace_id": "9f6188cb24d68641"}
+{"ts": "2026-10-25T19:07:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 461ms", "trace_id": "447351502778f539"}
+{"ts": "2026-10-25T19:07:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 422ms", "trace_id": "2cd6b07e5bed9acb"}
+{"ts": "2026-10-25T19:07:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 288ms", "trace_id": "bce73597140d97e1"}
+{"ts": "2026-10-25T19:07:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 329ms", "trace_id": "b0eafb976ef7293f"}
+{"ts": "2026-10-25T19:07:20.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 649ms", "trace_id": "fe3c8c63611cb43a"}
+{"ts": "2026-10-25T19:07:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 213ms", "trace_id": "7da44258843788b5"}
+{"ts": "2026-10-25T19:07:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 276ms", "trace_id": "0d9a5fa43196e431"}
+{"ts": "2026-10-25T19:07:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 311ms", "trace_id": "a6c885bcac1e862d"}
+{"ts": "2026-10-25T19:07:35.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 487ms", "trace_id": "42e34485f8146330"}
+{"ts": "2026-10-25T19:07:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 388ms", "trace_id": "e53fdf9d97fe04b9"}
+{"ts": "2026-10-25T19:07:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 313ms", "trace_id": "91fed94f11e3d2e3"}
+{"ts": "2026-10-25T19:07:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 315ms", "trace_id": "3e9dc2bc6fa1b441"}
+{"ts": "2026-10-25T19:07:50.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 439ms", "trace_id": "925e27cf209b7f5d"}
+{"ts": "2026-10-25T19:07:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 206ms", "trace_id": "6cab072fbc540a44"}
+{"ts": "2026-10-25T19:08:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 278ms", "trace_id": "77c279508fa75ff8"}
+{"ts": "2026-10-25T19:08:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 353ms", "trace_id": "57a065029496f0fc"}
+{"ts": "2026-10-25T19:08:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 353ms", "trace_id": "339af4b77d9f3bfa"}
+{"ts": "2026-10-25T19:08:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 382ms", "trace_id": "be800eb07cbce122"}
+{"ts": "2026-10-25T19:08:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 301ms", "trace_id": "4be6eb3ad40262b2"}
+{"ts": "2026-10-25T19:08:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 256ms", "trace_id": "2427bbdaaa536f95"}
+{"ts": "2026-10-25T19:08:25.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 430ms", "trace_id": "a84f89d42e0c9e4e"}
+{"ts": "2026-10-25T19:08:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 459ms", "trace_id": "a39e77a8cc08bd86"}
+{"ts": "2026-10-25T19:08:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 485ms", "trace_id": "0bc0db5c2822c41f"}
+{"ts": "2026-10-25T19:08:35.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 430ms", "trace_id": "9880f10aa3df7502"}
+{"ts": "2026-10-25T19:08:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 300ms", "trace_id": "f77d02a8ab330718"}
+{"ts": "2026-10-25T19:08:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 351ms", "trace_id": "c960a337a5595464"}
+{"ts": "2026-10-25T19:08:45.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 427ms", "trace_id": "185a82d1ec593e69"}
+{"ts": "2026-10-25T19:08:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 373ms", "trace_id": "455bac185e62cf0d"}
+{"ts": "2026-10-25T19:08:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 337ms", "trace_id": "d6bcec2854370461"}
+{"ts": "2026-10-25T19:09:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 452ms", "trace_id": "084bc1b62afec056"}
+{"ts": "2026-10-25T19:09:00.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 511ms", "trace_id": "5465d969b5bb30c0"}
+{"ts": "2026-10-25T19:09:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 446ms", "trace_id": "93506394cf34370d"}
+{"ts": "2026-10-25T19:09:05.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 565ms", "trace_id": "e4a87698d821a8d5"}
+{"ts": "2026-10-25T19:09:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 458ms", "trace_id": "d45dbf0da158ea1b"}
+{"ts": "2026-10-25T19:09:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 259ms", "trace_id": "6ddc8bb25c999424"}
+{"ts": "2026-10-25T19:09:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 494ms", "trace_id": "ce37cfe1e734a5c1"}
+{"ts": "2026-10-25T19:09:20.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 509ms", "trace_id": "1fbe46de3e5602d4"}
+{"ts": "2026-10-25T19:09:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 247ms", "trace_id": "81e4ab75ae7e0195"}
+{"ts": "2026-10-25T19:09:25.150Z", "service": "inventory", "level": "WARN", "message": "slow request to /health took 515ms", "trace_id": "c1142844809089bf"}
+{"ts": "2026-10-25T19:09:25.300Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 536ms", "trace_id": "1a1a8f4573a4fe1a"}
+{"ts": "2026-10-25T19:09:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 357ms", "trace_id": "2ed973985e8b046e"}
+{"ts": "2026-10-25T19:09:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 204ms", "trace_id": "12bc08b77eb5c75c"}
+{"ts": "2026-10-25T19:09:35.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 485ms", "trace_id": "5ce65e4baf3f4b80"}
+{"ts": "2026-10-25T19:09:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 459ms", "trace_id": "7d4869ea490891ce"}
+{"ts": "2026-10-25T19:09:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 249ms", "trace_id": "355349ff9763d50c"}
+{"ts": "2026-10-25T19:09:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 466ms", "trace_id": "b3225696a7024bbd"}
+{"ts": "2026-10-25T19:09:50.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 585ms", "trace_id": "3e77863cfd7d1c7c"}
+{"ts": "2026-10-25T19:09:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 403ms", "trace_id": "ae7e4f099e2923ae"}
+{"ts": "2026-10-25T19:10:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 342ms", "trace_id": "82e2b96bd1e5eef4"}
+{"ts": "2026-10-25T19:10:00.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 687ms", "trace_id": "081e80abcc54ec09"}
+{"ts": "2026-10-25T19:10:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 257ms", "trace_id": "5c541f67e6fc46ba"}
+{"ts": "2026-10-25T19:10:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 433ms", "trace_id": "8e8738ebadd6817a"}
+{"ts": "2026-10-25T19:10:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 459ms", "trace_id": "d03969861669492a"}
+{"ts": "2026-10-25T19:10:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 489ms", "trace_id": "bdac4b8f9a50f637"}
+{"ts": "2026-10-25T19:10:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 426ms", "trace_id": "6cf4134127367857"}
+{"ts": "2026-10-25T19:10:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 270ms", "trace_id": "5019201abc6a1df6"}
+{"ts": "2026-10-25T19:10:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 462ms", "trace_id": "e2d6b5b2c22024c9"}
+{"ts": "2026-10-25T19:10:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 233ms", "trace_id": "7a4d25c09031bca7"}
+{"ts": "2026-10-25T19:10:40.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 550ms", "trace_id": "0ad3343a7e581b8d"}
+{"ts": "2026-10-25T19:10:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 209ms", "trace_id": "7bf83e998ca60354"}
+{"ts": "2026-10-25T19:10:45.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 620ms", "trace_id": "2c51937be4da34f5"}
+{"ts": "2026-10-25T19:10:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 212ms", "trace_id": "60fc7ba95d7ceb88"}
+{"ts": "2026-10-25T19:10:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 304ms", "trace_id": "755b09b27d9c5de9"}
+{"ts": "2026-10-25T19:11:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 300ms", "trace_id": "66c934ddb2802069"}
+{"ts": "2026-10-25T19:11:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 382ms", "trace_id": "a92d046a4cd23450"}
+{"ts": "2026-10-25T19:11:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 416ms", "trace_id": "f84a25427d4918b8"}
+{"ts": "2026-10-25T19:11:10.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 468ms", "trace_id": "d9a799c6a7eb15e8"}
+{"ts": "2026-10-25T19:11:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 339ms", "trace_id": "d50819910b0e51b3"}
+{"ts": "2026-10-25T19:11:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 395ms", "trace_id": "fbee6e850c0b05af"}
+{"ts": "2026-10-25T19:11:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 207ms", "trace_id": "ee256d50196cc8d5"}
+{"ts": "2026-10-25T19:11:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 226ms", "trace_id": "37663bcc889453a2"}
+{"ts": "2026-10-25T19:11:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 288ms", "trace_id": "1c61d08165210252"}
+{"ts": "2026-10-25T19:11:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 372ms", "trace_id": "8e612882300f6549"}
+{"ts": "2026-10-25T19:11:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 325ms", "trace_id": "6ad20e3a8f665c2b"}
+{"ts": "2026-10-25T19:11:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 477ms", "trace_id": "09e4d0bb4d9a94ce"}
+{"ts": "2026-10-25T19:11:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 497ms", "trace_id": "f40daf05fc1465fa"}
+{"ts": "2026-10-25T19:12:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 249ms", "trace_id": "cac6aaefc8b78972"}
+{"ts": "2026-10-25T19:12:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 296ms", "trace_id": "4e6a29e0646afa51"}
+{"ts": "2026-10-25T19:12:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 356ms", "trace_id": "2e9d885829bc7911"}
+{"ts": "2026-10-25T19:12:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 454ms", "trace_id": "447a5e6eb92eff71"}
+{"ts": "2026-10-25T19:12:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 491ms", "trace_id": "56e53df4d5c0666b"}
+{"ts": "2026-10-25T19:12:20.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 613ms", "trace_id": "b0f3f81869379fed"}
+{"ts": "2026-10-25T19:12:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 305ms", "trace_id": "fbaf7e6f3d6865df"}
+{"ts": "2026-10-25T19:12:25.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 544ms", "trace_id": "1108f1e652cdeb34"}
+{"ts": "2026-10-25T19:12:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 474ms", "trace_id": "91b422cd0920ee59"}
+{"ts": "2026-10-25T19:12:30.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 454ms", "trace_id": "85488f28e3d023bc"}
+{"ts": "2026-10-25T19:12:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 330ms", "trace_id": "2d3f3b688f9f62ec"}
+{"ts": "2026-10-25T19:12:35.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 474ms", "trace_id": "9e9936af9db2ff4c"}
+{"ts": "2026-10-25T19:12:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 379ms", "trace_id": "6b2739979fb488b5"}
+{"ts": "2026-10-25T19:12:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 320ms", "trace_id": "2289cafe9e3dc7e9"}
+{"ts": "2026-10-25T19:12:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 482ms", "trace_id": "bb36a86cf0fa7b3d"}
+{"ts": "2026-10-25T19:12:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 306ms", "trace_id": "587e9848ead24918"}
+{"ts": "2026-10-25T19:13:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 432ms", "trace_id": "1a341f5e6030593d"}
+{"ts": "2026-10-25T19:13:00.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 414ms", "trace_id": "798d82c2fafc1c7e"}
+{"ts": "2026-10-25T19:13:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 392ms", "trace_id": "5354f420fba7a5d6"}
+{"ts": "2026-10-25T19:13:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 217ms", "trace_id": "c19d71478818545f"}
+{"ts": "2026-10-25T19:13:10.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 551ms", "trace_id": "65edfb2f76a50016"}
+{"ts": "2026-10-25T19:13:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 266ms", "trace_id": "b26b4aa0ddbba476"}
+{"ts": "2026-10-25T19:13:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 351ms", "trace_id": "0e0d9f389407a987"}
+{"ts": "2026-10-25T19:13:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 351ms", "trace_id": "cd2a9816fdcfc3c4"}
+{"ts": "2026-10-25T19:13:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 226ms", "trace_id": "d4a70793771165f6"}
+{"ts": "2026-10-25T19:13:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 248ms", "trace_id": "e9eebe38e25b41a3"}
+{"ts": "2026-10-25T19:13:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 493ms", "trace_id": "37b1f94c710aa9f5"}
+{"ts": "2026-10-25T19:13:40.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 417ms", "trace_id": "6058b47e9897659b"}
+{"ts": "2026-10-25T19:13:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 203ms", "trace_id": "97a9341bd5f76ba3"}
+{"ts": "2026-10-25T19:13:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 309ms", "trace_id": "3ece989aa33a85dd"}
+{"ts": "2026-10-25T19:13:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 210ms", "trace_id": "2a609c1558323bbc"}
+{"ts": "2026-10-25T19:14:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 200ms", "trace_id": "a7f4b3b64c761fae"}
+{"ts": "2026-10-25T19:14:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 349ms", "trace_id": "3f97659c7654eab5"}
+{"ts": "2026-10-25T19:14:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 496ms", "trace_id": "b4520f016ee16502"}
+{"ts": "2026-10-25T19:14:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 431ms", "trace_id": "bddb08a3264ed66c"}
+{"ts": "2026-10-25T19:14:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 255ms", "trace_id": "00a2986ec76e6973"}
+{"ts": "2026-10-25T19:14:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 474ms", "trace_id": "2b882fe2c204ebbf"}
+{"ts": "2026-10-25T19:14:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 233ms", "trace_id": "37bf52e8d0461cde"}
+{"ts": "2026-10-25T19:14:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 300ms", "trace_id": "f46d3d30ddc2d46a"}
+{"ts": "2026-10-25T19:14:35.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 439ms", "trace_id": "6effd457b409a7b8"}
+{"ts": "2026-10-25T19:14:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 394ms", "trace_id": "3b1f8434317021ff"}
+{"ts": "2026-10-25T19:14:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 348ms", "trace_id": "6bdbcc524e138ab2"}
+{"ts": "2026-10-25T19:14:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 273ms", "trace_id": "af95cdf7ccd4c377"}
+{"ts": "2026-10-25T19:14:50.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 627ms", "trace_id": "df2c9f9755cca22c"}
+{"ts": "2026-10-25T19:14:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 320ms", "trace_id": "1677458ca94f4203"}
+{"ts": "2026-10-25T19:14:55.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 600ms", "trace_id": "7cb4b253a8fdf640"}
+{"ts": "2026-10-25T19:15:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 213ms", "trace_id": "2ed89433dda07634"}
+{"ts": "2026-10-25T19:15:05.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 220ms", "trace_id": "f94520b22cf005e4"}
+{"ts": "2026-10-25T19:15:10.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 381ms", "trace_id": "f8253b1b60b76320"}
+{"ts": "2026-10-25T19:15:15.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 270ms", "trace_id": "e108490edfcf1073"}
+{"ts": "2026-10-25T19:15:20.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 299ms", "trace_id": "90982b0cb88f42af"}
+{"ts": "2026-10-25T19:15:20.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 468ms", "trace_id": "75c47e5f37dbfb42"}
+{"ts": "2026-10-25T19:15:25.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 321ms", "trace_id": "49a0b8410cc78637"}
+{"ts": "2026-10-25T19:15:30.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 232ms", "trace_id": "c2a9d4806009b7c6"}
+{"ts": "2026-10-25T19:15:35.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 477ms", "trace_id": "655895d6d16a1fcf"}
+{"ts": "2026-10-25T19:15:40.000Z", "service": "inventory", "level": "INFO", "message": "POST /stock 200 332ms", "trace_id": "f3c5240f5cf48e24"}
+{"ts": "2026-10-25T19:15:45.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 221ms", "trace_id": "bfcf6042f0125ce7"}
+{"ts": "2026-10-25T19:15:45.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 504ms", "trace_id": "4ac964d57a403423"}
+{"ts": "2026-10-25T19:15:50.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 201ms", "trace_id": "581acce6ac854756"}
+{"ts": "2026-10-25T19:15:50.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 663ms", "trace_id": "617f3dea0c18e331"}
+{"ts": "2026-10-25T19:15:55.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 333ms", "trace_id": "b9a7f91909f22a12"}
+{"ts": "2026-10-25T19:15:55.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 479ms", "trace_id": "dd2581d6aabbae13"}
+{"ts": "2026-10-25T19:16:00.000Z", "service": "inventory", "level": "INFO", "message": "POST /reserve 200 393ms", "trace_id": "e0ab9bcbec894b6b"}
+{"ts": "2026-10-25T19:16:00.150Z", "service": "inventory", "level": "WARN", "message": "slow response from postgres: 669ms", "trace_id": "578823c81da52c3b"}

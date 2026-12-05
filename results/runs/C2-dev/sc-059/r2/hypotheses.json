@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "inventory's postgres queries became slow around 05:01:25, which then caused orders to slow down and eventually error as it waited on inventory.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "inventory may have exhausted a resource such as database connections or memory, leading to the observed query latency spike and subsequent orders degradation.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders may be experiencing timeouts or errors from inventory and/or notifications, but because inventory already showed anomalies first, this is more likely a downstream symptom than the root cause.",
+  "created_by": "supervisor"
+ }
+]

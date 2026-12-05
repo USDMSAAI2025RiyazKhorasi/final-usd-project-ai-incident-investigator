@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is failing because its external bank dependency became unreachable, causing the 5xx surge.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders is also erroring because it calls payments, which is now failing, so orders is a secondary symptom rather than the root cause.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments may be experiencing resource exhaustion (e.g., connection pool or memory limits) that prevents it from reaching the bank or handling requests.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The bank API is reachable (dependency_up=1.00) but may be returning 401 errors due to credential failure, causing the 5xx surge in payments and subsequent errors in orders and gateway.",
+  "created_by": "investigator"
+ }
+]

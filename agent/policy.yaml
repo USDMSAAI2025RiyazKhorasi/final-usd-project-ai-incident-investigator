@@ -12,7 +12,7 @@ critic:
   sample_temperature: 0.7
 gate:
   signal: combined
-  threshold: 0.7151
+  threshold: 0.7529
   target_risk: 0.15
   calibration:
     features:
@@ -20,12 +20,12 @@ gate:
     - self_consistency
     - tanh(evidence_margin/2)
     coef:
-    - 1.4625
-    - 0.5949
-    - 1.3618
-    intercept: -1.516
-    fitted_on: results\runs\sarvam-study\C2-dev
-    n: 88
+    - 1.7945
+    - 0.4846
+    - 0.9987
+    intercept: -1.7461
+    fitted_on: results\runs\C2-dev
+    n: 90
 actions:
   allowlist:
   - restart

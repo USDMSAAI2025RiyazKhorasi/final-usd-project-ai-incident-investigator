@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The absence of an error-timeout pattern in orders is expected because the root cause is a credential failure in payments causing immediate 401 rejections to the bank, not a downstream timeout or retry storm propagating to orders."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e6",
+  "resolved_by_critic": null
+ }
+]

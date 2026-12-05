@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders memory rose from 175 MB to 502 MB starting at 11:28:50 due to internal memory pressure, with no corresponding CPU, request rate, or database load increase.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "the orders release d-85b at 09:27:00 could have introduced a memory leak via the logging change, though the commit is small and no other metrics support this.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders depends on payments, inventory, and notifications, but dependency_up is 1.00 and no other service anomalies were observed, making this unlikely.",
+  "created_by": "single"
+ }
+]

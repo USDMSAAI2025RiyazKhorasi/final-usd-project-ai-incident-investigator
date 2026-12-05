@@ -1,0 +1,108 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The earliest anomaly is payments latency_p95 departed from normal (up) at 16:27:15 with normal 0.122 and now 7.33.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:19:48.565401Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r1\\raw\\scan_anomalies-00c3e9fa3608ae0b.json",
+   "raw_hash": "00c3e9fa3608ae0b5b5fb16b0f7aa03e959d3be2268bc0cae6b038c07d8ea783",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Orders logs show 15x ERROR first 16:27:55 last 16:30:05: payments: upstream timeout (5s), confirming payments is the upstream failure source.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:19:51.866125Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r1\\raw\\search_logs-fb864c3fa4e41047.json",
+   "raw_hash": "fb864c3fa4e41047e9e9ffe3586e752c7927fcde35fbc82beb365449d3035265",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Payments logs show 13x WARN first 16:28:10 last 16:30:15: backlog growing: 306 requests queued, indicating payments became overwhelmed after the initial latency spike.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:19:50.430575Z",
+   "data_start": "2026-10-12T16:25:00Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r1\\raw\\search_logs-8d2ef4661d00e900.json",
+   "raw_hash": "8d2ef4661d00e900bb945fee7d45150eede340d8b9c64e530d914154db10c6d7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "list_deploys shows the most recent payments release d-856 was on 2026-10-10 09:25:00, which is hours before the incident and not immediately preceding it.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:19:52.289584Z",
+   "data_start": "2026-10-09T16:30:17Z",
+   "data_end": "2026-10-12T16:30:17Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-040\\r1\\raw\\list_deploys-f34243e408e568af.json",
+   "raw_hash": "f34243e408e568afd34e7ef8580da3d6ffc4170c75f96106f2b13eac21e01538",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

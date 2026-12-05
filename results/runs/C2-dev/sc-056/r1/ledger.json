@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The db_query_p95 values remain within normal bounds and show no sustained departure, so the connection pool saturation was not caused by a database performance degradation; instead, the pool limit was hit directly, which is consistent with resource exhaustion rather than a slow-query root cause."
+ }
+]

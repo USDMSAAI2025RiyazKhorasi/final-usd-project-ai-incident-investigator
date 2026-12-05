@@ -1,0 +1,23 @@
+id: sc-095
+family: cpu_saturation|inventory|concurrent_anomaly
+split: test
+fault: cpu_saturation
+target: inventory
+noise: concurrent_anomaly
+difficulty: hard
+intensity: low
+onset_offset_s: 81
+alert_name: HighLatency
+alert_service: inventory
+held_out_fault: false
+seed: 2061452147
+ground_truth:
+  root_cause_service: inventory
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:process_cpu_seconds_total
+  correct_fix:
+    action: restart
+    target: inventory
+  relevant_runbooks:
+  - runbook:inventory-cpu_saturation

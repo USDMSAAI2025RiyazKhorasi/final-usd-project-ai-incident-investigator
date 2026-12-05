@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool around 01:55:55, causing cascading latency and errors that spread to gateway by 01:58:45.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "A slow query or lock on the orders postgres instance caused the db_pool to spike and orders latency to rise, triggering downstream gateway impact.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "A recent configuration change reduced the orders database connection pool size, leading to pool exhaustion and the observed latency spike.",
+  "created_by": "supervisor"
+ }
+]

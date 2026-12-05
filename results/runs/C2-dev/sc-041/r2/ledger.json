@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e4",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e16",
+  "resolved_by_critic": "The absence of ALL+ log lines for memory, CPU, timeout, error, or latency in payments does not rule out resource exhaustion, because the queue depth warning and GC pause in e1 are direct log evidence of pressure, and the verifier-rejected e15 already established that no explicit OOM or CPU saturatio"
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The log explicitly shows a 401 Unauthorized from the bank API due to an expired token, which is a credential_failure, not a generic dependency_unavailable outage, so h1 is directly contradicted by the evidence."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e8",
+  "resolved_by_critic": "dependency_up being 1.00 indicates the bank endpoint is reachable, so the failure is not a network or availability issue but an authentication problem, which again contradicts h1."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e9",
+  "resolved_by_critic": "The 10-second lead in orders error_rate is within normal measurement or clock skew variance and does not override the direct log evidence of a bank token expiration in payments at 19:27:20."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e13",
+  "resolved_by_critic": "The release at 19:27:13 was an ops credential rotation, which directly links the error surge to a credential change rather than a generic dependency outage."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e14",
+  "resolved_by_critic": "The commit only rolled the token reference back to v6 without altering timeouts or retries, so the root cause is the token version itself being invalid, not a code or config change in the service."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e18",
+  "resolved_by_critic": "This contradiction actually supports the view that orders is a secondary symptom of payments failure, not the root cause, and therefore does not overturn the h1 hypothesis that payments is the root cause."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e19",
+  "resolved_by_critic": "This contradiction supports the view that gateway is a secondary symptom of orders slowness or failure, and therefore does not overturn the h1 hypothesis that payments is the root cause."
+ }
+]

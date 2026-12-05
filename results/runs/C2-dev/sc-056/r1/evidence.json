@@ -1,0 +1,483 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 6x ERROR 'could not acquire connection: pool timeout after 30000ms (size=20)' from 08:53:45 to 08:54:15 and 29x INFO POST /orders/{id} 200 35ms from 08:51:00 to 08:54:25, confirming db_pool_in_use saturation in orders.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:39:56.364998Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\search_logs-55af56dc1365ae85.json",
+   "raw_hash": "55af56dc1365ae85f7224ac0dab461df93a515356d6a3e7a93ba990576623777",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows 'could not acquire connection: pool timeout after 30000ms (size=20)' errors in the orders service, directly supporting the claim that the orders service exhausted its database connection pool.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "The same 6x ERROR lines show pool timeout after 30000ms with size=20, which is consistent with a sudden query degradation or lock/contention event causing the connection pool to saturate.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:39:56.364998Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\search_logs-55af56dc1365ae85.json",
+   "raw_hash": "55af56dc1365ae85f7224ac0dab461df93a515356d6a3e7a93ba990576623777",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show a direct transition from normal order request latencies to connection pool timeout errors in the orders service, which aligns with the hypothesis of database performance degradation causing connection pool saturation.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No deployment, restart, or code-change related log lines were found in the orders service logs during the incident window.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T08:39:56.364998Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\search_logs-55af56dc1365ae85.json",
+   "raw_hash": "55af56dc1365ae85f7224ac0dab461df93a515356d6a3e7a93ba990576623777",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show connection pool timeout errors in the orders service, which is consistent with a code change holding database connections and exhausting the pool.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders db_query_p95 normal 0.024 now 0.020 max 0.028 min 0.017 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:40:00.152684Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\query_metrics-f1837097ba9d7772.json",
+   "raw_hash": "f1837097ba9d77724087ed634e7d92f02195f37ff39f645ce6e9b81285fc542f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The p95 query latency for the orders service remained consistently low (around 0.02 seconds) throughout the incident period, which contradicts the hypothesis of a sudden degradation in PostgreSQL queries causing the connection pool to saturate.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The earliest anomaly at 08:53:00 is orders db_pool_in_use up to 20.00, while gateway and orders error_rate/latency_p95 only departed at 08:53:45, so a sudden database query degradation did not precede the pool saturation.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:39:59.410299Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows a sharp increase in orders' db_pool_in_use from 4.39 to 20.00 starting at 08:53:00, which directly indicates connection pool saturation consistent with a database performance degradation in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use jumped from normal 4.39 to 20.00 at 08:53:00, matching the resource_exhaustion claim.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:40:00.569545Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\query_metrics-f2daec57996ddea1.json",
+   "raw_hash": "f2daec57996ddea119a26ff572dbc4ad98643084219456c24f0c515bddcadd2c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows the orders service's db_pool_in_use metric jumping from a normal value of 4.39 to 20.00, directly supporting the claim that the orders service exhausted its database connection pool.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders error_rate rose from normal 0.002 to 0.131 at 08:53:45, consistent with orders slowing after pool exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T08:40:00.944109Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\query_metrics-ba1e173d4d198955.json",
+   "raw_hash": "ba1e173d4d1989555d91a158a4138da6e19c855160f5d6ee90904916ef2266a1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The error_rate in the orders service spiked from a normal 0.002 to 0.131, which is consistent with the orders service experiencing resource exhaustion and subsequent latency and error rate increases as described in the hypothesis.",
+  "precedes_symptom": false
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows orders depends on postgres and is called by gateway, so orders database connection pool exhaustion would propagate to gateway as errors and slowness.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:39:52.389608Z",
+   "data_start": "2026-10-17T08:53:57Z",
+   "data_end": "2026-10-17T08:53:57Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\get_alert-03f270886978cc22.json",
+   "raw_hash": "03f270886978cc2271bb15e7f26846b536775e1f9967fe73ccde95be6f441a03",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The alert only indicates high latency in the orders service but provides no information about resource exhaustion, database connection pool usage, or the causal chain described in the hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The orders service has one release in the last 72 hours (d-f30 at 2026-10-15 01:51:00, commit 9431a6beac by s.okafor, 'fix: handle empty cart') which could have introduced a code change affecting database access patterns.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:39:52.390832Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['fix: handle empty cart', '72', '2026']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit diff only shows app/handlers/cart.py (+9 -2) with no details of database connection pool settings or query logic changes provided in the tool output.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:39:52.406881Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a sharp increase in db_pool_in_use for the orders service starting at 08:53:00, followed by increased error_rate and latency_p95 in both orders and gateway at 08:53:45, which aligns with the hypothesis that resource exhaustion in orders caused the downstream gateway impact.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "list_deploys for orders in the last 72 hours shows only one release at 2026-10-15 01:51:00 (d-f30), and no other releases or restarts are recorded before 08:53:00.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T08:39:52.389608Z",
+   "data_start": "2026-10-17T08:53:57Z",
+   "data_end": "2026-10-17T08:53:57Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\get_alert-03f270886978cc22.json",
+   "raw_hash": "03f270886978cc2271bb15e7f26846b536775e1f9967fe73ccde95be6f441a03",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['72', '15', '01']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_commit_diff for 9431a6beac shows the change is only in app/handlers/cart.py (+9 -2) with message 'fix: handle empty cart', which does not appear to modify database connection pool settings or query patterns.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:39:52.390832Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['fix: handle empty cart', '9431', '9']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The only orders release d-f30 at 01:51:00 is a small cart handler fix, and the service graph shows orders depends on postgres but no evidence of a sudden query degradation or lock event is present in the available data.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:39:52.406881Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['01']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The diff for commit 9431a6beac is a minor cart empty-cart fix in app/handlers/cart.py (+9 -2), which does not introduce a new query or transaction pattern that would hold connections and exhaust the pool.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:39:54.318217Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['9431', '9', '2']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use jumped from normal 4.39 to 20.00 at 08:53:00, and gateway error_rate rose from 0.002 to 0.310 and latency_p95 from 0.112 to 3.59 at 08:53:45, consistent with orders exhausting its pool and then causing downstream impact.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:40:15.642451Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a sharp increase in db_pool_in_use in the orders service starting at 08:53:00, followed by increased error_rate and latency_p95 in both orders and gateway starting at 08:53:45, which aligns with the hypothesis that orders exhausted its database connection pool and caused downstrea",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use departed from normal (up) at 08:53:00 with max 20.00 and min 2.95, confirming a sudden spike to the pool limit rather than a gradual climb.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:40:16.246877Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\query_metrics-f2daec57996ddea1.json",
+   "raw_hash": "f2daec57996ddea119a26ff572dbc4ad98643084219456c24f0c515bddcadd2c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows the orders service's db_pool_in_use metric spiking from a normal value of 4.39 to 20.00, directly supporting the claim that the service exhausted its database connection pool.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e17",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No db_query_p95 or lock wait metrics are shown in the anomaly scan as departing from normal at or before 08:53:00, and the db_pool_in_use spike at 08:53:00 preceded any database performance metric departure, making a database performance event an unlikely true trigger.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:40:15.642451Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\scan_anomalies-bde6b0e94ca61b0e.json",
+   "raw_hash": "bde6b0e94ca61b0e07f78b7cc1cf162f479fba89201ecc9cbd374e15be7bc20b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows a sharp increase in orders' db_pool_in_use from 4.39 to 20.00 starting at 08:53:00, which directly indicates connection pool saturation consistent with a database performance issue in the orders service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "The d-f30 release for orders is commit 9431a6beac by s.okafor on 2026-10-15 01:51:00 with the message 'fix: handle empty cart' and only touches app/handlers/cart.py (+9 -2).",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:40:19.096085Z",
+   "data_start": "2026-10-14T08:54:27Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\list_deploys-992868a017de1ee1.json",
+   "raw_hash": "992868a017de1ee1da2b6f5a7e0652de4df78bc202a587489cab7d298ebcf682",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The list_deploys data shows a code change in the orders service at 2026-10-15T01:51:00Z with message 'fix: handle empty cart', which is a recent code change in the orders service that could have introduced a query or transaction pattern holding connections and causing pool exhaustion.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e19",
+  "agent": "changes",
+  "hypothesis_id": "h3",
+  "claimed": "supports",
+  "summary": "The diff of commit 9431a6beac shows a change in app/handlers/cart.py with +9 -2 lines, which is a code change in the orders service that could alter query patterns or transaction scope in the cart handler.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "9431a6beac"
+   },
+   "called_at": "2026-12-05T08:40:19.492353Z",
+   "data_start": "2026-10-17T08:51:00Z",
+   "data_end": "2026-10-17T08:54:27Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-056\\r1\\raw\\get_commit_diff-ea90cb2f4639678f.json",
+   "raw_hash": "ea90cb2f4639678f32186baf523c812868b6afaeec86dbe841bce7f947818019",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff only shows a small 'handle empty cart' fix in cart.py and does not indicate any query or transaction pattern that would hold connections and exhaust the pool.",
+  "precedes_symptom": null
+ }
+]

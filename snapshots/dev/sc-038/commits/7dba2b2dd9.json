@@ -1,0 +1,1 @@
+{"sha":"7dba2b2dd9","service":"gateway","author":"r.iyer","message":"feat: apply discount codes at checkout","files":[{"path":"app/handlers/checkout.py","additions":31,"deletions":4,"diff":"+    code = request.json['discount_code']"}]}

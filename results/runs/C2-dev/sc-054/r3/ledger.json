@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e5",
+  "resolved_by_critic": "While orders is on the critical call path, the evidence does not yet rule out that the high memory and latency in orders are themselves a downstream symptom of another service (such as payments or inventory) rather than the primary root cause."
+ }
+]

@@ -1,0 +1,289 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Alert HighErrorRate on payments fired at 08:17:45 UTC with payments 5xx ratio above 5% for 30s.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:06:54.941233Z",
+   "data_start": "2026-10-10T08:17:45Z",
+   "data_end": "2026-10-10T08:17:45Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\get_alert-21ccb7bae96196e5.json",
+   "raw_hash": "21ccb7bae96196e5261c8af4723d8616afa520b9f1a6f338fa53a7a0deda6f8f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments error_rate departed from normal (up) at 08:17:00 with normal 0.002 and now 0.195.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:06:55.254087Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\scan_anomalies-f63ae34bf76b66bb.json",
+   "raw_hash": "f63ae34bf76b66bbd3fa25b014bbdd0898f9d461e24144ae315c1b797393548c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Service graph shows orders calls payments, and payments depends on bank and calls no other service.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:06:55.643005Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments error_rate is now 0.195 with max 0.195 and min 0.000, departed at 08:17:00.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:06:56.307925Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\query_metrics-adcc1bf0cb5e7107.json",
+   "raw_hash": "adcc1bf0cb5e7107e41a4f28c2ea923d05d1580a9b1e9792ae4eef68dafe3387",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments latency_p95 is now 0.130 with max 0.157 and min 0.105, no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:06:56.693290Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\query_metrics-6e24d40e1be7d872.json",
+   "raw_hash": "6e24d40e1be7d872afe00f9618f4a423e356846cf0268ae8097c486c0a5fcdbf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments dependency_up is 1.00 with no sustained departure from normal, so the bank is reachable.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:06:57.032973Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\query_metrics-da28cd7a2a513bb0.json",
+   "raw_hash": "da28cd7a2a513bb08e11b2e0ca54e444c1b8b7760ee3248716449096bcc27be2",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs show 4x ERROR 'timeout after 50ms calling bank' from 08:17:05 to 08:18:00 and 4x ERROR 'POST /refund 500'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN"
+   },
+   "called_at": "2026-12-05T07:06:57.358641Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\search_logs-6bac095ca919553e.json",
+   "raw_hash": "6bac095ca919553e96bcf476bbed0cd5cfceeeb5450a8892a9d2c9a0b1551a45",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments had a release at 2026-10-10 08:16:54 titled 'config: tune outbound timeouts for bank'.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:06:57.865600Z",
+   "data_start": "2026-10-07T08:18:15Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\list_deploys-6937706bf7c76649.json",
+   "raw_hash": "6937706bf7c766490366c843fd888e2a17d8a74240658d63ae2c728c39549d74",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit 669a68b0c8 changed config/settings.yaml bank_timeout_ms from 2000 to 50.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "669a68b0c8"
+   },
+   "called_at": "2026-12-05T07:06:58.175464Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\get_commit_diff-d6e76b02cc8804f4.json",
+   "raw_hash": "d6e76b02cc8804f435f9a2ae284d77f91a15e99671b5b1a32f24f85fdcc4fa6f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders error_rate departed from normal (up) at 08:17:10 with normal 0.015 and now 0.115, after payments.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:06:58.522078Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\query_metrics-6ccd89b94eaed4cc.json",
+   "raw_hash": "6ccd89b94eaed4cc0446774000a1f09d0f4b4fca1549eb5b1d0503dcb54d68b6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders error_rate is now 0.115 with max 0.118 and min 0.012, consistent with being a downstream symptom.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:06:58.953535Z",
+   "data_start": "2026-10-10T08:15:00Z",
+   "data_end": "2026-10-10T08:18:15Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-032\\r3\\raw\\query_metrics-6ccd89b94eaed4cc.json",
+   "raw_hash": "6ccd89b94eaed4cc0446774000a1f09d0f4b4fca1549eb5b1d0503dcb54d68b6",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

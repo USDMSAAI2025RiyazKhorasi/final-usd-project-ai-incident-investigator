@@ -1,0 +1,52 @@
+# Preliminary investigation report: C2-sc-044-r3
+
+**Root cause:** resource exhaustion in **inventory**. inventory CPU spiked at 20:10:55, and because orders calls both payments and inventory, the inventory slowdown likely caused orders to slow down, which in turn made payments appear high-latency as a downstream symptom.
+
+**Gate:** needs_review  |  confidence: stated 0.35, agreement 1.00, evidence margin 4.00, calibrated 0.71
+
+## Hypotheses (ranked)
+1. resource_exhaustion in inventory (h1): inventory CPU spiked at 20:10:55, and because orders calls both payments and inventory, the inventory slowdown likely caused orders to slow down, which in turn made payments appear high-latency as a downstream symptom.
+2. dependency_unavailable in payments (h2): payments depends on bank, and its p95 latency jumped to 1.72s at 20:11:05 with a concurrent CPU rise at 20:13:30, suggesting the bank became slow or unreachable.
+3. database_performance in orders (h3): orders latency rose at 20:11:10 and its error rate spiked at 20:14:20 while depending on postgres, indicating a possible postgres query slowdown that propagated to payments and gateway.
+
+## Evidence
+- **e1** (logs, supports h1, usable): inventory logs show 7x WARN first 20:11:00 last 20:14:10 background job compaction running; CPU above 80%, and 1x WARN first 20:13:25 last 20:13:25 config reload skipped: no changes _[search_logs c6]_
+- **e2** (logs, supports h1, verifier: INSUFFICIENT): orders logs show 2x ERROR first 20:14:20 last 20:14:25 gave up on payments after upstream timeout, consistent with orders slowing down due to inventory _[search_logs c7]_
+- **e3** (logs, contradicts h3, verifier: IRRELEVANT): inventory logs contain no database connection errors, slow query logs, or timeout patterns in the 20:10:00 to 20:14:30 window _[search_logs c6]_
+- **e4** (logs, contradicts h3, verifier: SUPPORTS): orders logs contain no database connection errors, slow query logs, or timeout patterns in the 20:10:00 to 20:14:30 window; only an error at 20:14:20 about upstream timeout to payments _[search_logs c7]_
+- **e5** (logs, contradicts h1, verifier: IRRELEVANT): search_logs for inventory with query 'connection timeout slow query' returned no ALL+ log lines matching those terms _[search_logs c5]_
+- **e6** (logs, contradicts h3, verifier: IRRELEVANT): search_logs for orders with query 'postgres db connection' returned no ALL+ log lines matching those terms _[search_logs c8]_
+- **e7** (metrics, supports h1, usable): inventory cpu departed from normal (up) at 20:10:55 with normal 0.335 and now 0.811, and orders latency_p95 departed from normal (up) at 20:11:10 with normal 0.074 and now 1.43, which is after the inventory CPU spike. _[scan_anomalies c10]_
+- **e8** (metrics, supports h1, usable): orders error_rate departed from normal (up) at 20:14:20 with normal 0.002 and now 0.097, which is after the inventory CPU spike at 20:10:55 and after orders latency_p95 rose at 20:11:10. _[scan_anomalies c10]_
+- **e9** (metrics, supports h1, usable): inventory cpu (cores) normal 0.335 now 0.811 max 0.879 min 0.264 departed from normal (up) at 20:10:55. _[query_metrics c11]_
+- **e10** (metrics, supports h1, usable): orders latency_p95 (s) normal 0.074 now 1.43 max 1.45 min 0.064 departed from normal (up) at 20:11:10. _[query_metrics c12]_
+- **e11** (metrics, supports h1, verifier: SUPPORTS): orders error_rate (ratio) normal 0.002 now 0.097 max 0.100 min 0.000 departed from normal (up) at 20:14:20. _[query_metrics c13]_
+- **e12** (metrics, contradicts h2, verifier: SUPPORTS): payments latency_p95 departed from normal (up) at 20:11:05 with normal 0.162 and now 1.72, but payments cpu did not depart until 20:13:30 with normal 0.335 and now 0.781, and there is no bank dependency_up metric showing a departure, so the bank is not confirmed as the primary driver. _[scan_anomalies c10]_
+- **e13** (metrics, contradicts h2, verifier: SUPPORTS): The payments latency_p95 jump at 20:11:05 occurred before payments cpu rose at 20:13:30, and without a corresponding dependency_up anomaly for bank, the internal resource exhaustion in payments is a more likely explanation for the later CPU rise than a bank dependency failure. _[scan_anomalies c10]_
+- **e14** (changes, contradicts h1, values not found in raw result: ['20', '10', '55']): The service graph shows orders calls both payments and inventory, but inventory calls no other service and depends on postgres, so inventory CPU spike at 20:10:55 would not directly cause orders to slow down through a call path that also involves payments. _[get_service_graph c14]_
+- **e15** (changes, contradicts h1, values not found in raw result: ['55']): The only inventory release in the last 72 hours is d-03c at 2026-10-11 12:08:00 with commit b3c0ba0521, which only adds request id to logs in app/logging.py and is unlikely to cause a CPU spike at 20:10:55. _[list_deploys c15]_
+- **e16** (changes, contradicts h1, values not found in raw result: ['20', '10', '55']): The diff for commit b3c0ba0521 in app/logging.py is a small feat: add request id to logs change with +14 -3 lines, which cannot explain a CPU spike at 20:10:55. _[get_commit_diff c16]_
+- **e17** (changes, contradicts h2, verifier: IRRELEVANT): The only orders release in the last 72 hours is d-457 at 2026-10-11 19:08:00 with commit 7d26a7537f, a chore: bump dependencies change, which does not directly affect bank client behavior or p95 latency to bank. _[list_deploys c17]_
+- **e18** (changes, contradicts h2, values not found in raw result: ['72']): The service graph shows payments calls no other service and depends on bank, but the graph does not show any dependency on an external bank service beyond the abstract 'bank' dependency, and no bank release was listed for the last 72 hours. _[get_service_graph c14]_
+- **e19** (changes, contradicts h3, verifier: IRRELEVANT): The only inventory release in the last 72 hours is d-03c at 2026-10-11 12:08:00, which is unrelated to orders database performance at 20:11:10. _[list_deploys c15]_
+- **e20** (changes, contradicts h3, verifier: IRRELEVANT): The only orders release in the last 72 hours is d-457 at 2026-10-11 19:08:00 with commit 7d26a7537f, a chore: bump dependencies change, which is unlikely to cause a postgres query slowdown at 20:11:10. _[list_deploys c17]_
+- **e21** (metrics, contradicts h1, verifier: SUPPORTS): orders error_rate departed from normal (up) at 20:14:20, not immediately after the inventory CPU spike at 20:10:55. _[query_metrics c19]_
+- **e22** (metrics, supports h3, verifier: SUPPORTS): orders error_rate departed from normal (up) at 20:14:20, which is after the orders latency_p95 departure at 20:11:10 but still consistent with a database performance issue. _[query_metrics c19]_
+- **e23** (metrics, contradicts h1, verifier: SUPPORTS): orders latency_p95 departed from normal (up) at 20:11:10, which is 15 seconds after the inventory CPU spike at 20:10:55, not immediately after. _[query_metrics c20]_
+- **e24** (metrics, contradicts h1, verifier: SUPPORTS): The lead asked for orders latency_p95 between 20:10:55 and 20:11:10 to confirm immediate slowing after inventory CPU spike, but the only data point is the departure at 20:11:10, so no immediate spike is confirmed. _[query_metrics c20]_
+- **e25** (metrics, supports h3, usable): orders latency_p95 departed from normal (up) at 20:11:10, matching the h3 claim that orders latency rose at 20:11:10. _[query_metrics c20]_
+- **e26** (metrics, contradicts h1, values not found in raw result: ['15']): scan_anomalies shows inventory cpu went up at 20:10:55, but orders latency_p95 did not depart from normal until 20:11:10 (normal 0.074, now 1.43), with a 15-second gap, so orders did not slow immediately after the inventory CPU spike. _[scan_anomalies c22]_
+- **e27** (metrics, contradicts h1, verifier: SUPPORTS): scan_anomalies shows payments latency_p95 went up at 20:11:05 (normal 0.162, now 1.72), which is before orders latency_p95 at 20:11:10, contradicting the claim that inventory slowdown caused orders to slow down which then made payments appear high-latency as a downstream symptom. _[scan_anomalies c22]_
+- **e28** (metrics, contradicts h2, verifier: SUPPORTS): scan_anomalies shows payments latency_p95 went up at 20:11:05 with a concurrent CPU rise at 20:13:30, but there is no evidence of a dependency_unavailable in payments (bank) at that time; the departure is a latency spike, not an availability failure. _[scan_anomalies c22]_
+- **e29** (metrics, supports h3, usable): scan_anomalies shows orders latency_p95 went up at 20:11:10 (normal 0.074, now 1.43) and orders error_rate went up at 20:14:20 (normal 0.002, now 0.097), which is consistent with a database_performance issue in orders depending on postgres. _[scan_anomalies c22]_
+- **e30** (metrics, supports h1, usable): At 20:10:55 inventory cpu went up to 0.811 (normal 0.335), and at 20:11:05 payments latency_p95 went up to 1.72 (normal 0.162), which is after the inventory CPU spike but before orders latency rose at 20:11:10. _[scan_anomalies c25]_
+- **e31** (metrics, contradicts h2, verifier: SUPPORTS): At 20:11:05 payments latency_p95 went up to 1.72 (normal 0.162), which is before the orders latency_p95 rise at 20:11:10 to 1.43 (normal 0.074), so payments latency rose before orders latency, contradicting the claim that bank dependency caused the initial payments latency jump. _[scan_anomalies c25]_
+- **e32** (metrics, contradicts h3, verifier: SUPPORTS): At 20:11:10 orders latency_p95 went up to 1.43 (normal 0.074), which is after payments latency_p95 already rose to 1.72 at 20:11:05, and no error_rate departure for orders is recorded in the 20:10:55 to 20:11:10 window, contradicting the claim that orders database performance was the initial root cause. _[scan_anomalies c25]_
+
+## Proposed action
+None: confidence below the gate threshold. Needs human review.
+
+## Summary
+The hypothesis that inventory resource exhaustion caused the payments latency alert is undermined by the fact that payments latency rose at 20:11:05, before orders latency rose at 20:11:10, and there is a 15-second gap between the inventory CPU spike and orders latency departure. We need precise time-series data to resolve whether payments is a downstream symptom or an independent root cause.
+
+_Cost: 90533 tokens, 63 model calls, 25 tool calls, ₹1.2663, 38.1s_

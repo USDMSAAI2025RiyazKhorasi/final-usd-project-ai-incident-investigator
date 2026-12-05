@@ -1,0 +1,147 @@
+{
+  "investigation_id": "C1-sc-065-r1",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "payments",
+    "cause_type": "credential_failure",
+    "description": "The payments service started failing with bank 401 Unauthorized at 23:50:55 because a recent release rotated the bank API credentials to an invalid vault path (vault://bank/token/v6).",
+    "created_by": "single"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "payments",
+      "cause_type": "credential_failure",
+      "description": "The payments service started failing with bank 401 Unauthorized at 23:50:55 because a recent release rotated the bank API credentials to an invalid vault path (vault://bank/token/v6).",
+      "created_by": "single"
+    },
+    {
+      "id": "h2",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "Orders could be considered failing because its dependencies (payments, inventory, notifications) are slow or erroring, but this is a downstream symptom, not the root cause.",
+      "created_by": "single"
+    },
+    {
+      "id": "h3",
+      "service": "gateway",
+      "cause_type": "dependency_unavailable",
+      "description": "Gateway errors are caused by calling the failing orders service, making it a symptom rather than the root cause.",
+      "created_by": "single"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.98,
+    "self_consistency": 1.0,
+    "evidence_margin": 3.0,
+    "combined": 0.8023554598501154
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e1",
+    "e2",
+    "e3"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-f9b0f57e",
+    "idempotency_key": "dd5d36a96fd80863",
+    "action": "rollback",
+    "target": "payments",
+    "params": {
+      "to_deploy": "d-cf7"
+    },
+    "evidence_ids": [
+      "e1",
+      "e2",
+      "e3"
+    ],
+    "preconditions": {
+      "deploy_id": "d-e92",
+      "previous_deploy_id": "d-cf7",
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-05T09:06:34.519924Z",
+    "expires_at": "2026-12-05T09:21:34.519924Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The root cause is a credential_failure in the payments service: a release at 23:50:47 rotated the bank API token to an invalid vault path (v6), causing 401 Unauthorized errors from the bank starting at 23:50:55. This made payments error_rate spike to 0.302, which in turn caused orders and gateway to show high error rates as downstream symptoms.",
+  "timeline": [
+    {
+      "t": 0.615,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.796,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 1.003,
+      "kind": "tool",
+      "agent": "single",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.298,
+      "kind": "tool",
+      "agent": "single",
+      "what": "query_metrics"
+    },
+    {
+      "t": 2.527,
+      "kind": "tool",
+      "agent": "single",
+      "what": "search_logs"
+    },
+    {
+      "t": 2.866,
+      "kind": "tool",
+      "agent": "single",
+      "what": "list_deploys"
+    },
+    {
+      "t": 3.226,
+      "kind": "tool",
+      "agent": "single",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 6.009,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e1"
+    },
+    {
+      "t": 6.253,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e2"
+    },
+    {
+      "t": 6.487,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e3"
+    },
+    {
+      "t": 6.488,
+      "kind": "evidence",
+      "agent": "single",
+      "what": "e4"
+    }
+  ],
+  "outcome": null
+}

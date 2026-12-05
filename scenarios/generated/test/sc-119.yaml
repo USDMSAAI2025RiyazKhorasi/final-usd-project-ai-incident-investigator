@@ -1,0 +1,24 @@
+id: sc-119
+family: slow_query|inventory|concurrent_anomaly
+split: test
+fault: slow_query
+target: inventory
+noise: concurrent_anomaly
+difficulty: hard
+intensity: low
+onset_offset_s: 148
+alert_name: HighLatency
+alert_service: inventory
+held_out_fault: false
+seed: 6770264
+ground_truth:
+  root_cause_service: inventory
+  root_cause_type: database_performance
+  expected_evidence:
+  - metric:db_query_seconds
+  - log:slow query
+  correct_fix:
+    action: rollback
+    target: inventory
+  relevant_runbooks:
+  - runbook:inventory-slow_query

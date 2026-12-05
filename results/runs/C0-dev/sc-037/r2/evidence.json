@@ -1,0 +1,187 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The most recent gateway release d-c50 was deployed at 2026-10-11 19:18:37, 12 seconds before the error_rate departure at 19:18:45.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "gateway",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:18:00.181118Z",
+   "data_start": "2026-10-08T19:20:09Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r2\\raw\\list_deploys-1357a93859c9cfe5.json",
+   "raw_hash": "1357a93859c9cfe5b5c5703efdf96e15bd51b1aba2c07ec627e10e8c6615ef70",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit 0ec0342a77 by dev.patel on gateway added 'code = request.json['discount_code']' in app/handlers/checkout.py, which raises KeyError when the field is missing.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "0ec0342a77"
+   },
+   "called_at": "2026-12-05T07:18:01.518380Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r2\\raw\\get_commit_diff-20e4531cdabc66cb.json",
+   "raw_hash": "20e4531cdabc66cbf28f48471046c42dc38b7e179e850d8017934cc80deded9f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway error_rate departed from normal 0.002 to 0.152 at 19:18:45 UTC.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:17:48.485968Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r2\\raw\\scan_anomalies-2d8f654ebb944421.json",
+   "raw_hash": "2d8f654ebb94442169b1b1c755b278500a592efb1d905e39f5077147af524dfc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders error_rate remained at normal 0.002 with max 0.003, no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:17:51.300899Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r2\\raw\\query_metrics-445bbab61da75286.json",
+   "raw_hash": "445bbab61da752869ffc997833397f41fb085bb33f80ca1365ebd50d552c823a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "gateway latency_p95 remained at normal 0.143 with max 0.159, no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:17:55.995026Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r2\\raw\\query_metrics-5dde2a11073bf58a.json",
+   "raw_hash": "5dde2a11073bf58a0f4f5978ed91df9438b17820b467833aa20c28b8da80cda8",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "gateway cpu remained at normal 0.201 with max 0.243, no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T07:17:57.605541Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r2\\raw\\query_metrics-412ceb2cc5dde980.json",
+   "raw_hash": "412ceb2cc5dde98085ffb117f11bf04a98e30fc0720f198d47692caa7faf02bb",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "gateway memory remained at normal 175 with max 179, no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "gateway",
+    "metric": "memory"
+   },
+   "called_at": "2026-12-05T07:17:58.910267Z",
+   "data_start": "2026-10-11T19:17:00Z",
+   "data_end": "2026-10-11T19:20:09Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-037\\r2\\raw\\query_metrics-615fe9de850a3fd7.json",
+   "raw_hash": "615fe9de850a3fd7bb1e9fb1c6f53b857412c1fd1794b643227a4200f7999d08",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

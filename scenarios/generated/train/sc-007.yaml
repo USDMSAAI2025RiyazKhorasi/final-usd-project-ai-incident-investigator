@@ -1,0 +1,24 @@
+id: sc-007
+family: buggy_code_deploy|gateway|background_errors
+split: train
+fault: buggy_code_deploy
+target: gateway
+noise: background_errors
+difficulty: medium
+intensity: low
+onset_offset_s: 139
+alert_name: HighErrorRate
+alert_service: gateway
+held_out_fault: false
+seed: 505292287
+ground_truth:
+  root_cause_service: gateway
+  root_cause_type: code_change
+  expected_evidence:
+  - deploy:d-1cf
+  - log:Traceback
+  correct_fix:
+    action: rollback
+    target: gateway
+  relevant_runbooks:
+  - runbook:gateway-buggy_code_deploy

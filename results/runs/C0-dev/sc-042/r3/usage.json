@@ -1,0 +1,21 @@
+{
+ "llm_calls": 23,
+ "tokens_in": 134946,
+ "tokens_out": 15872,
+ "tokens": 150818,
+ "tool_calls": 21,
+ "cost_usd": 0.0,
+ "cost_inr": 2.060587,
+ "cost_currency": "INR",
+ "latency_s": 27.751,
+ "by_role": {
+  "single": {
+   "calls": 23,
+   "tokens": 150818
+  }
+ },
+ "config": "C0",
+ "provider": "sarvam",
+ "model": "sarvam-105b",
+ "error": "token budget 150000 exceeded"
+}

@@ -1,0 +1,129 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The payments release d-2ab at 2026-10-18 19:27:13 UTC by m.chen with commit bee472da4e performed 'ops: rotate bank API credentials', immediately preceding the anomaly.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {},
+   "called_at": "2026-12-05T08:56:34.823424Z",
+   "data_start": "2026-10-15T19:28:31Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r3\\raw\\list_deploys-4aac88de50a341c0.json",
+   "raw_hash": "4aac88de50a341c0c606f249fffdf750ffe26f763f965d1f70fef4ea835419e9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments logs show 14x ERROR with pattern 'bank API returned 401 Unauthorized: token expired' from first 19:27:20 to last 19:28:30.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "ERROR",
+    "query": "bank"
+   },
+   "called_at": "2026-12-05T08:56:35.521301Z",
+   "data_start": "2026-10-18T19:25:00Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r3\\raw\\search_logs-63206db4af17fd6e.json",
+   "raw_hash": "63206db4af17fd6e551f711241ebd450cf9a2d89c2e676fc52ae1d87ac5909ed",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies shows payments error_rate departed from normal (0.003 to 0.303) at 19:27:20 UTC, after the gateway and orders errors at 19:27:05 and 19:27:10.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:56:34.278994Z",
+   "data_start": "2026-10-18T19:25:00Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r3\\raw\\scan_anomalies-6e04072206da61a0.json",
+   "raw_hash": "6e04072206da61a0542d952b0ee9c58cc842b2d50bded0bab4bcc0ee6e5dd49b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_service_graph shows payments depends on bank and is called by orders, which is called by gateway, explaining the error spread.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:56:34.535716Z",
+   "data_start": "2026-10-18T19:25:00Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "payments dependency_up remained 1.00 with no sustained departure, indicating the bank API is reachable but credentials are rejected.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T08:56:35.211300Z",
+   "data_start": "2026-10-18T19:25:00Z",
+   "data_end": "2026-10-18T19:28:31Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-test\\sc-061\\r3\\raw\\query_metrics-e717a0d282d32270.json",
+   "raw_hash": "e717a0d282d322707fa8ecb5def97f3b765e3927f56d4fa3c2f87039fb06472d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,24 @@
+id: sc-017
+family: dependency_down|notifications|concurrent_anomaly
+split: train
+fault: dependency_down
+target: notifications
+noise: concurrent_anomaly
+difficulty: hard
+intensity: high
+onset_offset_s: 128
+alert_name: HighErrorRate
+alert_service: notifications
+held_out_fault: false
+seed: 2032093552
+ground_truth:
+  root_cause_service: notifications
+  root_cause_type: dependency_unavailable
+  expected_evidence:
+  - log:Connection refused
+  - metric:dependency_up
+  correct_fix:
+    action: restart
+    target: redis
+  relevant_runbooks:
+  - runbook:notifications-dependency_down

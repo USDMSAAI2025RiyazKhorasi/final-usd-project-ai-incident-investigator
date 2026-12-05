@@ -1,0 +1,160 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory cpu went up at 20:10:55 (normal 0.335, now 0.811).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:23:33.704691Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r3\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory logs show background job compaction running with CPU above 80% from 20:11:00 to 20:14:10.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN"
+   },
+   "called_at": "2026-12-05T07:23:40.240961Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r3\\raw\\search_logs-99dfa2e14a066f26.json",
+   "raw_hash": "99dfa2e14a066f26600221dcb97c7592f20ab9f58aed580b523c8a0052773206",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders latency_p95 went up at 20:11:10 (normal 0.074, now 1.43).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:23:34.145425Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r3\\raw\\query_metrics-f7b40fb1ca23b9fa.json",
+   "raw_hash": "f7b40fb1ca23b9fa521813b2fa40466470b0d365af17e23142bbeae330a5c7dc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments latency_p95 went up at 20:11:05 (normal 0.162, now 1.72).",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:23:33.940489Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r3\\raw\\query_metrics-1a872e3a8306c04f.json",
+   "raw_hash": "1a872e3a8306c04f2cc8a2e9e9f228cc52e97bc19a021f473b0c73cdf2f63743",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "payments logs show worker heartbeat delayed 745ms (CPU starved) from 20:12:45 to 20:14:25.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN"
+   },
+   "called_at": "2026-12-05T07:23:38.131136Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r3\\raw\\search_logs-c31f9e07006a45d1.json",
+   "raw_hash": "c31f9e07006a45d13f36c7db88619eaa3e0e820ee6db80a67195df41455363e1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "orders release d-457 at 2026-10-11 19:08:00 is just a dependency bump with no functional change.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:23:36.496121Z",
+   "data_start": "2026-10-10T20:14:30Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r3\\raw\\list_deploys-8193cc1f25ef86fa.json",
+   "raw_hash": "8193cc1f25ef86faf2151ebba8d93cbfa3f990448cb766778fdc0277574eca7d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

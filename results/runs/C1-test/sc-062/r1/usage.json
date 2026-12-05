@@ -1,0 +1,25 @@
+{
+ "llm_calls": 23,
+ "tokens_in": 37637,
+ "tokens_out": 3433,
+ "tokens": 41070,
+ "tool_calls": 13,
+ "cost_usd": 0.0,
+ "cost_inr": 0.54539,
+ "cost_currency": "INR",
+ "latency_s": 9.729,
+ "by_role": {
+  "single": {
+   "calls": 17,
+   "tokens": 36517
+  },
+  "verifier": {
+   "calls": 6,
+   "tokens": 4553
+  }
+ },
+ "config": "C1",
+ "provider": "sarvam",
+ "model": "sarvam-105b",
+ "error": null
+}

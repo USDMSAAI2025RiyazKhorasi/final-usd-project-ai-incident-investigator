@@ -1,0 +1,163 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_pool_in_use departed from normal (up to 20.00 from 4.88) at 16:01:35, well before the alert at 16:03:28.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:32:09.737216Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-057\\r3\\raw\\scan_anomalies-380686a781943d46.json",
+   "raw_hash": "380686a781943d468bf7b02d353886d19b71b654611a081dda988c16a1b07d80",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders db_query_p95 remained normal (0.012 from 0.011), indicating queries were fast and the pool was full due to held or leaked connections rather than slow queries.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T07:32:15.114312Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-057\\r3\\raw\\query_metrics-4ed62a6baae32aab.json",
+   "raw_hash": "4ed62a6baae32aabb6a9cb0f9a13930628db97a18c09aa99e2534a4f15667bfe",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders request_rate remained normal (38.90 from 36.86), ruling out a traffic surge as the cause of pool exhaustion.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "orders",
+    "metric": "request_rate"
+   },
+   "called_at": "2026-12-05T07:32:18.909173Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-057\\r3\\raw\\query_metrics-a6ee2bcc0fe99b73.json",
+   "raw_hash": "a6ee2bcc0fe99b73836c4e0dabc4aa8e31ca52aa3b3ffca893b654d27073d4b7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 3x ERROR 'db pool timeout: all 20 connections busy, waited 30s' first seen at 16:03:40.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "db",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:32:17.509112Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-057\\r3\\raw\\search_logs-14ffecfc82d8bcd0.json",
+   "raw_hash": "14ffecfc82d8bcd041cb8d8754218084d82684458b72f3ac47072cb83e416ffa",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "orders logs show 2x WARN 'connection reset by peer while reading response (recovered)' from 15:57:30 to 16:00:05, just before the pool began climbing.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "connection",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:32:24.167108Z",
+   "data_start": "2026-10-17T15:57:00Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-057\\r3\\raw\\search_logs-95fd255c387716af.json",
+   "raw_hash": "95fd255c387716af06328cc4ee746335d3270b9ec722e8fd8913dad36abbec7f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The only recent orders release d-69f (commit 69ebb728cb) only changed app/logging.py to add request IDs, which is unlikely to cause a connection pool leak.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:32:11.054668Z",
+   "data_start": "2026-10-14T16:03:58Z",
+   "data_end": "2026-10-17T16:03:58Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-057\\r3\\raw\\list_deploys-229a85c772d8fa6a.json",
+   "raw_hash": "229a85c772d8fa6a295370e8cefffd68e9b1686e29cc448f3d402e7fa322c82d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

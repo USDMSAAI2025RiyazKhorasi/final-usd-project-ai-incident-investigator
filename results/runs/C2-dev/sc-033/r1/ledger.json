@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e7",
+  "resolved_by_critic": "The config change in h1 is actually a config_change root cause, not a dependency_unavailable cause, and the 50ms timeout directly explains why the bank API appears unreachable and times out, so the two hypotheses are consistent rather than contradictory."
+ }
+]

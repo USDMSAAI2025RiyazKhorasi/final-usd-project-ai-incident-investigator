@@ -1,0 +1,112 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The 401 errors in h1 are actually evidence of a credential failure, not a generic dependency unavailability, so the log content directly refutes the dependency_unavailable label in h1."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e6",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e7",
+  "resolved_by_critic": "The metric 'dependency_up' may only track network reachability and not authentication failures, so a normal value does not rule out a credential_failure causing 401 errors."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e8",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e9",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e10",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e11",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e12",
+  "resolved_by_critic": "The config change in h1 is a token downgrade, not a connectivity or timeout change, which further disproves a dependency_unavailable root cause and points toward a config or code change in the upstream service."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e13",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e16",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e17",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e18",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e19",
+  "resolved_by_critic": "The normal dependency_up metric does not rule out a credential failure because a 401 Unauthorized is an authentication rejection that can occur while the host is reachable, and no authentication-specific health metrics were available to confirm the pattern."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e20",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e22",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e23",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e24",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e25",
+  "resolved_by_critic": "The absence of a 4xx authentication spike in the generic error_rate metric and the alignment of the payments error surge with the propagation timeline from gateway and orders confirm that payments is a downstream symptom, not the root cause."
+ },
+ {
+  "hypothesis_id": "h3",
+  "evidence_id": "e27",
+  "resolved_by_critic": null
+ }
+]

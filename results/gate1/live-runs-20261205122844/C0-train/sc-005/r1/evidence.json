@@ -1,0 +1,54 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "gateway logged \"Traceback (most recent call last): ~~~~~~~^^^^^^^^^^^^^^^^^ KeyError: 'discount_code'\" 633 times from 07:00:01",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway"
+   },
+   "called_at": "2026-12-05T07:01:35.535557Z",
+   "data_start": "2026-12-05T06:59:24.937000Z",
+   "data_end": "2026-12-05T07:01:11.794000Z",
+   "raw_ref": "results\\gate1\\live-runs-20261205122844\\C0-train\\sc-005\\r1\\raw\\search_logs-937e95265bc97bb8.json",
+   "raw_hash": "937e95265bc97bb84aec79e029920c50e2b189c6d62e6df7a96c1c1e25c08edc",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "release d-c6b on gateway at 06:59:59: feat: apply discount codes at checkout",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 1
+   },
+   "called_at": "2026-12-05T07:01:35.548574Z",
+   "data_start": "2026-12-05T06:01:11.794000Z",
+   "data_end": "2026-12-05T07:01:11.794000Z",
+   "raw_ref": "results\\gate1\\live-runs-20261205122844\\C0-train\\sc-005\\r1\\raw\\list_deploys-99de799e052d2f59.json",
+   "raw_hash": "99de799e052d2f598c27d9eebd39659b31fe5b115c8c06512853fad16a488b57",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

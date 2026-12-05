@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments began failing at 02:26:45 because the bank API became unreachable or slow, causing a spike in its 5xx error rate.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose at 02:27:05 as a downstream effect of payments failing, because orders calls payments and propagates those errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway error rate rose at 02:27:10 as a downstream effect of orders failing, because gateway calls orders and propagates those errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments began failing at 02:26:45 because the bank API returned 401 Unauthorized, indicating the service's credentials for the external bank API were rejected.",
+  "created_by": "logs"
+ }
+]

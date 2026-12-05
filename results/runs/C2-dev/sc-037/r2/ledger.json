@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e2",
+  "resolved_by_critic": "The zero matching lines in the orders log search directly contradict the hypothesis that orders experienced slow queries or connection-pool exhaustion, so the claim that orders caused the gateway 5xx surge is unsupported by the available evidence."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e6",
+  "resolved_by_critic": "The orders db_query_p95 metric shows no sustained departure from normal before 19:18:45, which directly contradicts the claim that orders' postgres queries slowed down and caused the gateway 5xx surge."
+ }
+]

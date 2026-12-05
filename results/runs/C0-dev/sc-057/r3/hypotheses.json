@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service exhausted its database connection pool of 20, causing p95 latency to spike and downstream gateway errors.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Connection reset by peer warnings on the database just before the pool exhaustion could indicate a transient database or network issue that led to connection mishandling.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The only recent orders release added request IDs to logs, which could have introduced a connection leak if the logging change opened database connections without proper cleanup.",
+  "created_by": "single"
+ }
+]

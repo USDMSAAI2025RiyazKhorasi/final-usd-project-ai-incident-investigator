@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The 401 Unauthorized from the bank is exactly the expected behavior when the rotated credential in commit 4ebcd101f3 became invalid, so the log error directly supports the dependency_unavailable root cause rather than contradicting it."
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e2",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e7",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h2",
+  "evidence_id": "e8",
+  "resolved_by_critic": null
+ }
+]

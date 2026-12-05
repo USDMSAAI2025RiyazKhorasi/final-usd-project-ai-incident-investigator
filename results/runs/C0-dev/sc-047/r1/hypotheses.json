@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications could not reach its redis dependency starting at 17:53:20, causing its own 5xx error rate to spike to 0.272.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "the most recent orders release at 10:51:00 or an earlier code change could have introduced a bug that caused orders to fail and propagate errors to notifications.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "the gateway release at 16:51:00 with commit 3f87b8fb66 could have introduced a regression that increased upstream error rates before the notification failure.",
+  "created_by": "single"
+ }
+]

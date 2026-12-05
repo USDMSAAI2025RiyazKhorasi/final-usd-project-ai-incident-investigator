@@ -1,0 +1,24 @@
+id: sc-056
+family: pool_exhausted|orders|unrelated_deploy
+split: dev
+fault: pool_exhausted
+target: orders
+noise: unrelated_deploy
+difficulty: medium
+intensity: high
+onset_offset_s: 72
+alert_name: HighLatency
+alert_service: orders
+held_out_fault: false
+seed: 105508922
+ground_truth:
+  root_cause_service: orders
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:db_pool_in_use
+  - log:pool timeout
+  correct_fix:
+    action: scale
+    target: orders
+  relevant_runbooks:
+  - runbook:orders-pool_exhausted

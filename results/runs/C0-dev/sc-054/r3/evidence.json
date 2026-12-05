@@ -1,0 +1,188 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders memory went up at 18:19:05 (normal 231, now 480), the earliest departure from normal.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:30:34.380539Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r3\\raw\\scan_anomalies-85524b6abf72d751.json",
+   "raw_hash": "85524b6abf72d751dfaa9057952f28811f9c30412871f85a0e824ed96a7e6313",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "orders logs show 5x WARN memory pressure: heap at 422MB, pause 854ms from 18:22:05 to 18:23:50.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "level": "WARN",
+    "query": ""
+   },
+   "called_at": "2026-12-05T07:30:36.336769Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r3\\raw\\search_logs-5083aa54e8634ea9.json",
+   "raw_hash": "5083aa54e8634ea971d44af98171b896801421f4ec0f8d1b03c06a659ecebe91",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "runbook memory-growth#39 states likely cause is a memory leak in the service (resource exhaustion).",
+  "provenance": {
+   "tool": "search_runbooks",
+   "args": {
+    "query": "orders memory pressure high memory"
+   },
+   "called_at": "2026-12-05T07:30:43.152538Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r3\\raw\\search_runbooks-a4a79c73961513ab.json",
+   "raw_hash": "a4a79c73961513ab5eacedcdc042cf3adc9f66e9cd5a30b059b00534accceae0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "list_deploys shows only one orders release in 72h at 2026-10-14 15:15:00, which is well before the 18:19:05 anomaly.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:30:35.067496Z",
+   "data_start": "2026-10-13T18:23:51Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r3\\raw\\list_deploys-bb582e86dbbbc359.json",
+   "raw_hash": "bb582e86dbbbc359036453f8f4c6238ee41dc0f6f4cafd0c250e557cfe9ce053",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments error_rate is normal at 0.032 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:30:38.823001Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r3\\raw\\query_metrics-93ebd97a81d1aebe.json",
+   "raw_hash": "93ebd97a81d1aebe52b0746c9479340bda1913b465eb362b89921c42cd6d4bc0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory error_rate is normal at 0.002 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:30:39.204465Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r3\\raw\\query_metrics-95f7cf666b441fed.json",
+   "raw_hash": "95f7cf666b441fed08da3bd64cc4c5272f73a37e356de5a3ff3ba4d5bc62c83f",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "notifications error_rate is normal at 0.002 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:30:39.513876Z",
+   "data_start": "2026-10-16T18:15:00Z",
+   "data_end": "2026-10-16T18:23:51Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-054\\r3\\raw\\query_metrics-54252e1a8b54c6c9.json",
+   "raw_hash": "54252e1a8b54c6c9995f907fd402eef63f36480bc3107643325f4e1383f3ac7b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

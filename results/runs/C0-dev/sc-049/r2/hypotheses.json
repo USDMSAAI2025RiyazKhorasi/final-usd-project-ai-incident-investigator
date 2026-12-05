@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "The notifications service cannot connect to its redis dependency, which started at 07:50:10 UTC and caused a 5xx error rate spike.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders error rate rose at 07:50:25 after notifications failed, but this is a downstream effect of the notifications failure.",
+  "created_by": "single"
+ }
+]

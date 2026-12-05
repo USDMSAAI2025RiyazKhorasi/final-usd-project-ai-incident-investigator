@@ -1,0 +1,107 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The most recent payments release d-d5c was deployed at 2026-10-10 22:09:15 UTC by dev.patel with message 'config: tune outbound timeouts for bank'.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:07:32.084078Z",
+   "data_start": "2026-10-07T22:10:47Z",
+   "data_end": "2026-10-10T22:10:47Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-034\\r3\\raw\\list_deploys-afe2269558302f5b.json",
+   "raw_hash": "afe2269558302f5b1c87e0d6b828036756778defa58a962cff2ce530f5d337da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The commit diff shows config/settings.yaml changed bank_timeout_ms from 2000 to 50.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "7fcdc9f79a"
+   },
+   "called_at": "2026-12-05T07:07:32.548608Z",
+   "data_start": "2026-10-10T22:07:00Z",
+   "data_end": "2026-10-10T22:10:47Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-034\\r3\\raw\\get_commit_diff-1ceec2b36daa3edd.json",
+   "raw_hash": "1ceec2b36daa3edd16f531d1c3919f4f6e5c3f8ebf408c068a84df29e77be08b",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Payments logs show 12x ERROR 'timeout after 50ms calling bank' from 22:09:45 to 22:10:45.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "payments",
+    "level": "WARN",
+    "query": "timeout"
+   },
+   "called_at": "2026-12-05T07:07:33.086515Z",
+   "data_start": "2026-10-10T22:07:00Z",
+   "data_end": "2026-10-10T22:10:47Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-034\\r3\\raw\\search_logs-35dac72c75c878c0.json",
+   "raw_hash": "35dac72c75c878c09a2cb4fddd1591d0c4db2d7f72874d2cbb3471a1d0c17562",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies shows payments error_rate went up at 22:09:25, before orders at 22:09:30 and gateway at 22:09:55.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:07:29.733878Z",
+   "data_start": "2026-10-10T22:07:00Z",
+   "data_end": "2026-10-10T22:10:47Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-034\\r3\\raw\\scan_anomalies-f2dbcb168b4fa928.json",
+   "raw_hash": "f2dbcb168b4fa92802c9ced2f44ba5b043bf642fc3c1a7a6a9c0592e825af601",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

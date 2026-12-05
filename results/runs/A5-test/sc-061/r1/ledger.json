@@ -1,0 +1,22 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e5",
+  "resolved_by_critic": null
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e6",
+  "resolved_by_critic": "The dependency_up metric only reports reachability, not authentication success, so a 1.00 value is consistent with a credential failure that still allows network connectivity."
+ },
+ {
+  "hypothesis_id": "h4",
+  "evidence_id": "e10",
+  "resolved_by_critic": "The diff to v6 may be a rollback or a misconfiguration that caused the token to be invalid, so the commit itself is the direct cause of the expired token rather than contradicting it."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": null
+ }
+]

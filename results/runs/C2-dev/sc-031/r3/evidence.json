@@ -1,0 +1,519 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "6x ERROR first 01:14:15 last 01:15:15: timeout after 50ms calling bank, and 4x ERROR first 01:14:30 last 01:15:10: POST /charge 500 101ms",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ERROR",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T07:09:33.240455Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\search_logs-a20aa17d31d7a1cc.json",
+   "raw_hash": "a20aa17d31d7a1cc47a4b05bf55629da41b61f38eea9004e3e857e3820a71d5a",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The logs show repeated 'timeout after 50ms calling bank' errors in the payments service starting at 01:14:15, directly supporting the hypothesis that payments failed due to an unreachable bank dependency.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for payments matching 'out of memory OR OOM OR connection pool OR exhausted'",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "out of memory OR OOM OR connection pool OR exhausted",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T07:09:34.266488Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\search_logs-e8d4aa170fa2ff34.json",
+   "raw_hash": "e8d4aa170fa2ff34d7f027635e41d81713cd9545f2a4165029167b4d944a9ca5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The search for out of memory, OOM, connection pool, or exhausted patterns in the payments service logs returned zero matched lines, directly contradicting the claim that payments ran out of a resource it owns.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for payments matching 'out of memory OR OOM OR connection pool OR exhausted'",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "out of memory OR OOM OR connection pool OR exhausted",
+    "service": "payments"
+   },
+   "called_at": "2026-12-05T07:09:34.266488Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\search_logs-e8d4aa170fa2ff34.json",
+   "raw_hash": "e8d4aa170fa2ff34d7f027635e41d81713cd9545f2a4165029167b4d944a9ca5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned no matching log lines for out of memory, OOM, connection pool, or exhausted in the payments service, so it provides no information about whether database performance issues caused the 5xx errors.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The scan_anomalies call c10 shows payments error_rate went up at 01:14:15 with no prior anomaly, but dependency_up in c13 shows payments dependency_up remained at 1.00 with no sustained departure from normal.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:09:38.215222Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\scan_anomalies-6a92a84f8eb655e7.json",
+   "raw_hash": "6a92a84f8eb655e7ab5f84a7464f97d4d80486b85a525929e0eb1a4c41ebe909",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['1.00']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The query_metrics call c11 for payments error_rate shows it departed at 01:14:15 to 0.310, but c12 shows latency_p95 only rose to 0.139 with no sustained departure, which is inconsistent with a typical dependency timeout causing high latency.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "error_rate"
+   },
+   "called_at": "2026-12-05T07:09:39.211203Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\query_metrics-b7293aabd2116046.json",
+   "raw_hash": "b7293aabd21160462cfd242643ef663e7cf8170e24161192b43f310759ffd003",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['0.139']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The query_metrics call c12 for payments latency_p95 shows no sustained departure from normal (max 0.149), contradicting the expectation that a bank dependency failure would cause elevated latency.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:09:39.535699Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\query_metrics-d79f0d5c482c41eb.json",
+   "raw_hash": "d79f0d5c482c41eb75efedb3e4deb8f7092735f5ae74082aacc93b4a491eefae",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The latency_p95 metric for the payments service shows normal and low values throughout the incident window, which does not indicate that the bank dependency became unreachable or unresponsive.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The query_metrics call c13 for payments dependency_up shows normal 1.00, now 1.00, max 1.00, min 1.00 with no sustained departure from normal, directly contradicting h1's claim that the bank dependency became unreachable around 01:14:15.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:09:40.058492Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\query_metrics-7fe834c468a41d10.json",
+   "raw_hash": "7fe834c468a41d10ebc327e7e46b295cb3366126430ed36286cd0c6a399b24a9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The dependency_up metric for the payments service shows a value of 1.00 (up) throughout the entire incident window including around 01:14:15, which directly contradicts the claim that the bank dependency became unreachable or unresponsive at that time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows payments depends on bank and is called by orders, with no internal service dependencies that could cause a 5xx surge.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:09:43.928616Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The payments release d-3b0 at 2026-10-10 01:14:05 is a config change to bank timeouts, deployed 10 seconds before the incident at 01:14:15.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:09:44.551036Z",
+   "data_start": "2026-10-07T01:15:20Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\list_deploys-e9a9d95fb06671dc.json",
+   "raw_hash": "e9a9d95fb06671dc1d159f5e2c11a926145108b651821b480bfd29304a43f37d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['15']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The diff for commit 0c623877a8 shows bank_timeout_ms changed from 2000 to 50 ms in config/settings.yaml, which would cause bank calls to time out quickly and appear unreachable.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "0c623877a8"
+   },
+   "called_at": "2026-12-05T07:09:45.767283Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\get_commit_diff-5f632df9a77baa96.json",
+   "raw_hash": "5f632df9a77baa96215df6c161368b22b614bcff26983ae42cf4979c09ded167",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The commit diff shows a configuration change that reduced the bank timeout from 2000ms to 50ms in the payments service, which is a config_change rather than a dependency_unavailable issue and would likely cause failures due to premature timeouts rather than the bank being unreachable.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The orders release d-7df at 2026-10-07 20:12:00 is unrelated, as it is more than 72 hours before the incident and only adds request id to logs.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:09:46.546151Z",
+   "data_start": "2026-10-07T01:15:20Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\list_deploys-71e3d9d7031e5977.json",
+   "raw_hash": "71e3d9d7031e59770e72b43a46e37f1422a73163f6d74e1de359897d35e7aa63",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data only shows a deploy in the orders service and contains no information about the payments service, its bank dependency, or any failure around 01:14:15.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows payments depends on bank and is called by orders, so a bank timeout would directly affect payments and then propagate to orders.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:09:51.318069Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows the static dependency structure and does not provide any data about the bank dependency being unreachable or payments failing at 01:14:15.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The payments release d-3b0 was deployed at 2026-10-10 01:14:05, which is 10 seconds before the incident start time of 01:14:15.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "payments",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:09:51.795360Z",
+   "data_start": "2026-10-07T01:15:20Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\list_deploys-e9a9d95fb06671dc.json",
+   "raw_hash": "e9a9d95fb06671dc1d159f5e2c11a926145108b651821b480bfd29304a43f37d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['15']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The diff for commit 0c623877a8 shows config/settings.yaml changed bank_timeout_ms from 2000 to 50, a config change that could cause bank dependency failures.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "0c623877a8"
+   },
+   "called_at": "2026-12-05T07:09:53.611580Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\get_commit_diff-5f632df9a77baa96.json",
+   "raw_hash": "5f632df9a77baa96215df6c161368b22b614bcff26983ae42cf4979c09ded167",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The commit reduced the bank timeout from 2000ms to 50ms, which is a config change that would make the service more likely to fail due to dependency unavailability rather than explaining why the bank dependency became unreachable in the first place.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Commit 0c623877a8 changed bank_timeout_ms from 2000 to 50 ms in config/settings.yaml, and release d-3b0 (commit 0c623877a8 by r.iyer) deployed at 2026-10-10 01:14:05, which is just before the incident at 01:14:15.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "0c623877a8"
+   },
+   "called_at": "2026-12-05T07:09:59.871273Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\get_commit_diff-5f632df9a77baa96.json",
+   "raw_hash": "5f632df9a77baa96215df6c161368b22b614bcff26983ae42cf4979c09ded167",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['2026', '10', '10']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "Release d-3b0 is the payments release at 2026-10-10 01:14:05 with commit 0c623877a8, confirming the bank_timeout_ms change was part of a broader config change in that release.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-05T07:10:00.352814Z",
+   "data_start": "2026-10-07T01:15:20Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\list_deploys-d00f7767aa6da250.json",
+   "raw_hash": "d00f7767aa6da2509e2c56445d8c3e49257931d1d177ae9600c11cff66483def",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a config change in the payments service at 01:14:05, which is just 10 seconds before the hypothesized failure time of 01:14:15, directly supporting the hypothesis that a configuration change caused the payments dependency to become unavailable.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e17",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows payments depends on bank and is called by orders, with no other service calls, so a bank dependency failure in payments would directly cause the 5xx surge at 01:14:15.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:10:00.706384Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5', '01', '14']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e18",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 01:14:15 payments error_rate went up from normal 0.002 to 0.310, which is consistent with a dependency becoming unavailable at that time.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:10:02.528611Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\scan_anomalies-6a92a84f8eb655e7.json",
+   "raw_hash": "6a92a84f8eb655e7ab5f84a7464f97d4d80486b85a525929e0eb1a4c41ebe909",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The payments service error rate increased from 0.002 to 0.310 starting at 01:14:15, which aligns with the hypothesis that payments began failing due to a dependency becoming unavailable at that time.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e19",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "payments calls no other service and depends on bank, so a bank dependency failure is on the direct call path to the payments service and can explain its 5xx surge at 01:14:15.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:10:02.234596Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5', '01', '14']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e20",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "The anomaly timeline shows no resource metric (cpu, memory, db_pool_in_use, disk_free) departed from normal at or before 01:14:15, so there is no evidence of resource exhaustion causing the payments error_rate spike at 01:14:15.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:10:02.528611Z",
+   "data_start": "2026-10-10T01:12:00Z",
+   "data_end": "2026-10-10T01:15:20Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-031\\r3\\raw\\scan_anomalies-6a92a84f8eb655e7.json",
+   "raw_hash": "6a92a84f8eb655e7ab5f84a7464f97d4d80486b85a525929e0eb1a4c41ebe909",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The data shows a sharp increase in error_rate for the payments service starting at 01:14:15, which aligns with the hypothesized root cause of resource exhaustion in payments at that exact time.",
+  "precedes_symptom": null
+ }
+]

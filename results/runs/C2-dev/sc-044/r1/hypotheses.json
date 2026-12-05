@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank dependency became unavailable or slow, causing payments latency to spike and orders to fail with high error rates.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "Inventory CPU spiked at 20:10:55, possibly exhausting a resource and causing downstream pressure on orders and payments.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing high latency and errors because it calls payments and inventory, and a failure in one of those dependencies is propagating up.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments experienced CPU starvation (worker heartbeat delayed 745ms) from 20:12:45 to 20:14:25, while bank calls remained successful with normal latency, suggesting the service itself ran out of CPU rather than the bank dependency being unavailable.",
+  "created_by": "logs"
+ }
+]

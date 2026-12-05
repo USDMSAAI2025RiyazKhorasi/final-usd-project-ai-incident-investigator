@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "database_performance",
+  "description": "payments database queries slowed starting at 23:01:20, causing its latency and CPU to spike, which then cascaded to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders database queries also slowed (latency_p95 up at 23:01:25), contributing to the error and latency cascade to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "payments CPU rose to 0.831 at 23:02:05, suggesting a resource exhaustion or runaway process that may have triggered the initial latency increase.",
+  "created_by": "supervisor"
+ }
+]

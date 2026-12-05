@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "resource_exhaustion",
+  "description": "Gateway ran out of a resource it owns (e.g., memory or CPU) at 05:21:10, causing its 5xx error rate to spike and triggering the alert.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' PostgreSQL queries became slow around 05:21:10, causing gateway to time out or receive errors when calling orders.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could not reach one of its dependencies (payments, inventory, or notifications) at 05:21:10, causing downstream errors that propagated to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway's TypeError in app/pricing.py at 05:21:25 suggests a code change introduced a type mismatch in the pricing module, which then caused 500 errors on /checkout and /cart shortly after, making this the most likely root cause.",
+  "created_by": "logs"
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The most recent gateway release d-895 introduced a discount code feature that changed pricing logic, causing a TypeError in app/pricing.py line 41 and a spike in 5xx errors starting at 12:13:25.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders could be experiencing slow database queries causing downstream gateway errors, but no latency or error departure was observed.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "Payments depends on bank and could be unreachable, but dependency_up is 1.00 with no error departure.",
+  "created_by": "single"
+ }
+]

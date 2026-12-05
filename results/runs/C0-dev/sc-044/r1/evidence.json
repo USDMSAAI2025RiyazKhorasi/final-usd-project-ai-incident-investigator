@@ -1,0 +1,129 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory cpu departed from normal (up) at 20:10:55 with normal 0.335 now 0.811 max 0.879 min 0.264.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:23:03.092544Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r1\\raw\\scan_anomalies-d24fc6508bc4e897.json",
+   "raw_hash": "d24fc6508bc4e89727896bec6f58b01fb119dcc005d939a00e857454ad58e0cf",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory logs show 7x WARN 'background job compaction running; CPU above 80%' from first 20:11:00 to last 20:14:10.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "",
+    "service": "inventory"
+   },
+   "called_at": "2026-12-05T07:23:13.945218Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r1\\raw\\search_logs-05360eb0adc76c2f.json",
+   "raw_hash": "05360eb0adc76c2f4142c45965febe67b963570a209286549b0e276c0827ea5c",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory latency_p95 normal 0.068 now 0.067 max 0.079 min 0.052 with no sustained departure, consistent with runbook note that background jobs can raise CPU without user-facing slowness in the same service.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:23:09.411382Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r1\\raw\\query_metrics-fc05fb4bc57a06a2.json",
+   "raw_hash": "fc05fb4bc57a06a2a577415021433ab6c9cd8bc697cf99c14f9da6e7619e40a1",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "orders latency_p95 departed at 20:11:10 which is after inventory cpu at 20:10:55, and orders calls inventory so the slowness propagates downstream.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:23:03.501975Z",
+   "data_start": "2026-10-13T20:08:00Z",
+   "data_end": "2026-10-13T20:14:30Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r1\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "payments latency_p95 departed at 20:11:05 but payments has no service calls and its dependency_up is normal 1.00, so it is a symptom not the root cause.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-05T07:23:02.799780Z",
+   "data_start": "2026-10-13T20:14:00Z",
+   "data_end": "2026-10-13T20:14:00Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-044\\r1\\raw\\get_alert-224201caaa521020.json",
+   "raw_hash": "224201caaa521020fd5563ab24996c47881f51457175f95d690fb8d1422ee868",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "inventory's database query p95 latency spiked to 1.82s at 05:01:25 due to slow postgres queries, causing downstream orders and gateway latency.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could appear slow because it calls inventory, but this is a symptom of inventory's database performance issue.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "inventory",
+  "cause_type": "resource_exhaustion",
+  "description": "inventory could be out of memory or CPU, but db_pool_in_use and no other resource metrics show sustained departure.",
+  "created_by": "single"
+ }
+]

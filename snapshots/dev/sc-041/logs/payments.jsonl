@@ -1,0 +1,149 @@
+{"ts": "2026-10-12T23:00:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 55ms", "trace_id": "ff4b004f330285bf"}
+{"ts": "2026-10-12T23:00:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 103ms", "trace_id": "935fc95dfa995505"}
+{"ts": "2026-10-12T23:00:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 114ms", "trace_id": "95361a0d936dd482"}
+{"ts": "2026-10-12T23:00:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 120ms", "trace_id": "7e24aedd16084770"}
+{"ts": "2026-10-12T23:00:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 69ms", "trace_id": "ecf8a5b8621e3ca4"}
+{"ts": "2026-10-12T23:00:20.150Z", "service": "payments", "level": "WARN", "message": "slow request to /health took 840ms", "trace_id": "aac9ef8ee29ef073"}
+{"ts": "2026-10-12T23:00:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 111ms", "trace_id": "c3f582c3666322e3"}
+{"ts": "2026-10-12T23:00:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 85ms", "trace_id": "9b4353575734b3b2"}
+{"ts": "2026-10-12T23:00:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 105ms", "trace_id": "706c334e5dcc0a6f"}
+{"ts": "2026-10-12T23:00:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 62ms", "trace_id": "8e6e976df5c1084c"}
+{"ts": "2026-10-12T23:00:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 85ms", "trace_id": "83ccb38cc03ebb3d"}
+{"ts": "2026-10-12T23:00:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 110ms", "trace_id": "4dd9d8d2a3702da3"}
+{"ts": "2026-10-12T23:00:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 68ms", "trace_id": "fceeadfb48692459"}
+{"ts": "2026-10-12T23:01:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 136ms", "trace_id": "bb871596aa06f1b5"}
+{"ts": "2026-10-12T23:01:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 122ms", "trace_id": "159dee3e7704bfb9"}
+{"ts": "2026-10-12T23:01:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 60ms", "trace_id": "1732f41ca66f66bd"}
+{"ts": "2026-10-12T23:01:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 172ms", "trace_id": "c17d97750d6df61a"}
+{"ts": "2026-10-12T23:01:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 228ms", "trace_id": "91e6777200e127d8"}
+{"ts": "2026-10-12T23:01:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 280ms", "trace_id": "8f733cd1ca2acf46"}
+{"ts": "2026-10-12T23:01:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 365ms", "trace_id": "b826854fcff39575"}
+{"ts": "2026-10-12T23:01:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 477ms", "trace_id": "9253a9b34d256aae"}
+{"ts": "2026-10-12T23:01:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 549ms", "trace_id": "16c51612edff2664"}
+{"ts": "2026-10-12T23:01:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 693ms", "trace_id": "ec30fbd8dac0d7ac"}
+{"ts": "2026-10-12T23:01:45.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 171 exceeds limit 200", "trace_id": "e3e9d7a9f0a21573"}
+{"ts": "2026-10-12T23:01:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 695ms", "trace_id": "8d925016492337e2"}
+{"ts": "2026-10-12T23:01:50.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 182 exceeds limit 200", "trace_id": "254d1af80a99710e"}
+{"ts": "2026-10-12T23:01:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1148ms", "trace_id": "703bdaa2bc4b56bb"}
+{"ts": "2026-10-12T23:02:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 562ms", "trace_id": "e5f2d39a1af7d2e5"}
+{"ts": "2026-10-12T23:02:00.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 204 exceeds limit 200", "trace_id": "c1c032f6394acb4d"}
+{"ts": "2026-10-12T23:02:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 1062ms", "trace_id": "f405aec68fd4a7f1"}
+{"ts": "2026-10-12T23:02:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 855ms", "trace_id": "13c6142cb829e5cd"}
+{"ts": "2026-10-12T23:02:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 1280ms", "trace_id": "1c190c0ce209e818"}
+{"ts": "2026-10-12T23:02:15.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 237 exceeds limit 200", "trace_id": "4f044829ff1b9ee1"}
+{"ts": "2026-10-12T23:02:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 1623ms", "trace_id": "4ef7d57348980696"}
+{"ts": "2026-10-12T23:02:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1062ms", "trace_id": "9f0ee9b7f8c8c02b"}
+{"ts": "2026-10-12T23:02:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1514ms", "trace_id": "f4bfdbb71def697c"}
+{"ts": "2026-10-12T23:02:30.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 271 exceeds limit 200", "trace_id": "a27712cc8a5bd8fc"}
+{"ts": "2026-10-12T23:02:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1064ms", "trace_id": "9e2ebbba750dfeb8"}
+{"ts": "2026-10-12T23:02:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1629ms", "trace_id": "fb093f1adaa471d8"}
+{"ts": "2026-10-12T23:02:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2131ms", "trace_id": "e6e46b14db1750f9"}
+{"ts": "2026-10-12T23:02:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1706ms", "trace_id": "645cb6cccc02a730"}
+{"ts": "2026-10-12T23:02:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1792ms", "trace_id": "44eda38d64a2b757"}
+{"ts": "2026-10-12T23:03:00.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1598ms", "trace_id": "5eb3abad5c0a498a"}
+{"ts": "2026-10-12T23:03:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1500ms", "trace_id": "16fdf60e4fa3c701"}
+{"ts": "2026-10-12T23:03:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1462ms", "trace_id": "b36ec2ff80598ee0"}
+{"ts": "2026-10-12T23:03:10.150Z", "service": "payments", "level": "WARN", "message": "GC pause 476ms", "trace_id": "b57f4f285e57a6cf"}
+{"ts": "2026-10-12T23:03:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2217ms", "trace_id": "173a525fe3e95a62"}
+{"ts": "2026-10-12T23:03:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2063ms", "trace_id": "7e5b5a666ea6d153"}
+{"ts": "2026-10-12T23:03:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3076ms", "trace_id": "891e676ac320cd78"}
+{"ts": "2026-10-12T23:03:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2321ms", "trace_id": "3a8bffac824fe00a"}
+{"ts": "2026-10-12T23:03:30.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 404 exceeds limit 200", "trace_id": "bee736531c9ff637"}
+{"ts": "2026-10-12T23:03:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 1776ms", "trace_id": "97f834a547ba97e2"}
+{"ts": "2026-10-12T23:03:35.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 415 exceeds limit 200", "trace_id": "59d0bbc87b007a76"}
+{"ts": "2026-10-12T23:03:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 3121ms", "trace_id": "c18f88e796027db2"}
+{"ts": "2026-10-12T23:03:40.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 426 exceeds limit 200", "trace_id": "1725c03ebac1762a"}
+{"ts": "2026-10-12T23:03:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2989ms", "trace_id": "467316554e9246e5"}
+{"ts": "2026-10-12T23:03:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2710ms", "trace_id": "f53c80411a5a739b"}
+{"ts": "2026-10-12T23:03:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4163ms", "trace_id": "52eca93d8ae235bb"}
+{"ts": "2026-10-12T23:03:55.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 460 exceeds limit 200", "trace_id": "e2d1558d2ebe682b"}
+{"ts": "2026-10-12T23:04:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3212ms", "trace_id": "fad21a9491f4c759"}
+{"ts": "2026-10-12T23:04:00.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 471 exceeds limit 200", "trace_id": "65ebe53f0c63a65b"}
+{"ts": "2026-10-12T23:04:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2841ms", "trace_id": "2959ac08ff22a718"}
+{"ts": "2026-10-12T23:04:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2391ms", "trace_id": "b2aa92f963acf210"}
+{"ts": "2026-10-12T23:04:10.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 493 exceeds limit 200", "trace_id": "d3e51ae8c2dff24f"}
+{"ts": "2026-10-12T23:04:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4017ms", "trace_id": "305cb8f896dd4979"}
+{"ts": "2026-10-12T23:04:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 1991ms", "trace_id": "4a12694863dde309"}
+{"ts": "2026-10-12T23:04:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2671ms", "trace_id": "0d7c91f7d7555ac9"}
+{"ts": "2026-10-12T23:04:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4185ms", "trace_id": "e9df0a69e0f0bbcc"}
+{"ts": "2026-10-12T23:04:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2510ms", "trace_id": "44cbd54ad2ae5250"}
+{"ts": "2026-10-12T23:04:35.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "b317beb8b38e78c8"}
+{"ts": "2026-10-12T23:04:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2266ms", "trace_id": "121dee0e6976a0cd"}
+{"ts": "2026-10-12T23:04:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 3173ms", "trace_id": "7e5dc4638f4977ed"}
+{"ts": "2026-10-12T23:04:50.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4436ms", "trace_id": "dde2096fa535dba0"}
+{"ts": "2026-10-12T23:04:50.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "42ab2f29ee329a6e"}
+{"ts": "2026-10-12T23:04:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4136ms", "trace_id": "9a66eebfba868045"}
+{"ts": "2026-10-12T23:05:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2414ms", "trace_id": "f67c579ed3305796"}
+{"ts": "2026-10-12T23:05:00.150Z", "service": "payments", "level": "WARN", "message": "cache miss ratio above 20% for 1m", "trace_id": "3976db856b0db232"}
+{"ts": "2026-10-12T23:05:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4070ms", "trace_id": "c2203b8f742e17b9"}
+{"ts": "2026-10-12T23:05:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2177ms", "trace_id": "1b528fb1f662f6c9"}
+{"ts": "2026-10-12T23:05:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4097ms", "trace_id": "774e411403a96661"}
+{"ts": "2026-10-12T23:05:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4146ms", "trace_id": "608835c85ec628a2"}
+{"ts": "2026-10-12T23:05:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2953ms", "trace_id": "e8eee62a1e153fe4"}
+{"ts": "2026-10-12T23:05:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3916ms", "trace_id": "ba5fab3975dd9dad"}
+{"ts": "2026-10-12T23:05:30.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "8f338c512bf53f98"}
+{"ts": "2026-10-12T23:05:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4225ms", "trace_id": "e576cd2a3d9cd9ca"}
+{"ts": "2026-10-12T23:05:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4598ms", "trace_id": "dbc701315db41831"}
+{"ts": "2026-10-12T23:05:40.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "5af4eb2237cbfc80"}
+{"ts": "2026-10-12T23:05:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4226ms", "trace_id": "b8a72f8e47812a02"}
+{"ts": "2026-10-12T23:05:45.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "d9b33eb82a95772e"}
+{"ts": "2026-10-12T23:05:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 3448ms", "trace_id": "3389391addabd5b4"}
+{"ts": "2026-10-12T23:05:50.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "aa3fa87071e9195c"}
+{"ts": "2026-10-12T23:05:55.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4278ms", "trace_id": "414009f9fd431ea2"}
+{"ts": "2026-10-12T23:06:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3786ms", "trace_id": "1f331ca28f4f07b8"}
+{"ts": "2026-10-12T23:06:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2236ms", "trace_id": "4aa905c7977435c4"}
+{"ts": "2026-10-12T23:06:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 3052ms", "trace_id": "dc09876a71972d4b"}
+{"ts": "2026-10-12T23:06:15.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2501ms", "trace_id": "10200377cf4f54ad"}
+{"ts": "2026-10-12T23:06:20.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2044ms", "trace_id": "b6d3096379df9ac7"}
+{"ts": "2026-10-12T23:06:20.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "8117b43435e441d9"}
+{"ts": "2026-10-12T23:06:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4157ms", "trace_id": "fd99b12b08f35540"}
+{"ts": "2026-10-12T23:06:25.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "6f39ed49e96ff706"}
+{"ts": "2026-10-12T23:06:30.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2124ms", "trace_id": "59ffb03de433b971"}
+{"ts": "2026-10-12T23:06:35.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4510ms", "trace_id": "b9c7529a3ef753e0"}
+{"ts": "2026-10-12T23:06:35.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "5d1b801354d06f4f"}
+{"ts": "2026-10-12T23:06:40.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2819ms", "trace_id": "660e2d180d7b2bc9"}
+{"ts": "2026-10-12T23:06:40.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "c126b168dad30ca1"}
+{"ts": "2026-10-12T23:06:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2602ms", "trace_id": "d5e262897277e952"}
+{"ts": "2026-10-12T23:06:45.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "d9fd7f6e357d1417"}
+{"ts": "2026-10-12T23:06:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2682ms", "trace_id": "db95d90f2a260578"}
+{"ts": "2026-10-12T23:06:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4024ms", "trace_id": "7341c6cb69f9285d"}
+{"ts": "2026-10-12T23:07:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2347ms", "trace_id": "b9342899486920da"}
+{"ts": "2026-10-12T23:07:05.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 3481ms", "trace_id": "a1560bc070684b06"}
+{"ts": "2026-10-12T23:07:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4297ms", "trace_id": "2e8850ab9373780a"}
+{"ts": "2026-10-12T23:07:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4481ms", "trace_id": "892dce4d44edb8df"}
+{"ts": "2026-10-12T23:07:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2921ms", "trace_id": "8eb67b8594f9c2af"}
+{"ts": "2026-10-12T23:07:20.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "132cc2c13128caeb"}
+{"ts": "2026-10-12T23:07:25.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4530ms", "trace_id": "562456c5376eace0"}
+{"ts": "2026-10-12T23:07:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2833ms", "trace_id": "30c6466f4cbbecbc"}
+{"ts": "2026-10-12T23:07:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2220ms", "trace_id": "e17bbb5e6f440787"}
+{"ts": "2026-10-12T23:07:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 4254ms", "trace_id": "25e6cb86ec98f94d"}
+{"ts": "2026-10-12T23:07:45.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3875ms", "trace_id": "716957e1c6896815"}
+{"ts": "2026-10-12T23:07:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2444ms", "trace_id": "282fde743c54c319"}
+{"ts": "2026-10-12T23:07:50.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "f90a8c400c5ce192"}
+{"ts": "2026-10-12T23:07:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3431ms", "trace_id": "987876fd648dad6b"}
+{"ts": "2026-10-12T23:08:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2805ms", "trace_id": "9f8a454a5af1849b"}
+{"ts": "2026-10-12T23:08:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3824ms", "trace_id": "d404085dd7a7e615"}
+{"ts": "2026-10-12T23:08:10.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4596ms", "trace_id": "108ab78d915e5c6b"}
+{"ts": "2026-10-12T23:08:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 4548ms", "trace_id": "6143cc14560fcdf1"}
+{"ts": "2026-10-12T23:08:15.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "a42fd23a2edcec0f"}
+{"ts": "2026-10-12T23:08:20.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2387ms", "trace_id": "6bb06ab77331c58d"}
+{"ts": "2026-10-12T23:08:20.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "b0d97d8d34ee0eba"}
+{"ts": "2026-10-12T23:08:25.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 1859ms", "trace_id": "00da63dc9d5bb72c"}
+{"ts": "2026-10-12T23:08:25.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "2d71579892e1da01"}
+{"ts": "2026-10-12T23:08:30.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3427ms", "trace_id": "706a1e9e1bc37a15"}
+{"ts": "2026-10-12T23:08:30.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "56706c4e65e45c4d"}
+{"ts": "2026-10-12T23:08:35.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2701ms", "trace_id": "0c99c01a5e198627"}
+{"ts": "2026-10-12T23:08:35.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "3d81f69e3b6c00e8"}
+{"ts": "2026-10-12T23:08:40.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 3824ms", "trace_id": "2104ccb7307b2a32"}
+{"ts": "2026-10-12T23:08:45.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 3469ms", "trace_id": "2d52d00cac375230"}
+{"ts": "2026-10-12T23:08:45.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "12eef95aee57ae0d"}
+{"ts": "2026-10-12T23:08:50.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2986ms", "trace_id": "0cf155c1f09e12a9"}
+{"ts": "2026-10-12T23:08:50.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "6465b4b210dd5e58"}
+{"ts": "2026-10-12T23:08:55.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2856ms", "trace_id": "860cb3fefcea64d2"}
+{"ts": "2026-10-12T23:08:55.150Z", "service": "payments", "level": "WARN", "message": "connection reset by peer while reading response (recovered)", "trace_id": "310e8463f9a4ef05"}
+{"ts": "2026-10-12T23:09:00.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3380ms", "trace_id": "b460095006073321"}
+{"ts": "2026-10-12T23:09:05.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 3339ms", "trace_id": "8f9f73baa997d635"}
+{"ts": "2026-10-12T23:09:05.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "f65c8aa2b2e78fc8"}
+{"ts": "2026-10-12T23:09:10.000Z", "service": "payments", "level": "INFO", "message": "POST /refund 200 2284ms", "trace_id": "aa1c1b7b9356519e"}
+{"ts": "2026-10-12T23:09:10.150Z", "service": "payments", "level": "WARN", "message": "request queue depth 500 exceeds limit 200", "trace_id": "6a9a7594fe7a905b"}
+{"ts": "2026-10-12T23:09:15.000Z", "service": "payments", "level": "INFO", "message": "POST /charge 200 2422ms", "trace_id": "889aab193fe4ea3c"}

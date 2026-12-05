@@ -1,0 +1,160 @@
+[
+ {
+  "id": "e1",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "scan_anomalies showed payments latency_p95 departed from normal (0.136 to 4.66) at 06:15:15, the earliest anomaly before gateway and orders.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T07:21:42.613136Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r2\\raw\\scan_anomalies-444664006d3894df.json",
+   "raw_hash": "444664006d3894df9259c80e061368914674e0053413ef1f43884dea80178237",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "get_service_graph shows payments depends on bank and is called by orders, which is called by gateway, establishing the call path.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T07:21:42.985371Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for payments dependency_up showed normal 1.00 with no sustained departure, indicating the bank API is reachable but likely slow.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "dependency_up"
+   },
+   "called_at": "2026-12-05T07:21:43.629397Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r2\\raw\\query_metrics-c9c8920aaba46bc0.json",
+   "raw_hash": "c9c8920aaba46bc091e5477f751d634f96f16a1b079a1becf63a5cf17f391ebe",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs on gateway showed 14x ERROR 'orders: upstream timeout (5s)' first seen at 06:16:20, linking gateway errors to orders timeouts.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "gateway",
+    "level": "ERROR",
+    "query": "5xx"
+   },
+   "called_at": "2026-12-05T07:21:45.728879Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r2\\raw\\search_logs-979b5b71cb8c3e91.json",
+   "raw_hash": "979b5b71cb8c3e91cd5ff613b654a749da82d8993f2bef37dae91413a69f3562",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "search_logs on orders showed 12x ERROR 'payments: upstream timeout (5s)' first seen at 06:16:55, confirming orders times out when calling payments.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "error",
+    "service": "orders"
+   },
+   "called_at": "2026-12-05T07:21:47.702737Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r2\\raw\\search_logs-2adc9589d8666dc6.json",
+   "raw_hash": "2adc9589d8666dc65442d6b903093614b26103b4b9733a33877686842464e454",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "single",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "query_metrics for payments latency_p95 showed normal 0.136, now 4.66, departed at 06:15:15.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "payments",
+    "metric": "latency_p95"
+   },
+   "called_at": "2026-12-05T07:21:54.660466Z",
+   "data_start": "2026-10-13T06:13:00Z",
+   "data_end": "2026-10-13T06:18:38Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C0-dev\\sc-042\\r2\\raw\\query_metrics-7fbbb7ee32423fae.json",
+   "raw_hash": "7fbbb7ee32423fae17ee2ae61215acde59b0aaa1863ac2e6db39958a06a739a7",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": "unchecked",
+  "verdict": "SUPPORTS",
+  "verdict_reason": "not verified",
+  "precedes_symptom": null
+ }
+]

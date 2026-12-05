@@ -1,0 +1,146 @@
+{"ts": "2026-10-30T04:45:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 29ms", "trace_id": "1ba4204044bfcfad"}
+{"ts": "2026-10-30T04:45:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 33ms", "trace_id": "dd2a8e508ab1f9ba"}
+{"ts": "2026-10-30T04:45:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 28ms", "trace_id": "bf95c1510be63fad"}
+{"ts": "2026-10-30T04:45:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 33ms", "trace_id": "e57af2196d355e07"}
+{"ts": "2026-10-30T04:45:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 40ms", "trace_id": "5588ca651ea41583"}
+{"ts": "2026-10-30T04:45:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 33ms", "trace_id": "7f622ed9b7aa98a3"}
+{"ts": "2026-10-30T04:45:25.150Z", "service": "notifications", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "0e10d88e163a576d"}
+{"ts": "2026-10-30T04:45:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 25ms", "trace_id": "b288c85ed5fd90df"}
+{"ts": "2026-10-30T04:45:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 27ms", "trace_id": "1a2978177d65b420"}
+{"ts": "2026-10-30T04:45:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "bcde2eb9424f4990"}
+{"ts": "2026-10-30T04:45:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 46ms", "trace_id": "b8d62a176258e72e"}
+{"ts": "2026-10-30T04:45:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 44ms", "trace_id": "0b7f82a18dd709e5"}
+{"ts": "2026-10-30T04:45:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 44ms", "trace_id": "46511ce5fbe9e6b3"}
+{"ts": "2026-10-30T04:46:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 57ms", "trace_id": "e7be8ef7787b14c4"}
+{"ts": "2026-10-30T04:46:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 54ms", "trace_id": "670177464865adb4"}
+{"ts": "2026-10-30T04:46:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 54ms", "trace_id": "a2ff14d10128b884"}
+{"ts": "2026-10-30T04:46:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 56ms", "trace_id": "3346390c373c4949"}
+{"ts": "2026-10-30T04:46:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 42ms", "trace_id": "f83c5d96288fa97d"}
+{"ts": "2026-10-30T04:46:20.150Z", "service": "notifications", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "28cea363cf2ec133"}
+{"ts": "2026-10-30T04:46:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 41ms", "trace_id": "d153bf7ace5d36f1"}
+{"ts": "2026-10-30T04:46:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 27ms", "trace_id": "7dd8e9b1d518c4c2"}
+{"ts": "2026-10-30T04:46:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 28ms", "trace_id": "da58cb610bf24ba8"}
+{"ts": "2026-10-30T04:46:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 61ms", "trace_id": "eb9d7f5d3ddb25df"}
+{"ts": "2026-10-30T04:46:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 40ms", "trace_id": "083f66e4e72ad582"}
+{"ts": "2026-10-30T04:46:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 48ms", "trace_id": "d585c9eea4b3509c"}
+{"ts": "2026-10-30T04:46:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 45ms", "trace_id": "e36c3afec40cffa1"}
+{"ts": "2026-10-30T04:46:55.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "5e00d43090903a8e"}
+{"ts": "2026-10-30T04:47:00.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 52ms", "trace_id": "bcb4a00a8b3f145a"}
+{"ts": "2026-10-30T04:47:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 55ms", "trace_id": "b7e5cabb71653aea"}
+{"ts": "2026-10-30T04:47:05.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "5cb67e4fb215b98c"}
+{"ts": "2026-10-30T04:47:10.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 51ms", "trace_id": "f923e162e3b69919"}
+{"ts": "2026-10-30T04:47:10.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "cd2a2617d221ce2f"}
+{"ts": "2026-10-30T04:47:15.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 42ms", "trace_id": "cd53c1f4f0627b22"}
+{"ts": "2026-10-30T04:47:15.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "14a667817b37c54a"}
+{"ts": "2026-10-30T04:47:20.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 38ms", "trace_id": "05498fd814356583"}
+{"ts": "2026-10-30T04:47:25.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 47ms", "trace_id": "6d42fff3af131697"}
+{"ts": "2026-10-30T04:47:25.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "44fe030357adff75"}
+{"ts": "2026-10-30T04:47:30.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 34ms", "trace_id": "14bc35a72871ead9"}
+{"ts": "2026-10-30T04:47:30.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "d5f9aa24f61e268d"}
+{"ts": "2026-10-30T04:47:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 32ms", "trace_id": "d3199e68505bf948"}
+{"ts": "2026-10-30T04:47:40.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 47ms", "trace_id": "d3493f8642345e9c"}
+{"ts": "2026-10-30T04:47:40.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "b4df4f330fac52ef"}
+{"ts": "2026-10-30T04:47:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 51ms", "trace_id": "da4eebfd43328479"}
+{"ts": "2026-10-30T04:47:45.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "748babc58b5c53df"}
+{"ts": "2026-10-30T04:47:50.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 43ms", "trace_id": "042d1613473bddea"}
+{"ts": "2026-10-30T04:47:55.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 48ms", "trace_id": "8f5cf0423618fc91"}
+{"ts": "2026-10-30T04:47:55.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "49e9ccfe4d651763"}
+{"ts": "2026-10-30T04:48:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 23ms", "trace_id": "9e8afa37934a3223"}
+{"ts": "2026-10-30T04:48:00.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "9d552aece1980aa1"}
+{"ts": "2026-10-30T04:48:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 24ms", "trace_id": "b8fc1ca4e2238fdd"}
+{"ts": "2026-10-30T04:48:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 43ms", "trace_id": "b743f38b1ba456b2"}
+{"ts": "2026-10-30T04:48:10.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "dfddefa0f5d300e0"}
+{"ts": "2026-10-30T04:48:15.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 45ms", "trace_id": "48729afd57b23550"}
+{"ts": "2026-10-30T04:48:15.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "56a2ca2eaaba5e14"}
+{"ts": "2026-10-30T04:48:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 50ms", "trace_id": "9c56f8a250ca8010"}
+{"ts": "2026-10-30T04:48:20.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "68bc57864231a11d"}
+{"ts": "2026-10-30T04:48:25.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 34ms", "trace_id": "60ae58710dd01e13"}
+{"ts": "2026-10-30T04:48:25.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "791dd214eedcca04"}
+{"ts": "2026-10-30T04:48:30.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 22ms", "trace_id": "9c016659bc805bb2"}
+{"ts": "2026-10-30T04:48:35.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 55ms", "trace_id": "af61303f88a0ae08"}
+{"ts": "2026-10-30T04:48:35.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "a9c2cc5d58c7f999"}
+{"ts": "2026-10-30T04:48:40.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 35ms", "trace_id": "10bb68109ea3179a"}
+{"ts": "2026-10-30T04:48:40.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "b565bd1fdf1ea91c"}
+{"ts": "2026-10-30T04:48:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 38ms", "trace_id": "86462bdc8f125dca"}
+{"ts": "2026-10-30T04:48:45.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "4b8045a3e4639369"}
+{"ts": "2026-10-30T04:48:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 36ms", "trace_id": "0a437c51634e7d3f"}
+{"ts": "2026-10-30T04:48:50.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "f834d76ae5b106c0"}
+{"ts": "2026-10-30T04:48:55.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 56ms", "trace_id": "946078c8c04d3f94"}
+{"ts": "2026-10-30T04:48:55.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "459f9cfc43e01674"}
+{"ts": "2026-10-30T04:49:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 52ms", "trace_id": "e6eac7b88b826c94"}
+{"ts": "2026-10-30T04:49:05.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 52ms", "trace_id": "4149d557f590399b"}
+{"ts": "2026-10-30T04:49:05.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "8feeebd6f924a045"}
+{"ts": "2026-10-30T04:49:10.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "0ba52d3745da047c"}
+{"ts": "2026-10-30T04:49:10.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "6f8f72d28575f42c"}
+{"ts": "2026-10-30T04:49:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 36ms", "trace_id": "f7f31f9ffd037459"}
+{"ts": "2026-10-30T04:49:15.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "fe7a4255c93c4ec9"}
+{"ts": "2026-10-30T04:49:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 48ms", "trace_id": "56b834067f58d1d1"}
+{"ts": "2026-10-30T04:49:20.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "87a029140d0e83c7"}
+{"ts": "2026-10-30T04:49:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 53ms", "trace_id": "a5cf798af7df3c67"}
+{"ts": "2026-10-30T04:49:25.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "c2f847fac4188ca0"}
+{"ts": "2026-10-30T04:49:30.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 34ms", "trace_id": "8609a584704532ea"}
+{"ts": "2026-10-30T04:49:30.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "abe1f48aa523b270"}
+{"ts": "2026-10-30T04:49:35.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 42ms", "trace_id": "fc06e68e5912024c"}
+{"ts": "2026-10-30T04:49:35.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "a892bcde59e46793"}
+{"ts": "2026-10-30T04:49:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 43ms", "trace_id": "241f25afc8966637"}
+{"ts": "2026-10-30T04:49:40.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "5f5b7d4f2431a49b"}
+{"ts": "2026-10-30T04:49:45.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 29ms", "trace_id": "2ae22e6c62e8818a"}
+{"ts": "2026-10-30T04:49:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 42ms", "trace_id": "6c6bc52e9f679a20"}
+{"ts": "2026-10-30T04:49:50.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "a6cc1d043f3107b5"}
+{"ts": "2026-10-30T04:49:55.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 35ms", "trace_id": "1147ca1cf14be00c"}
+{"ts": "2026-10-30T04:49:55.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "be6a4536fd5b8e64"}
+{"ts": "2026-10-30T04:50:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 64ms", "trace_id": "6783ca028b558cfa"}
+{"ts": "2026-10-30T04:50:00.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "3406f92988d3341c"}
+{"ts": "2026-10-30T04:50:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 25ms", "trace_id": "ed40a1b84971a0d7"}
+{"ts": "2026-10-30T04:50:05.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "0da7dbb454f93403"}
+{"ts": "2026-10-30T04:50:10.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 53ms", "trace_id": "09260c1e76f03872"}
+{"ts": "2026-10-30T04:50:10.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "d539303e8ea63419"}
+{"ts": "2026-10-30T04:50:15.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 27ms", "trace_id": "eaaaa006288e3085"}
+{"ts": "2026-10-30T04:50:15.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "90d346f9546dbc37"}
+{"ts": "2026-10-30T04:50:20.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 47ms", "trace_id": "ee831d04761cb3c1"}
+{"ts": "2026-10-30T04:50:20.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "6d453c56ff3f68f4"}
+{"ts": "2026-10-30T04:50:25.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 44ms", "trace_id": "4aa268bb07526e37"}
+{"ts": "2026-10-30T04:50:25.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "ffc9a5ffe42630e2"}
+{"ts": "2026-10-30T04:50:30.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 36ms", "trace_id": "afb9748478961afc"}
+{"ts": "2026-10-30T04:50:30.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "005de1837f78b439"}
+{"ts": "2026-10-30T04:50:35.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 35ms", "trace_id": "7b3c986c2a9b4550"}
+{"ts": "2026-10-30T04:50:35.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "f1e61c4899d41850"}
+{"ts": "2026-10-30T04:50:40.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 46ms", "trace_id": "9506e50dd2092d95"}
+{"ts": "2026-10-30T04:50:40.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "dc38d6c5d6f0bfa4"}
+{"ts": "2026-10-30T04:50:45.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 45ms", "trace_id": "7c5c3789482ce450"}
+{"ts": "2026-10-30T04:50:50.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 61ms", "trace_id": "7c29d051a30d38e9"}
+{"ts": "2026-10-30T04:50:50.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "dfb3fe7445de00f4"}
+{"ts": "2026-10-30T04:50:55.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 30ms", "trace_id": "d5be83549bd7c731"}
+{"ts": "2026-10-30T04:51:00.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 41ms", "trace_id": "d2c401c7e72b15d1"}
+{"ts": "2026-10-30T04:51:00.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "063644b1538257bf"}
+{"ts": "2026-10-30T04:51:05.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 24ms", "trace_id": "8fe2edc9f9f8c1ae"}
+{"ts": "2026-10-30T04:51:05.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "497054782e954b62"}
+{"ts": "2026-10-30T04:51:10.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 42ms", "trace_id": "cf0779c8bf90773e"}
+{"ts": "2026-10-30T04:51:10.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "68d967cdad7681d7"}
+{"ts": "2026-10-30T04:51:15.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 40ms", "trace_id": "d0861c9f789f429b"}
+{"ts": "2026-10-30T04:51:15.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "b66abefd17e5a5da"}
+{"ts": "2026-10-30T04:51:20.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 42ms", "trace_id": "59c39dbc2c58b7b1"}
+{"ts": "2026-10-30T04:51:20.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "41337ef698193373"}
+{"ts": "2026-10-30T04:51:25.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 23ms", "trace_id": "ed3f2eba28c36d54"}
+{"ts": "2026-10-30T04:51:25.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "1c885b1769f2b35f"}
+{"ts": "2026-10-30T04:51:30.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 28ms", "trace_id": "da30a2b012f45991"}
+{"ts": "2026-10-30T04:51:30.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "f735e00eafeafc0b"}
+{"ts": "2026-10-30T04:51:35.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 43ms", "trace_id": "1c3f9ec511e5b3be"}
+{"ts": "2026-10-30T04:51:35.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "ca12fb37ea74d2ba"}
+{"ts": "2026-10-30T04:51:40.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 44ms", "trace_id": "2e6a8e954a66b6dc"}
+{"ts": "2026-10-30T04:51:40.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "33ddbac1af464fb1"}
+{"ts": "2026-10-30T04:51:45.000Z", "service": "notifications", "level": "INFO", "message": "POST /sms 200 47ms", "trace_id": "be397a6b30015fb3"}
+{"ts": "2026-10-30T04:51:50.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 45ms", "trace_id": "60026875eaa14202"}
+{"ts": "2026-10-30T04:51:50.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "fa5a7bfde60eb531"}
+{"ts": "2026-10-30T04:51:55.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 46ms", "trace_id": "89b71c15bc5a4650"}
+{"ts": "2026-10-30T04:51:55.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "d7e097532f235bca"}
+{"ts": "2026-10-30T04:52:00.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 47ms", "trace_id": "88a9fc6f8fcd0335"}
+{"ts": "2026-10-30T04:52:00.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "cadabe51b934eb27"}
+{"ts": "2026-10-30T04:52:05.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 53ms", "trace_id": "63c98265f664ba84"}
+{"ts": "2026-10-30T04:52:10.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 42ms", "trace_id": "5cf34106c4197e28"}
+{"ts": "2026-10-30T04:52:10.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "b8d39a90524f59d5"}
+{"ts": "2026-10-30T04:52:15.000Z", "service": "notifications", "level": "ERROR", "message": "POST /email 500 42ms", "trace_id": "ad771f5f1e838bfe"}
+{"ts": "2026-10-30T04:52:20.000Z", "service": "notifications", "level": "INFO", "message": "POST /email 200 39ms", "trace_id": "d5e7883929215ffc"}
+{"ts": "2026-10-30T04:52:20.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "7a0186b1712c1820"}
+{"ts": "2026-10-30T04:52:25.000Z", "service": "notifications", "level": "ERROR", "message": "POST /sms 500 45ms", "trace_id": "59cf486ca44455de"}
+{"ts": "2026-10-30T04:52:25.150Z", "service": "notifications", "level": "ERROR", "message": "redis unavailable (Connection refused), falling back to retry queue", "trace_id": "1cf5e245e354e8b9"}

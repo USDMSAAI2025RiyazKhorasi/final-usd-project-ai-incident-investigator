@@ -1,0 +1,16 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The payments service had a config change that reduced bank_timeout_ms from 2000ms to 50ms, causing all bank calls to time out and produce 5xx errors starting at 01:14:15.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could be seen as affected because it calls payments, but the actual failure originates in payments.",
+  "created_by": "single"
+ }
+]

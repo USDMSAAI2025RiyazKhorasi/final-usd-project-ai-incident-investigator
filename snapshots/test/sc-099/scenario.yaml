@@ -1,0 +1,24 @@
+id: sc-099
+family: dependency_down|notifications|unrelated_deploy
+split: test
+fault: dependency_down
+target: notifications
+noise: unrelated_deploy
+difficulty: medium
+intensity: low
+onset_offset_s: 179
+alert_name: HighErrorRate
+alert_service: notifications
+held_out_fault: false
+seed: 224635839
+ground_truth:
+  root_cause_service: notifications
+  root_cause_type: dependency_unavailable
+  expected_evidence:
+  - log:Connection refused
+  - metric:dependency_up
+  correct_fix:
+    action: restart
+    target: redis
+  relevant_runbooks:
+  - runbook:notifications-dependency_down

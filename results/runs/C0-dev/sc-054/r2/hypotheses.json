@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "The orders service experienced a memory leak or heap growth starting at 18:19:05, causing memory to rise from a normal 231MB to 480MB with no corresponding increase in CPU, request rate, or database query latency.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "A configuration change in a prior release (e.g., the 15:15:00 dependency bump or an earlier settings refactor) could have introduced a memory leak, though no new config was deployed at the time of the incident.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The 15:15:00 commit c972058552 (bump dependencies) or an earlier code change could have introduced a memory regression, but the anomaly started hours later with no other service affected.",
+  "created_by": "single"
+ }
+]

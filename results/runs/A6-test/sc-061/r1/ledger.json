@@ -1,0 +1,7 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The metric 'dependency_up' may reflect a health-check probe to a different endpoint or a cached status that did not capture the specific bank token authentication failure, so a 1.00 value does not rule out a credential-level unavailability causing 401 errors."
+ }
+]

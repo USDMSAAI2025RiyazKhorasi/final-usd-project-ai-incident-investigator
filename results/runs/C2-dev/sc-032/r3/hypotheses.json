@@ -1,0 +1,37 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The payments service is unable to reach the bank external API, causing 5xx errors and a spike in its error rate at 08:17:00.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing elevated errors because it calls payments, which is failing, so the order error rate rose at 08:17:10 as a downstream effect.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error rate increased at 08:17:10 because it calls orders, which in turn is failing due to the payments dependency issue.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "The payments service error rate spiked to 0.195 at 08:17:00 with no corresponding dependency_up or latency_p95 degradation, suggesting a code or configuration change in a release caused the service to start returning errors to the bank API rather than a true dependency outage.",
+  "created_by": "metrics"
+ },
+ {
+  "id": "h5",
+  "service": "payments",
+  "cause_type": "config_change",
+  "description": "The bank_timeout_ms config was reduced from 2000 to 50 in release d-3d3 at 08:16:54, causing the payments service to fail to reach the bank external API and return 5xx errors starting at 08:17:00.",
+  "created_by": "changes"
+ }
+]

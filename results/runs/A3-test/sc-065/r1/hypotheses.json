@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments started failing at 23:50:55 because its bank dependency became unavailable, and this caused the downstream orders and gateway error spikes.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders error rate rose at 23:51:05 because it could not reach payments (or its own postgres), propagating the failure to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders database queries slowed or failed around 23:51, causing its own 5xx errors and the subsequent gateway error increase.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "code_change",
+  "description": "payments error_rate spiked at 23:50:55 despite dependency_up remaining at 1.00, suggesting a code or config change in payments itself rather than bank unavailability.",
+  "created_by": "metrics"
+ }
+]

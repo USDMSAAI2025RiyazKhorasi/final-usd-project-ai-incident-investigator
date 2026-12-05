@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "orders' postgres queries slowed down, causing gateway 5xx errors as it calls orders.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders ran out of database connections or memory, making it unresponsive to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders could not reach its postgres or one of its downstream services (payments, inventory, notifications), causing gateway to see 5xx.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "gateway has a TypeError in app/pricing.py at line 41 starting at 02:51:15 on POST /products, which is a code-level error in the gateway itself, not caused by orders or its dependencies.",
+  "created_by": "logs"
+ }
+]

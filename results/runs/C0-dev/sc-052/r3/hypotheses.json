@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The commit c270d104d7 in orders (feat: add request id to logs) introduced a memory leak in app/logging.py that caused memory to climb from 227MB to 502MB starting at 04:19:45.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "An independent memory leak or heap growth unrelated to the code change caused orders memory to exceed 85% of its limit.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "A failure in the postgres dependency caused orders to buffer data in memory and exhaust resources.",
+  "created_by": "single"
+ }
+]

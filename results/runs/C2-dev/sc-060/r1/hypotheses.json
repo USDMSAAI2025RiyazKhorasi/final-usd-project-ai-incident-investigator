@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "inventory",
+  "cause_type": "database_performance",
+  "description": "Inventory's PostgreSQL queries slowed down starting at 12:19:10, causing inventory latency to spike and propagating to orders and gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' own database queries may have also degraded, contributing to its latency and error rate after 12:19:30.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders may be experiencing timeouts or errors from one or more downstream dependencies (payments, inventory, notifications), but the earliest inventory database slowdown suggests inventory is the primary root cause.",
+  "created_by": "supervisor"
+ }
+]

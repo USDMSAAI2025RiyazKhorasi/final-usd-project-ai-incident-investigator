@@ -1,0 +1,291 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows orders calls inventory which depends on postgres, and inventory is on the call path to gateway, so inventory database performance issues can propagate to orders and gateway.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:13.459231Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call relationships and does not contain any timing, latency, or error data to support or contradict the claim that inventory's PostgreSQL queries slowed at 12:19:10.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for inventory matching 'database error connection pool timeout latency p95' were found, so there is no direct log evidence of database errors or connection pool exhaustion in inventory at that time.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "WARN",
+    "query": "database error connection pool timeout latency p95"
+   },
+   "called_at": "2026-12-05T08:45:13.882929Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\search_logs-65c35e468ffa485d.json",
+   "raw_hash": "65c35e468ffa485df9f420545f83d2df092dbdae2bcf68bca53cfc7601f014d0",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matched log lines for the inventory service, so it provides no information about database performance or query latency.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for inventory matching 'latency p95 query slow' were found, so there is no direct log evidence of query latency or p95 spikes in inventory logs.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "inventory",
+    "level": "ALL",
+    "query": "latency p95 query slow"
+   },
+   "called_at": "2026-12-05T08:45:15.999334Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\search_logs-afc6a1576b15654c.json",
+   "raw_hash": "afc6a1576b15654cf9d9e8ae577cd6169ede93cb67f9bb6021e4920e3ef35920",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The empty log result provides no information about whether inventory's PostgreSQL queries slowed at 12:19:10, so it cannot support or contradict the database_performance hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory latency_p95 went up at 12:19:10 (normal 0.066, now 1.88) and inventory db_query_p95 went up at 12:19:10 (normal 0.019, now 1.82), with orders latency_p95 going up at 12:19:30 and gateway latency_p95 at 12:19:50, matching the proposed propagation timeline.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-05T08:45:18.933528Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\scan_anomalies-411be37c4c82105d.json",
+   "raw_hash": "411be37c4c82105da8f53f062a78596e563b7bb381f659f0195199801c94e7da",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory's db_query_p95 latency spiked at 12:19:10, followed by inventory latency at the same time, then orders and gateway latency rising shortly after, matching the described propagation pattern.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "inventory db_pool_in_use (connections) normal 4.76 now 6.78 max 6.78 min 2.82 shows no sustained departure from normal, so resource exhaustion in the database connection pool is not supported.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_pool_in_use"
+   },
+   "called_at": "2026-12-05T08:45:20.373325Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\query_metrics-c006127e9090dd82.json",
+   "raw_hash": "c006127e9090dd8214c6f0032a1d76575beefcdc48c232ddb67d12e95312baf5",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c9",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The db_pool_in_use metric for inventory shows a rising trend in active database connections from around 4.68 to 6.78 between 12:17 and 12:21, which is consistent with database performance degradation and resource pressure in the inventory service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "inventory db_query_p95 (s) normal 0.019 now 1.82 max 1.82 min 0.014 departed from normal (up) at 12:19:10, confirming the database query slowdown.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "db_query_p95"
+   },
+   "called_at": "2026-12-05T08:45:20.622303Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\query_metrics-f9045b1bff189527.json",
+   "raw_hash": "f9045b1bff189527b86a506f46bf3445fd8760567a85ae2e2f8c556f892d749d",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows inventory's db_query_p95 latency spiking from a normal ~0.019s to 1.82s starting at 12:19:10, directly supporting the hypothesis that database performance degradation in inventory caused the incident.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "inventory cpu (cores) normal 0.201 now 0.192 max 0.234 min 0.162 shows no sustained departure from normal, so inventory is not under resource pressure.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "inventory",
+    "metric": "cpu"
+   },
+   "called_at": "2026-12-05T08:45:20.823645Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\query_metrics-f01be140de5ffdfe.json",
+   "raw_hash": "f01be140de5ffdfe8c40272669c2c1a74053a4a89819f45ad2b85d18b7021444",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The data shows normal CPU usage in the inventory service with no indication of resource exhaustion or database slowdown, so it neither supports nor contradicts the hypothesis about orders service resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows orders calls inventory, which depends on postgres, and inventory calls no other service, so inventory database performance issues would directly drive orders latency and errors.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-05T08:45:24.366888Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c12",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call and dependency relationships and contains no timing or performance data to support or contradict a claim about when inventory's PostgreSQL queries slowed.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only inventory release in the last 72 hours was at 2026-10-16 09:17:00 (d-686), which is a dependency bump with no query logic changes.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "inventory",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:45:25.638555Z",
+   "data_start": "2026-10-15T12:21:40Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\list_deploys-4ab014142d32a26d.json",
+   "raw_hash": "4ab014142d32a26d184fee48d1e94f81cb6d6108a96b6d10e427883c017003f9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c13",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data only shows a routine dependency bump at 09:17:00, which is well before the 12:19:10 query slowdown and does not indicate any code or configuration change that would cause the database performance issue.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit diff for inventory d-686 shows only a requirements.txt change (+6 -6), with no code changes to query performance or connection handling.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "8b0dd90c96"
+   },
+   "called_at": "2026-12-05T08:45:25.993091Z",
+   "data_start": "2026-10-18T12:17:00Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\get_commit_diff-603c0d637a108568.json",
+   "raw_hash": "603c0d637a10856841775d27aeabba2ac6f28a2e59e18b4dc7f07cd724297b61",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['686']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only orders release in the last 72 hours was at 2026-10-16 05:17:00 (d-708), which is a fix for empty cart and is unrelated to query performance or connection handling.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-05T08:45:26.242707Z",
+   "data_start": "2026-10-15T12:21:40Z",
+   "data_end": "2026-10-18T12:21:40Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\runs\\C2-dev\\sc-060\\r2\\raw\\list_deploys-52cbd7dab5df9100.json",
+   "raw_hash": "52cbd7dab5df9100b42220f309f387b5ac4eeb749d4035c177d28bd9a59fbce9",
+   "mode": "snapshot",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The deploy data for the orders service only shows a code change from 72 hours prior and contains no information about the inventory service, its database performance, or the incident timeline.",
+  "precedes_symptom": null
+ }
+]

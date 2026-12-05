@@ -1,0 +1,177 @@
+{"ts": "2026-10-10T22:07:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 73ms", "trace_id": "6cf6378b1bd6667b"}
+{"ts": "2026-10-10T22:07:00.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "47d507878a564519"}
+{"ts": "2026-10-10T22:07:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 93ms", "trace_id": "ddce0456c034aa3b"}
+{"ts": "2026-10-10T22:07:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 105ms", "trace_id": "15d7fc78a859d132"}
+{"ts": "2026-10-10T22:07:10.150Z", "service": "gateway", "level": "WARN", "message": "config reload skipped: no changes", "trace_id": "70c8029e67723ee4"}
+{"ts": "2026-10-10T22:07:10.300Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "40d3dba1ae00c848"}
+{"ts": "2026-10-10T22:07:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 98ms", "trace_id": "4ca293a8a13c3519"}
+{"ts": "2026-10-10T22:07:15.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "f231faa17770bb78"}
+{"ts": "2026-10-10T22:07:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 53ms", "trace_id": "0a2c1b2febcafc5d"}
+{"ts": "2026-10-10T22:07:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 90ms", "trace_id": "789182402b5601d4"}
+{"ts": "2026-10-10T22:07:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 88ms", "trace_id": "ded4683b0c2126ba"}
+{"ts": "2026-10-10T22:07:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 50ms", "trace_id": "e74bcacacc2e82d9"}
+{"ts": "2026-10-10T22:07:35.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "94059b7fd3235ea8"}
+{"ts": "2026-10-10T22:07:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 83ms", "trace_id": "bffbee750f48fd08"}
+{"ts": "2026-10-10T22:07:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 80ms", "trace_id": "164089e97b960b4b"}
+{"ts": "2026-10-10T22:07:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 93ms", "trace_id": "6c9f54c6c5b88e6d"}
+{"ts": "2026-10-10T22:07:50.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "3aa29a73ce8fb849"}
+{"ts": "2026-10-10T22:07:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 55ms", "trace_id": "d934a4957fca327f"}
+{"ts": "2026-10-10T22:08:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 68ms", "trace_id": "6c56b86ee523b980"}
+{"ts": "2026-10-10T22:08:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 92ms", "trace_id": "0a79b3d1d3c3888f"}
+{"ts": "2026-10-10T22:08:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 82ms", "trace_id": "e91d7870be51d58e"}
+{"ts": "2026-10-10T22:08:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 89ms", "trace_id": "994e41c0cebcbc28"}
+{"ts": "2026-10-10T22:08:15.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "5d5a164b44e2996f"}
+{"ts": "2026-10-10T22:08:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 62ms", "trace_id": "e0d9a30543c34ddb"}
+{"ts": "2026-10-10T22:08:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 55ms", "trace_id": "23634f4bc7183106"}
+{"ts": "2026-10-10T22:08:25.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "1fe8c46594528621"}
+{"ts": "2026-10-10T22:08:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 55ms", "trace_id": "8941a5df08dac2c2"}
+{"ts": "2026-10-10T22:08:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 78ms", "trace_id": "9f43f119f6e2640a"}
+{"ts": "2026-10-10T22:08:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 93ms", "trace_id": "b215492a13247b03"}
+{"ts": "2026-10-10T22:08:40.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "dacd8e83d863b9c4"}
+{"ts": "2026-10-10T22:08:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 96ms", "trace_id": "3d52cc8444f81e55"}
+{"ts": "2026-10-10T22:08:45.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e7ba94ec44002d09"}
+{"ts": "2026-10-10T22:08:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 68ms", "trace_id": "5f3b0599ee8bb51d"}
+{"ts": "2026-10-10T22:08:50.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "632983db6c7ab18c"}
+{"ts": "2026-10-10T22:08:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 63ms", "trace_id": "21f08c07302d16fc"}
+{"ts": "2026-10-10T22:09:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 102ms", "trace_id": "0230fa446804804d"}
+{"ts": "2026-10-10T22:09:00.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "c47a8266ce72e460"}
+{"ts": "2026-10-10T22:09:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 45ms", "trace_id": "914ebfefc9d4c498"}
+{"ts": "2026-10-10T22:09:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 59ms", "trace_id": "09969b920b41d7af"}
+{"ts": "2026-10-10T22:09:10.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "c28cdc9df9007e29"}
+{"ts": "2026-10-10T22:09:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 81ms", "trace_id": "3f026daab789cdce"}
+{"ts": "2026-10-10T22:09:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 85ms", "trace_id": "e33eb330abc18842"}
+{"ts": "2026-10-10T22:09:25.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 79ms", "trace_id": "974a103dfa74ad09"}
+{"ts": "2026-10-10T22:09:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 68ms", "trace_id": "aa5fe7031d1bf1af"}
+{"ts": "2026-10-10T22:09:30.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "1a23117352c81df5"}
+{"ts": "2026-10-10T22:09:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 98ms", "trace_id": "07fb2570a8abce30"}
+{"ts": "2026-10-10T22:09:35.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "c7e6ab09da52cc20"}
+{"ts": "2026-10-10T22:09:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 72ms", "trace_id": "5e3ed0d105af9885"}
+{"ts": "2026-10-10T22:09:40.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "04753ae2b8e3dcce"}
+{"ts": "2026-10-10T22:09:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 83ms", "trace_id": "e49ed0d02cca8109"}
+{"ts": "2026-10-10T22:09:45.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "3b006f8bafe4b9b7"}
+{"ts": "2026-10-10T22:09:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 53ms", "trace_id": "31fee74eddcd37b3"}
+{"ts": "2026-10-10T22:09:50.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "8bd108a70e1c5c79"}
+{"ts": "2026-10-10T22:09:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 45ms", "trace_id": "c8bceb4a9b073841"}
+{"ts": "2026-10-10T22:10:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 97ms", "trace_id": "b1c3e4f8b7a4c0a2"}
+{"ts": "2026-10-10T22:10:00.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "9bf492032209ebdb"}
+{"ts": "2026-10-10T22:10:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 80ms", "trace_id": "1dfcb8a174287851"}
+{"ts": "2026-10-10T22:10:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 97ms", "trace_id": "167bcfbd8eeeebe2"}
+{"ts": "2026-10-10T22:10:10.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "f2f11929ffec5d4c"}
+{"ts": "2026-10-10T22:10:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 91ms", "trace_id": "a50a1da664f050de"}
+{"ts": "2026-10-10T22:10:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 73ms", "trace_id": "840d2972752ce043"}
+{"ts": "2026-10-10T22:10:20.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "62e757a842385281"}
+{"ts": "2026-10-10T22:10:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 69ms", "trace_id": "2185f46584578ee9"}
+{"ts": "2026-10-10T22:10:30.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 70ms", "trace_id": "c7bdbaf5413774cc"}
+{"ts": "2026-10-10T22:10:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 95ms", "trace_id": "f20238272ecb979a"}
+{"ts": "2026-10-10T22:10:35.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "496fce0579a0c2fd"}
+{"ts": "2026-10-10T22:10:35.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "3bbeca9e44e26969"}
+{"ts": "2026-10-10T22:10:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 73ms", "trace_id": "1408d959231b61aa"}
+{"ts": "2026-10-10T22:10:40.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "eb55052b3fe9308c"}
+{"ts": "2026-10-10T22:10:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 73ms", "trace_id": "97ceaa878f241a46"}
+{"ts": "2026-10-10T22:10:45.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "90daa9a6591c23fc"}
+{"ts": "2026-10-10T22:10:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 63ms", "trace_id": "a8621a199d21a6f8"}
+{"ts": "2026-10-10T22:10:50.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "88f5f843b2539dd4"}
+{"ts": "2026-10-10T22:10:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 114ms", "trace_id": "693606b1c0736da1"}
+{"ts": "2026-10-10T22:11:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 97ms", "trace_id": "945abc66138afa99"}
+{"ts": "2026-10-10T22:11:00.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "e872b6b67e14b205"}
+{"ts": "2026-10-10T22:11:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 55ms", "trace_id": "bb3fd7699d62245b"}
+{"ts": "2026-10-10T22:11:05.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "827be94717a898f1"}
+{"ts": "2026-10-10T22:11:05.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "ea3328cf1221e574"}
+{"ts": "2026-10-10T22:11:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 84ms", "trace_id": "0985d5be1af3b39d"}
+{"ts": "2026-10-10T22:11:10.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "b9b61e2bcbf7ce5c"}
+{"ts": "2026-10-10T22:11:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 109ms", "trace_id": "b881492b137b7634"}
+{"ts": "2026-10-10T22:11:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 61ms", "trace_id": "2fa27e289beef4c7"}
+{"ts": "2026-10-10T22:11:20.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "26adf69b235e38e0"}
+{"ts": "2026-10-10T22:11:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 79ms", "trace_id": "9e1204b6fab31f2d"}
+{"ts": "2026-10-10T22:11:25.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "c3f382b5c3f9f5fe"}
+{"ts": "2026-10-10T22:11:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 59ms", "trace_id": "8c812406fa79be38"}
+{"ts": "2026-10-10T22:11:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 58ms", "trace_id": "5ebbd200d81b5186"}
+{"ts": "2026-10-10T22:11:35.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "3a84fe658f5042b5"}
+{"ts": "2026-10-10T22:11:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 109ms", "trace_id": "6d81cfd024f5cad8"}
+{"ts": "2026-10-10T22:11:40.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "38c8e6e822524534"}
+{"ts": "2026-10-10T22:11:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 87ms", "trace_id": "f61d9f88255e211a"}
+{"ts": "2026-10-10T22:11:45.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "ed7dba1437553473"}
+{"ts": "2026-10-10T22:11:45.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "e97caba0df5a16f8"}
+{"ts": "2026-10-10T22:11:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 78ms", "trace_id": "3b7afd6b62aafb02"}
+{"ts": "2026-10-10T22:11:50.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "b5004759306c7768"}
+{"ts": "2026-10-10T22:11:50.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "73bcb91b6a5c402d"}
+{"ts": "2026-10-10T22:11:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 89ms", "trace_id": "a9864cf50f345121"}
+{"ts": "2026-10-10T22:11:55.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "d8284bce13fec325"}
+{"ts": "2026-10-10T22:12:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 69ms", "trace_id": "9389e3ed0a273d9f"}
+{"ts": "2026-10-10T22:12:00.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "54646ce87d3926e5"}
+{"ts": "2026-10-10T22:12:00.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "d5e55e82cc9eeaa1"}
+{"ts": "2026-10-10T22:12:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 70ms", "trace_id": "e437c504014c4e32"}
+{"ts": "2026-10-10T22:12:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 102ms", "trace_id": "500898a8a534495e"}
+{"ts": "2026-10-10T22:12:10.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "3f6cf8e3ec431bc1"}
+{"ts": "2026-10-10T22:12:10.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "55f08ec600c047bf"}
+{"ts": "2026-10-10T22:12:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 72ms", "trace_id": "c1d63daf0a66540f"}
+{"ts": "2026-10-10T22:12:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 57ms", "trace_id": "762578b234893d50"}
+{"ts": "2026-10-10T22:12:20.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "578c12e6aa211406"}
+{"ts": "2026-10-10T22:12:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 101ms", "trace_id": "3982b4c44d3ff297"}
+{"ts": "2026-10-10T22:12:25.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "c061fb0fa0bfa27d"}
+{"ts": "2026-10-10T22:12:25.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "1dce28e883170052"}
+{"ts": "2026-10-10T22:12:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 98ms", "trace_id": "f2315e164b13c4b9"}
+{"ts": "2026-10-10T22:12:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 65ms", "trace_id": "fda2ae9d0a945866"}
+{"ts": "2026-10-10T22:12:35.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "c59713b92da853ff"}
+{"ts": "2026-10-10T22:12:35.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "f73fa5804d004416"}
+{"ts": "2026-10-10T22:12:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 63ms", "trace_id": "cbda574b4d2c4cac"}
+{"ts": "2026-10-10T22:12:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 112ms", "trace_id": "8061b5a4df14d165"}
+{"ts": "2026-10-10T22:12:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 88ms", "trace_id": "d5268b836ec4ef0b"}
+{"ts": "2026-10-10T22:12:50.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "2f843b369654600e"}
+{"ts": "2026-10-10T22:12:50.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "b7dfd6f09d1556fd"}
+{"ts": "2026-10-10T22:12:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 52ms", "trace_id": "ab26be8bd7f86df7"}
+{"ts": "2026-10-10T22:12:55.150Z", "service": "gateway", "level": "WARN", "message": "slow request to /health took 481ms", "trace_id": "ce38c0f5f770bab7"}
+{"ts": "2026-10-10T22:12:55.300Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e92bf9ac37fb81e2"}
+{"ts": "2026-10-10T22:12:55.450Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "81cba4104f8c4bd5"}
+{"ts": "2026-10-10T22:13:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 50ms", "trace_id": "68dafa078934c012"}
+{"ts": "2026-10-10T22:13:00.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "43096aa66d50232b"}
+{"ts": "2026-10-10T22:13:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 52ms", "trace_id": "b2b6d358990280f4"}
+{"ts": "2026-10-10T22:13:05.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "237585df3dbba5af"}
+{"ts": "2026-10-10T22:13:05.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "f8da75e85bc6a2df"}
+{"ts": "2026-10-10T22:13:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 99ms", "trace_id": "e92f7baa1c1e87ad"}
+{"ts": "2026-10-10T22:13:10.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "6ecc8555715e308d"}
+{"ts": "2026-10-10T22:13:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 105ms", "trace_id": "f606592401d9dfdb"}
+{"ts": "2026-10-10T22:13:15.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "07202bd2377fc8c3"}
+{"ts": "2026-10-10T22:13:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 50ms", "trace_id": "c128951729f5712c"}
+{"ts": "2026-10-10T22:13:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 71ms", "trace_id": "558eeb3d5dc921d2"}
+{"ts": "2026-10-10T22:13:25.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "01e5a3c706d225b6"}
+{"ts": "2026-10-10T22:13:25.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "c3d12b2c07b51dd9"}
+{"ts": "2026-10-10T22:13:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 55ms", "trace_id": "da02a90dd8a2ad44"}
+{"ts": "2026-10-10T22:13:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 98ms", "trace_id": "8b25bf4c0e2970c8"}
+{"ts": "2026-10-10T22:13:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 70ms", "trace_id": "dfb053e3efbbaa3c"}
+{"ts": "2026-10-10T22:13:40.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "ed02f42d34c69569"}
+{"ts": "2026-10-10T22:13:45.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 61ms", "trace_id": "84c95f3e2a916ac7"}
+{"ts": "2026-10-10T22:13:45.150Z", "service": "gateway", "level": "ERROR", "message": "retrying request after transient error: read ECONNRESET", "trace_id": "e9cf5fbcfa1c8ccd"}
+{"ts": "2026-10-10T22:13:45.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "6dc5beb576a2011d"}
+{"ts": "2026-10-10T22:13:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 68ms", "trace_id": "bbd80726fa06585a"}
+{"ts": "2026-10-10T22:13:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 58ms", "trace_id": "b166bb122f78a99f"}
+{"ts": "2026-10-10T22:14:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 76ms", "trace_id": "36e18a0314dfbbbf"}
+{"ts": "2026-10-10T22:14:00.150Z", "service": "gateway", "level": "WARN", "message": "cache miss ratio above 20% for 1m", "trace_id": "fac1bd0f50f5e3e4"}
+{"ts": "2026-10-10T22:14:00.300Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "1dba99f96cd086f6"}
+{"ts": "2026-10-10T22:14:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 84ms", "trace_id": "0696eb326e3345ca"}
+{"ts": "2026-10-10T22:14:05.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "d0c5c42efe96938c"}
+{"ts": "2026-10-10T22:14:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 70ms", "trace_id": "effc5f44f582d4ed"}
+{"ts": "2026-10-10T22:14:10.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "9c2e26d526676d2e"}
+{"ts": "2026-10-10T22:14:15.000Z", "service": "gateway", "level": "ERROR", "message": "POST /products 500 49ms", "trace_id": "e9450ce8b8360c51"}
+{"ts": "2026-10-10T22:14:15.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "7551782c8a79247e"}
+{"ts": "2026-10-10T22:14:20.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 90ms", "trace_id": "17972412c0949a56"}
+{"ts": "2026-10-10T22:14:25.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 80ms", "trace_id": "68121a1409d17b1a"}
+{"ts": "2026-10-10T22:14:30.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 54ms", "trace_id": "426cbb29dfe6ca61"}
+{"ts": "2026-10-10T22:14:35.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 65ms", "trace_id": "e87dbd844f15d2e6"}
+{"ts": "2026-10-10T22:14:40.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 95ms", "trace_id": "b0f6628fa3fc0fdb"}
+{"ts": "2026-10-10T22:14:40.150Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "e7d9f31686948be0"}
+{"ts": "2026-10-10T22:14:45.000Z", "service": "gateway", "level": "ERROR", "message": "POST /checkout 500 57ms", "trace_id": "d9ba2dd61d07a416"}
+{"ts": "2026-10-10T22:14:50.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 106ms", "trace_id": "c441d5d95d617d1f"}
+{"ts": "2026-10-10T22:14:50.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "65f5cc042ed0e0d2"}
+{"ts": "2026-10-10T22:14:55.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 80ms", "trace_id": "3cb758a272ded6a0"}
+{"ts": "2026-10-10T22:14:55.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "d51a74ba7c02e081"}
+{"ts": "2026-10-10T22:15:00.000Z", "service": "gateway", "level": "INFO", "message": "POST /products 200 82ms", "trace_id": "6b00886fe602e875"}
+{"ts": "2026-10-10T22:15:00.150Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "a6d2fc8433eb9fdf"}
+{"ts": "2026-10-10T22:15:05.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 113ms", "trace_id": "cdda4447a8740ce5"}
+{"ts": "2026-10-10T22:15:05.150Z", "service": "gateway", "level": "WARN", "message": "deprecated header X-Client-Id seen", "trace_id": "124047ce250224fb"}
+{"ts": "2026-10-10T22:15:05.300Z", "service": "gateway", "level": "ERROR", "message": "cache refresh failed: upstream returned 503 (will retry)", "trace_id": "ed359626d4f62714"}
+{"ts": "2026-10-10T22:15:05.450Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "a6225339ed0352b3"}
+{"ts": "2026-10-10T22:15:10.000Z", "service": "gateway", "level": "INFO", "message": "POST /cart 200 78ms", "trace_id": "35072e05b85f0490"}
+{"ts": "2026-10-10T22:15:15.000Z", "service": "gateway", "level": "INFO", "message": "POST /checkout 200 86ms", "trace_id": "dc9df7c68c885578"}
+{"ts": "2026-10-10T22:15:15.150Z", "service": "gateway", "level": "ERROR", "message": "metrics exporter push failed: context deadline exceeded", "trace_id": "01a7eb83586a9441"}
+{"ts": "2026-10-10T22:15:15.300Z", "service": "gateway", "level": "WARN", "message": "retrying orders request after 5xx", "trace_id": "e87514cc47ca3fe4"}

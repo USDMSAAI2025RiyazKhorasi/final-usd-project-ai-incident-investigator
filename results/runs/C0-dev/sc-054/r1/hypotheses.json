@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders memory rose from normal 231MB to 480MB starting at 18:19:05 UTC, with logs showing heap at 422MB and pause 854ms, indicating the service ran out of memory.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "The only recent deploy to orders was a dependency bump (commit c972058552) at 15:15:00 UTC, which could have introduced a memory regression.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The dependency bump commit c972058552 could have changed code behavior leading to higher memory usage.",
+  "created_by": "single"
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e3",
+  "resolved_by_critic": "The diff to a lower token version could be a deliberate rollback or a misconfiguration in the same credential rotation release, so it does not rule out a credential-related root cause and may even support a config_change or code_change angle that still ties to the bank API failure."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e4",
+  "resolved_by_critic": "The 401 error is consistent with the bank API rejecting the rotated credentials from release d-483, and the 5-second delay from the first error rate departure to the first log is within normal log aggregation latency, so it supports rather than contradicts a dependency credential failure."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": "The dependency_up metric only measures health-check reachability, not API authentication success, so a value of 1.00 is consistent with the bank endpoint being up while the rotated credentials in the d-483 release are rejected with 401 errors."
+ }
+]

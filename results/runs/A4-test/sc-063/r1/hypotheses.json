@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "The bank API or the payments-to-bank connection became unavailable, causing payments to return 5xx errors.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "payments",
+  "cause_type": "resource_exhaustion",
+  "description": "Payments ran out of a resource it owns (e.g., memory, DB connections, or thread pool) and started failing.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders is experiencing errors because it cannot reach payments, which is the root cause of the downstream gateway and orders error spikes.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "payments failed with 401 Unauthorized from bank gateway due to an expired token around 09:06:10, causing downstream errors in orders and gateway",
+  "created_by": "logs"
+ }
+]

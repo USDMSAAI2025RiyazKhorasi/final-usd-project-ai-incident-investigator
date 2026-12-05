@@ -1,0 +1,37 @@
+[
+ {
+  "id": "h1",
+  "service": "payments",
+  "cause_type": "dependency_unavailable",
+  "description": "payments is failing because its downstream dependency (bank) is unreachable or timing out, causing the 5xx surge.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders is erroring because it cannot reach payments (or inventory/notifications), and the payments failure is the root cause propagating upstream.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "gateway is erroring because orders is failing, which is a downstream symptom of the payments dependency failure.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "payments",
+  "cause_type": "credential_failure",
+  "description": "The payments service is failing because its bank API token expired, causing 401 Unauthorized errors from 19:27:20 to 19:28:30 UTC. This is a credential_failure, not dependency_unavailable.",
+  "created_by": "logs"
+ },
+ {
+  "id": "h5",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The root cause is likely a code or configuration change in the gateway release that caused its error_rate to spike at 19:27:05, which then propagated downstream to orders at 19:27:10 and payments at 19:27:20.",
+  "created_by": "metrics"
+ }
+]

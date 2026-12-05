@@ -1,0 +1,24 @@
+id: sc-024
+family: memory_leak|orders|none
+split: train
+fault: memory_leak
+target: orders
+noise: none
+difficulty: easy
+intensity: medium
+onset_offset_s: 78
+alert_name: HighMemory
+alert_service: orders
+held_out_fault: false
+seed: 1521334229
+ground_truth:
+  root_cause_service: orders
+  root_cause_type: resource_exhaustion
+  expected_evidence:
+  - metric:container_memory_bytes
+  - log:OOMKilled
+  correct_fix:
+    action: restart
+    target: orders
+  relevant_runbooks:
+  - runbook:orders-memory_leak

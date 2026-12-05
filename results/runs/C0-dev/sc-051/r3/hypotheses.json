@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "orders memory climbed from 173 MB to 502 MB at 21:35:05 with no corresponding deploy, dependency failure, or other metric anomaly, consistent with a memory leak or heap growth inside the service.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The only recent deploy (16:33:00) added request id to logs, but this is well before the spike and unlikely to cause a memory jump from 173 to 502 MB.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "db_query_p95 and db_pool_in_use remained normal, so slow queries are not the cause of the memory increase.",
+  "created_by": "single"
+ }
+]

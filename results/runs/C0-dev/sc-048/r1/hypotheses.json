@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "The notifications service cannot reach its redis dependency (connection refused on redis:6379), causing it to fail and propagate errors to orders.",
+  "created_by": "single"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "code_change",
+  "description": "The orders service error_rate spiked at the same time, but this is likely due to calling the failing notifications service rather than a direct code change.",
+  "created_by": "single"
+ },
+ {
+  "id": "h3",
+  "service": "gateway",
+  "cause_type": "dependency_unavailable",
+  "description": "Gateway error_rate also rose later, but this is a downstream symptom of the orders/notifications failure path.",
+  "created_by": "single"
+ }
+]

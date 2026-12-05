@@ -52,24 +52,7 @@
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-    A[Alert] --> B[Investigation supervisor]
-    B --> C[Specialist evidence rounds]
-    C --> D[Read-only tools]
-    D --> E[Evidence validation]
-    E --> F{Critic satisfied?}
-    F -- More evidence --> C
-    F -- Yes --> G[Confidence gate]
-    G --> H[Preliminary report]
-    H --> I[Rule-based action proposal]
-    I --> J{Authorized human approval}
-    J -- Reject or expire --> K[Record decision]
-    J -- Approve --> L[Revalidate live state]
-    L --> M[Execute action]
-    M --> N[Verify recovery]
-    N --> O[Final report and audit trail]
-```
+![AI Incident Investigator system architecture](assets/system-architecture.png)
 
 The C0 baseline uses the same model, tools, snapshots, and investigation caps as the multi-agent configurations. This keeps the architecture—not extra resources—as the main experimental variable.
 

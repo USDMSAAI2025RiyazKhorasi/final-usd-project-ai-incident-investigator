@@ -1,0 +1,323 @@
+{
+  "investigation_id": "inv-20261206-071103-19d5",
+  "stage": "preliminary",
+  "root_cause": {
+    "id": "h1",
+    "service": "notifications",
+    "cause_type": "resource_exhaustion",
+    "description": "notifications ran out of disk space at 07:02:18, causing 5xx errors and the HighErrorRate alert at 07:10:56.",
+    "created_by": "supervisor"
+  },
+  "top_hypotheses": [
+    {
+      "id": "h1",
+      "service": "notifications",
+      "cause_type": "resource_exhaustion",
+      "description": "notifications ran out of disk space at 07:02:18, causing 5xx errors and the HighErrorRate alert at 07:10:56.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h2",
+      "service": "notifications",
+      "cause_type": "dependency_unavailable",
+      "description": "notifications could not reach redis after disk exhaustion or a related failure, leading to the observed error rate spike.",
+      "created_by": "supervisor"
+    },
+    {
+      "id": "h3",
+      "service": "orders",
+      "cause_type": "dependency_unavailable",
+      "description": "orders began failing at 07:10:18 because it could not reach notifications (which was already degraded), and this propagated to gateway.",
+      "created_by": "supervisor"
+    }
+  ],
+  "confidence": {
+    "verbal": 0.92,
+    "self_consistency": 1.0,
+    "evidence_margin": 2.0,
+    "combined": 0.7595189688979902
+  },
+  "gate_result": "pass",
+  "evidence_ids": [
+    "e4",
+    "e5"
+  ],
+  "open_contradictions": [],
+  "proposed_action": {
+    "id": "act-0bd072d8",
+    "idempotency_key": "d1e6d30e6a25c97c",
+    "action": "restart",
+    "target": "notifications",
+    "params": {},
+    "evidence_ids": [
+      "e4",
+      "e5"
+    ],
+    "preconditions": {
+      "deploy_id": null,
+      "previous_deploy_id": null,
+      "replicas": 1,
+      "health": "degraded",
+      "alert_firing": true,
+      "pool_saturated": false
+    },
+    "proposed_at": "2026-12-06T07:12:10.454945Z",
+    "expires_at": "2026-12-06T07:27:10.454945Z",
+    "required_role": "approver",
+    "status": "awaiting_approval",
+    "approved_by": null,
+    "approved_at": null,
+    "blocked_reason": null,
+    "verification": null
+  },
+  "summary": "The metrics e4 and e5 provide direct, verified evidence of disk exhaustion in notifications at 07:02:18, which is the earliest anomaly and fully explains the HighErrorRate alert on notifications at 07:10:56. The other hypotheses are either structurally implausible or contradicted by the timeline, and no further evidence is needed to accept h1.",
+  "timeline": [
+    {
+      "t": 0.012,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_alert"
+    },
+    {
+      "t": 0.014,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 0.507,
+      "kind": "tool",
+      "agent": "supervisor",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 1.817,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 2.495,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.501,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 3.836,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.151,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 4.951,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e1"
+    },
+    {
+      "t": 5.195,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e2"
+    },
+    {
+      "t": 5.423,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e3"
+    },
+    {
+      "t": 5.675,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 6.305,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "scan_anomalies"
+    },
+    {
+      "t": 6.755,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.189,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 7.661,
+      "kind": "tool",
+      "agent": "metrics",
+      "what": "query_metrics"
+    },
+    {
+      "t": 9.56,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e4"
+    },
+    {
+      "t": 9.868,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e5"
+    },
+    {
+      "t": 10.491,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e6"
+    },
+    {
+      "t": 11.324,
+      "kind": "evidence",
+      "agent": "metrics",
+      "what": "e7"
+    },
+    {
+      "t": 11.606,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 11.871,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 12.175,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 12.514,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_commit_diff"
+    },
+    {
+      "t": 13.212,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e8"
+    },
+    {
+      "t": 13.416,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e9"
+    },
+    {
+      "t": 13.429,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e10"
+    },
+    {
+      "t": 14.271,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    },
+    {
+      "t": 14.63,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 15.247,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 15.675,
+      "kind": "tool",
+      "agent": "logs",
+      "what": "search_logs"
+    },
+    {
+      "t": 16.504,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e11"
+    },
+    {
+      "t": 16.825,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e12"
+    },
+    {
+      "t": 57.226,
+      "kind": "evidence",
+      "agent": "logs",
+      "what": "e13"
+    },
+    {
+      "t": 59.633,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 62.006,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "get_service_graph"
+    },
+    {
+      "t": 62.362,
+      "kind": "tool",
+      "agent": "changes",
+      "what": "list_deploys"
+    },
+    {
+      "t": 64.332,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e14"
+    },
+    {
+      "t": 64.55,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e15"
+    },
+    {
+      "t": 64.559,
+      "kind": "evidence",
+      "agent": "changes",
+      "what": "e16"
+    },
+    {
+      "t": 65.204,
+      "kind": "decision",
+      "agent": "",
+      "what": "critic"
+    }
+  ],
+  "outcome": null
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +12,11 @@ import httpx
 import pandas as pd
 import streamlit as st
 import yaml
+
+# Streamlit may put ui/ rather than the repository root on sys.path.
+ROOT = Path(__file__).resolve().parents[1]
+if not sys.path or Path(sys.path[0]).resolve() != ROOT:
+    sys.path.insert(0, str(ROOT))
 
 from agent.llm import load_dotenv
 from eval.annotations import (
@@ -23,7 +29,6 @@ from eval.annotations import (
     save_label,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 load_dotenv()
 API = os.environ.get("INVESTIGATOR_API", "http://localhost:8080").rstrip("/")
 RUNS = ROOT / "results" / "runs"

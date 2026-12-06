@@ -1,0 +1,23 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "resource_exhaustion",
+  "description": "notifications ran out of disk space at 07:02:18, causing 5xx errors and the HighErrorRate alert at 07:10:56.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications could not reach redis after disk exhaustion or a related failure, leading to the observed error rate spike.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "orders began failing at 07:10:18 because it could not reach notifications (which was already degraded), and this propagated to gateway.",
+  "created_by": "supervisor"
+ }
+]

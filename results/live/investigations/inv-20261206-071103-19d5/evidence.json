@@ -1,0 +1,410 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows notifications depends on redis and is called by orders, but no disk-full, redis connection, or 5xx log lines were found in notifications between 07:02:00 and 07:11:00 (calls c5, c6, c7, c8).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:11:05.996038Z",
+   "data_start": "2026-12-06T06:55:56.794000Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['5', '07', '02']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No redis connection failure or disk-related log lines were found in notifications logs (calls c5, c6, c7, c8).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:11:05.996038Z",
+   "data_start": "2026-12-06T06:55:56.794000Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows that notifications depends on redis and is called by orders, but it contains no information about disk exhaustion, resource limits, or whether notifications was actually unable to reach redis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No timeout or error patterns when calling notifications were found in orders or gateway logs because no such log search was performed due to tool call limit, but the absence of any notifications errors in c5-c8 makes h3 unlikely.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:11:05.996038Z",
+   "data_start": "2026-12-06T06:55:56.794000Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph shows that orders calls notifications, but it does not indicate whether notifications was already degraded or unreachable at the time of the incident.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "At 07:02:18 notifications disk_free departed from normal down to 0.000 (normal 0.007).",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-06T07:11:10.483578Z",
+   "data_start": "2026-12-06T06:56:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\scan_anomalies-948b5a876ed0d427.json",
+   "raw_hash": "948b5a876ed0d4278a73324d2f6ea4e4db49f864c1ffc5f445e7c800284f5fdd",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows a disk_free metric for the notifications service dropped to 0.000 at 07:02:18, which directly supports the hypothesis that notifications ran out of disk space.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "notifications disk_free is 0.000 with normal 0.007, max 0.008, min 0.000, confirming disk exhaustion at 07:02:18.",
+  "provenance": {
+   "tool": "query_metrics",
+   "args": {
+    "service": "notifications",
+    "metric": "disk_free"
+   },
+   "called_at": "2026-12-06T07:11:10.933778Z",
+   "data_start": "2026-12-06T06:56:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\query_metrics-6edd3fda4656bebe.json",
+   "raw_hash": "6edd3fda4656bebe03ea79ee237217f82830ab21137301073a875f53b0859b4f",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c11",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw disk_free metric for the notifications service shows a continuous decline to 0.000 GB at 07:10:53, which aligns with the stated disk exhaustion at 07:02:18 and the subsequent 5xx errors and HighErrorRate alert.",
+  "precedes_symptom": true
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "At 07:02:18 notifications disk_free went down, but at 07:02:28 gateway and orders latency_p95 went down (not up), and at 07:10:18 gateway error_rate went up to 1.00 while notifications dependency_up remained 1.00 at 07:12.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-06T07:11:10.483578Z",
+   "data_start": "2026-12-06T06:56:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\scan_anomalies-948b5a876ed0d427.json",
+   "raw_hash": "948b5a876ed0d4278a73324d2f6ea4e4db49f864c1ffc5f445e7c800284f5fdd",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The raw data shows disk_free in the notifications service dropped to 0.000 at 07:02:18, which is consistent with the hypothesis that disk exhaustion caused notifications to be unable to reach redis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "At 07:10:18 gateway error_rate went up to 1.00 and at 07:10:23 orders error_rate went up to 1.00, but the initial anomaly at 07:02:18 was in notifications disk_free, not orders, and orders latency_p95 actually went down at 07:02:28 before error_rate rose at 07:10:23.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-06T07:11:10.483578Z",
+   "data_start": "2026-12-06T06:56:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\scan_anomalies-948b5a876ed0d427.json",
+   "raw_hash": "948b5a876ed0d4278a73324d2f6ea4e4db49f864c1ffc5f445e7c800284f5fdd",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c10",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "CONTRADICTS",
+  "verdict_reason": "The data shows orders and gateway errors started at 07:10:18, but notifications disk free was already at 0.000 since 07:02:18, meaning notifications was degraded before orders failed, yet the hypothesis claims orders began failing at 07:10:18 because it could not reach notifications which was alread",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "No releases in the last 72 hours for notifications, so there is no code or config change in notifications to explain the disk exhaustion at 07:02:18.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "notifications",
+    "hours": 72
+   },
+   "called_at": "2026-12-06T07:11:16.049687Z",
+   "data_start": "2026-12-03T07:11:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\list_deploys-f5bc0afa66096294.json",
+   "raw_hash": "f5bc0afa66096294795d026d4dea5a40acf6599c02a6fd9dbe271195dcc9498f",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['07', '02', '18']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only recent release is orders d-71c at 06:42:24, which is a config change in orders, not notifications.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-06T07:11:16.353564Z",
+   "data_start": "2026-12-03T07:11:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\list_deploys-093003800c071ad6.json",
+   "raw_hash": "093003800c071ad6e42a6eb7d867cd9d15207559bdf04b06ad279d40f19ee808",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data only shows a config change in the orders service, which is unrelated to the notifications service running out of disk space.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The commit diff for orders d-71c shows only a timeout_ms change from 2000 to 50 in config/settings.yaml, which does not affect disk usage or redis connectivity in notifications.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "b7f1d6eed0"
+   },
+   "called_at": "2026-12-06T07:11:16.692392Z",
+   "data_start": "2026-12-06T06:55:56.794000Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\get_commit_diff-007e49c38e9d781b.json",
+   "raw_hash": "007e49c38e9d781b627b7dfe770e5a352f3b74e323bfd97613245bcb42d84393",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['71']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "The service graph shows orders calls notifications and gateway calls orders, so h3 is structurally plausible, but no log lines in orders mention notifications at any level.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:11:18.809040Z",
+   "data_start": "2026-12-06T06:55:56.794000Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c18",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph only shows the static call structure and does not contain any information about the timing of the failure or whether notifications was already degraded before 07:10:18.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No WARN+ log lines for orders matching 'notifications'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "orders",
+    "query": "notifications",
+    "level": "WARN"
+   },
+   "called_at": "2026-12-06T07:11:19.425617Z",
+   "data_start": "2026-12-06T06:56:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\search_logs-3cfc7da58a6aef61.json",
+   "raw_hash": "3cfc7da58a6aef61d2063459d5c55a749678db7b162743ba16f56e0aa25cfe53",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c19",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows zero matched log lines for notifications in the orders service, so it provides no information about whether orders could reach the notifications service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No ALL+ log lines for orders matching 'notifications'.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "ALL",
+    "query": "notifications",
+    "service": "orders"
+   },
+   "called_at": "2026-12-06T07:11:19.853971Z",
+   "data_start": "2026-12-06T06:56:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\search_logs-1683660b23a1e84d.json",
+   "raw_hash": "1683660b23a1e84d1e238938a7f577a5646613ffe01c10258c2d3226d8515b89",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c20",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows zero log lines matching 'notifications' in the orders service, so it provides no information about whether orders could reach notifications or was affected by its degradation.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "list_deploys for notifications in the last 72 hours returned no releases, so there is no code or config change in notifications to explain the sudden disk exhaustion at 07:02:18.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "notifications",
+    "hours": 72
+   },
+   "called_at": "2026-12-06T07:12:03.811554Z",
+   "data_start": "2026-12-03T07:11:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\list_deploys-f5bc0afa66096294.json",
+   "raw_hash": "f5bc0afa66096294795d026d4dea5a40acf6599c02a6fd9dbe271195dcc9498f",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c21",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['07', '02', '18']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "supports",
+  "summary": "The service graph shows notifications depends on redis and is called by orders, with no external calls of its own, meaning a disk exhaustion event in notifications is an isolated resource_exhaustion event not caused by a downstream dependency failure.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:12:06.184818Z",
+   "data_start": "2026-12-06T06:55:56.794000Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c22",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows static call and dependency relationships and contains no information about disk space, resource exhaustion, or the timing of the incident.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The only releases in the last 72 hours are orders d-71c at 06:42:24 and gateway d-c6b at 06:59:59, neither of which is a notifications release, so no recent code or config change in notifications can explain the disk exhaustion at 07:02:18.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "hours": 72
+   },
+   "called_at": "2026-12-06T07:12:06.540183Z",
+   "data_start": "2026-12-03T07:11:03.202913Z",
+   "data_end": "2026-12-06T07:11:03.202913Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071103-19d5\\raw\\list_deploys-79124ebf696ddc4f.json",
+   "raw_hash": "79124ebf696ddc4f5aa63f96a0bc0bacff98f691f380dfbcff009e8331a2520d",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c23",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['07', '18']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ }
+]

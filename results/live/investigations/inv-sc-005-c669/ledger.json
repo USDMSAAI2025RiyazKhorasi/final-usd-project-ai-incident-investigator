@@ -1,0 +1,12 @@
+[
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e1",
+  "resolved_by_critic": "The gateway logs show no 5xx errors or slow query patterns from orders at 11:39:20, and instead show a TypeError in app/pricing.py, which directly contradicts the claim that orders database performance caused the gateway high error rate."
+ },
+ {
+  "hypothesis_id": "h1",
+  "evidence_id": "e15",
+  "resolved_by_critic": "The metric departure in e15 is an effect of the gateway error spike rather than its cause, and the gateway logs directly show a TypeError in app/pricing.py that is not explained by any orders-side change."
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "orders",
+  "cause_type": "database_performance",
+  "description": "Orders' postgres queries slowed down around 11:39:20, causing cascading 5xx errors in gateway and its downstream services.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "orders",
+  "cause_type": "resource_exhaustion",
+  "description": "Orders ran out of a resource it owns (e.g., DB connections or memory) around 11:39:20, leading to timeouts that propagate to gateway.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "orders",
+  "cause_type": "dependency_unavailable",
+  "description": "Orders could not reach one of its dependencies (postgres, payments, inventory, or notifications) around 11:39:20, causing the gateway to see high 5xx rates.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "gateway",
+  "cause_type": "code_change",
+  "description": "The gateway's 4 ERROR lines (first 11:39:30 last 11:40:15) for a TypeError in app/pricing.py suggest a code change in pricing logic caused the errors, not orders service issues.",
+  "created_by": "logs"
+ }
+]

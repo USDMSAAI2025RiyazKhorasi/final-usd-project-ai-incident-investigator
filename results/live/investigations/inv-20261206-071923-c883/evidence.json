@@ -1,0 +1,414 @@
+[
+ {
+  "id": "e1",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows notifications depends on redis, but search_logs for 'redis' in notifications returned no WARN+ log lines (c6).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:19:26.023308Z",
+   "data_start": "2026-12-06T05:36:46.794000Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The service graph only shows that notifications depends on redis, which is consistent with the hypothesis but does not provide any evidence about whether redis is actually unreachable or misconfigured.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e2",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for 'health check' in notifications returned no WARN+ log lines (c5), contradicting the claim that health checks are failing.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "query": "health check",
+    "level": "WARN"
+   },
+   "called_at": "2026-12-06T07:19:26.650151Z",
+   "data_start": "2026-12-06T07:04:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\search_logs-9a6959d2752f1e2f.json",
+   "raw_hash": "9a6959d2752f1e2fc0368614739e73a648b53bbdc941a38e2082f6f863e4aeac",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c5",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matched lines for 'health check' at WARN level in the notifications service, providing no evidence regarding whether redis is unreachable or misconfigured.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e3",
+  "agent": "logs",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "search_logs for 'redis' in notifications returned no WARN+ log lines (c6), contradicting a config change affecting redis connection settings.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "redis",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-06T07:19:26.982212Z",
+   "data_start": "2026-12-06T07:04:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\search_logs-5ce10b4c4cae9f70.json",
+   "raw_hash": "5ce10b4c4cae9f70adffec8fd4677d96c40d50374c9af662389d1a35e3d649d2",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c6",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matching log lines for redis warnings in the notifications service, so it provides no information about whether a recent config change to redis connection settings or health-check behavior occurred.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e4",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "search_logs for 'out of memory' in notifications returned no WARN+ log lines (c7), contradicting resource exhaustion.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "out of memory",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-06T07:19:27.307625Z",
+   "data_start": "2026-12-06T07:04:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\search_logs-15af02c4de7ae5de.json",
+   "raw_hash": "15af02c4de7ae5de5af5111ce9afdb36d0eef19221990168554a52b87a16ab07",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c7",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search for 'out of memory' in notifications returned zero matched lines, so the data provides no information to support or contradict a resource exhaustion hypothesis.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e5",
+  "agent": "logs",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "search_logs for 'memory' in notifications returned no WARN+ log lines (c8), further contradicting resource exhaustion in notifications.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "level": "WARN",
+    "query": "memory",
+    "service": "notifications"
+   },
+   "called_at": "2026-12-06T07:19:27.648688Z",
+   "data_start": "2026-12-06T07:04:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\search_logs-d36c9b2960c5b4a0.json",
+   "raw_hash": "d36c9b2960c5b4a024cb394036077c2ce3e6cc40c28f0210c9793a195516a9ec",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c8",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search for 'memory' at WARN level in the notifications service returned zero matched lines, providing no information about resource exhaustion.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e6",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "scan_anomalies (c1) found no metric departed from its normal level across all services and metrics.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-06T07:19:24.380178Z",
+   "data_start": "2026-12-06T05:51:46.794000Z",
+   "data_end": "2026-12-06T05:51:46.794000Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_alert-6434bf844890394a.json",
+   "raw_hash": "6434bf844890394a4212a3b8673abb6575e6bc6cbb98b453d3b172f902382a4a",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The alert only states that the notifications health check is failing without providing any information about whether a dependency like redis is unreachable or misconfigured.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e7",
+  "agent": "metrics",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "get_service_graph (c10) shows notifications depends on redis but no metric data could be retrieved to confirm redis latency, connection count, or memory saturation before 05:36:46 UTC due to repeated 'baseline' errors from query_metrics (c11, c12, c13).",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:19:24.383049Z",
+   "data_start": "2026-12-06T05:36:46.794000Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c2",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['baseline', '05', '36']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e8",
+  "agent": "metrics",
+  "hypothesis_id": "h2",
+  "claimed": "contradicts",
+  "summary": "No config change evidence was found because scan_anomalies (c1) reported no departures and query_metrics (c11-c13) could not retrieve any metric values to support a config_change hypothesis.",
+  "provenance": {
+   "tool": "scan_anomalies",
+   "args": {},
+   "called_at": "2026-12-06T07:19:24.961066Z",
+   "data_start": "2026-12-06T07:04:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\scan_anomalies-da6bbc89119a3c76.json",
+   "raw_hash": "da6bbc89119a3c76202208565b1c4069a022400137cf8cfa88a7332cdaf65992",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c3",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows no departures in the specified window, providing no information about any config change in the notifications service.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e9",
+  "agent": "metrics",
+  "hypothesis_id": "h3",
+  "claimed": "contradicts",
+  "summary": "No resource exhaustion evidence was found because scan_anomalies (c1) reported no departures and query_metrics (c11-c13) could not retrieve cpu, memory, or file descriptor values for notifications before 05:36:46 UTC.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:19:26.023308Z",
+   "data_start": "2026-12-06T05:36:46.794000Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c4",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['05', '36', '46']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e10",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows notifications depends on redis and is called by orders, but no recent releases exist for notifications in the last 72 hours.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:19:34.275205Z",
+   "data_start": "2026-12-06T05:36:46.794000Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c14",
+  "structural": "invalid",
+  "structural_reason": "values not found in raw result: ['72']",
+  "verdict": null,
+  "verdict_reason": null,
+  "precedes_symptom": null
+ },
+ {
+  "id": "e11",
+  "agent": "changes",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "list_deploys for notifications returned no releases in the last 72 hours, so a recent dependency_unavailable change in notifications is unlikely.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "notifications",
+    "hours": 72
+   },
+   "called_at": "2026-12-06T07:19:34.577995Z",
+   "data_start": "2026-12-03T07:19:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\list_deploys-f5bc0afa66096294.json",
+   "raw_hash": "f5bc0afa66096294795d026d4dea5a40acf6599c02a6fd9dbe271195dcc9498f",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c15",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The list_deploys data for the notifications service is empty and does not provide any information about whether its redis dependency is unreachable or misconfigured.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e12",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "list_deploys for orders found 1 release on 2026-12-05 06:42:24 (d-71c, commit b7f1d6eed0 by ci-bot) with description 'config: tune outbound timeouts'.",
+  "provenance": {
+   "tool": "list_deploys",
+   "args": {
+    "service": "orders",
+    "hours": 72
+   },
+   "called_at": "2026-12-06T07:19:34.923848Z",
+   "data_start": "2026-12-03T07:19:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\list_deploys-093003800c071ad6.json",
+   "raw_hash": "093003800c071ad6e42a6eb7d867cd9d15207559bdf04b06ad279d40f19ee808",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c16",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The raw data shows a config change in the orders service, not the notifications service, and does not mention anything about redis connection settings or health-check behavior in notifications.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e13",
+  "agent": "changes",
+  "hypothesis_id": "h2",
+  "claimed": "supports",
+  "summary": "get_commit_diff for b7f1d6eed0 shows config/settings.yaml changed from timeout_ms: 2000 to timeout_ms: 50, a significant config change that could affect outbound calls including to notifications or its dependencies.",
+  "provenance": {
+   "tool": "get_commit_diff",
+   "args": {
+    "sha": "b7f1d6eed0"
+   },
+   "called_at": "2026-12-06T07:19:35.376696Z",
+   "data_start": "2026-12-06T05:36:46.794000Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_commit_diff-007e49c38e9d781b.json",
+   "raw_hash": "007e49c38e9d781b627b7dfe770e5a352f3b74e323bfd97613245bcb42d84393",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c17",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The commit diff shows a config change in the orders service, not the notifications service, and does not mention redis connection settings or health-check behavior.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e14",
+  "agent": "metrics",
+  "hypothesis_id": "h4",
+  "claimed": "contradicts",
+  "summary": "scan_anomalies (c2) found no metric departed from its normal level, so there is no observed timeline of orders or notifications anomalies to support the claim that orders timeouts caused notifications to appear unhealthy.",
+  "provenance": {
+   "tool": "get_alert",
+   "args": {},
+   "called_at": "2026-12-06T07:19:24.380178Z",
+   "data_start": "2026-12-06T05:51:46.794000Z",
+   "data_end": "2026-12-06T05:51:46.794000Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_alert-6434bf844890394a.json",
+   "raw_hash": "6434bf844890394a4212a3b8673abb6575e6bc6cbb98b453d3b172f902382a4a",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c1",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "SUPPORTS",
+  "verdict_reason": "The alert shows notifications became unhealthy at 05:51:46, which is consistent with a downstream timeout from orders due to a reduced timeout_ms config change, making notifications a symptom rather than the root cause.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e15",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "The service graph shows notifications depends on redis, but no WARN+ log lines for notifications matching connection or health check terms were found in c25.",
+  "provenance": {
+   "tool": "get_service_graph",
+   "args": {},
+   "called_at": "2026-12-06T07:19:43.199557Z",
+   "data_start": "2026-12-06T05:36:46.794000Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\get_service_graph-c28638e974cb149a.json",
+   "raw_hash": "c28638e974cb149ae347a01623c71a678e78c9ea37b14e5c7ae45c663949e075",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c24",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "INSUFFICIENT",
+  "verdict_reason": "The service graph only shows that notifications depends on redis, but it does not provide any data about whether redis is actually unreachable or misconfigured, or whether the health check is failing.",
+  "precedes_symptom": null
+ },
+ {
+  "id": "e16",
+  "agent": "logs",
+  "hypothesis_id": "h1",
+  "claimed": "contradicts",
+  "summary": "search_logs for notifications at level WARN with query 'health check connection timeout redis' returned no results, so there is no log evidence of redis connection failures or health check failures in notifications around the incident time.",
+  "provenance": {
+   "tool": "search_logs",
+   "args": {
+    "service": "notifications",
+    "level": "WARN",
+    "query": "health check connection timeout redis"
+   },
+   "called_at": "2026-12-06T07:19:43.765649Z",
+   "data_start": "2026-12-06T07:04:23.374256Z",
+   "data_end": "2026-12-06T07:19:23.374256Z",
+   "raw_ref": "C:\\Users\\riyaz\\Desktop\\USD\\Module10_CapstoneProject\\Week7\\Project_Work_5Dec\\results\\live\\investigations\\inv-20261206-071923-c883\\raw\\search_logs-30f78265520bae9c.json",
+   "raw_hash": "30f78265520bae9cdfc7bcae9e09668117f9cc7edbe34182ffe1031ba9293de6",
+   "mode": "live",
+   "ok": true
+  },
+  "call_id": "c25",
+  "structural": "valid",
+  "structural_reason": null,
+  "verdict": "IRRELEVANT",
+  "verdict_reason": "The search returned zero matched lines and no patterns, so the raw data provides no information about a health check connection timeout to redis in the notifications service.",
+  "precedes_symptom": null
+ }
+]

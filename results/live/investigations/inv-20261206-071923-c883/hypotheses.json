@@ -1,0 +1,30 @@
+[
+ {
+  "id": "h1",
+  "service": "notifications",
+  "cause_type": "dependency_unavailable",
+  "description": "notifications is failing its health check because its dependency redis is unreachable or misconfigured, causing the health check to fail.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h2",
+  "service": "notifications",
+  "cause_type": "config_change",
+  "description": "a recent config change in a release altered the redis connection settings or health-check behavior in notifications.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h3",
+  "service": "notifications",
+  "cause_type": "resource_exhaustion",
+  "description": "notifications has exhausted a resource it owns (e.g., memory or file descriptors) and is now failing its health check.",
+  "created_by": "supervisor"
+ },
+ {
+  "id": "h4",
+  "service": "orders",
+  "cause_type": "config_change",
+  "description": "The orders service had a config change in release d-71c (commit b7f1d6eed0) that reduced timeout_ms from 2000 to 50, which may have caused orders to timeout when calling notifications or other downstream services, making notifications appear unhealthy as a symptom rather than the root cause.",
+  "created_by": "changes"
+ }
+]

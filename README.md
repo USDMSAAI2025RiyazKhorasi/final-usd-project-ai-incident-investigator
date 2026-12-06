@@ -310,7 +310,7 @@ Synthetic annotation data is kept separate and is for pipeline testing only. It 
 | Team member | Role | Contact |
 |---|---|---|
 | **Sourangshu Pal** | Senior Visual Computing Engineer | [Email](mailto:spal@sandiego.edu) · LinkedIn: `sourangshu.pal` · [GitHub](https://github.com/sourangshupal) |
-| **Riyaz Khorasi** | Senior Data Scientist – Gen AI | [Email](mailto:rkhorasi@sandiego.edu) · LinkedIn: `riyazkhorasi` · [GitHub](https://github.com/Riyazmk1995) |
+| **Riyaz Khorasi** | Senior AI/ML Engineer | [Email](mailto:rkhorasi@sandiego.edu) · LinkedIn: `riyazkhorasi` · [GitHub](https://github.com/Riyazmk1995) |
 | **Tanvi Singh** | Software Engineer | [Email](mailto:tanvisingh@sandiego.edu) · LinkedIn: `tanvisingh` · [GitHub](https://github.com/tanvisingh-11) |
 
 ### Academic Institution
